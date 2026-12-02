@@ -185,24 +185,8 @@ export function generateLocalBusinessSchema() {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "CRM HUBRS",
-            "url": "https://www.agenciamavi.com.br/hubrs-crm"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
             "name": "Automação e IA",
             "url": "https://www.agenciamavi.com.br/servicos/automacao"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Micro SaaS",
-            "url": "https://www.agenciamavi.com.br/servicos/micro-saas"
           }
         }
       ]
@@ -242,8 +226,7 @@ export function generateLocalBusinessSchema() {
       "CRM",
       "Marketplace",
       "Mercado Livre",
-      "Tray E-commerce",
-      "Micro SaaS"
+      "Tray E-commerce"
     ],
     "knowsLanguage": "pt-BR",
     "slogan": "Estratégias de vendas que impulsionam negócios a novos patamares"

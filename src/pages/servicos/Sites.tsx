@@ -160,13 +160,13 @@ export default function ServicoSites() {
           <div className="grid border-t-2 border-foreground md:grid-cols-3">
             {pageTypes.map((type) => (
               <AnimatedSection key={type.title} className="border-b border-border py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
-                <type.icon className="mb-5 h-8 w-8 text-primary" strokeWidth={1.6} aria-hidden="true" />
-                <h3 className="text-2xl font-extrabold tracking-tight text-foreground">{type.title}</h3>
+                <type.icon className="mb-5 h-6 w-6 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
+                <h3 className="text-2xl font-semibold tracking-tight text-foreground">{type.title}</h3>
                 <p className="mb-5 mt-2 text-muted-foreground">{type.description}</p>
                 <ul className="grid gap-2">
                   {type.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-2.5 font-medium text-foreground">
-                      <Check className="h-4 w-4 shrink-0 text-primary" strokeWidth={2.6} aria-hidden="true" />
+                      <Check className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                       {feature}
                     </li>
                   ))}
@@ -190,9 +190,9 @@ export default function ServicoSites() {
           <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {process.map((step) => (
               <AnimatedSection key={step.title}>
-                <li className="border-t-2 border-primary pt-6">
-                  <span className="text-5xl font-extrabold leading-none tracking-tight text-primary">{step.step}</span>
-                  <h3 className="mb-2 mt-4 text-lg font-bold tracking-tight text-foreground">{step.title}</h3>
+                <li className="border-t-2 border-foreground pt-6">
+                  <span className="text-5xl font-semibold leading-none tabular-nums tracking-tight text-muted-foreground">{step.step}</span>
+                  <h3 className="mb-2 mt-4 text-lg font-semibold tracking-tight text-foreground">{step.title}</h3>
                   <p className="text-[15px] leading-relaxed text-muted-foreground">{step.description}</p>
                 </li>
               </AnimatedSection>
@@ -214,10 +214,10 @@ export default function ServicoSites() {
       <section className="border-y border-border bg-card py-20 md:py-28">
         <div className="container-mavi grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <AnimatedSection animation="fadeInUp">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary">
+            <span className="mb-4 block text-sm text-muted-foreground">
               Integração completa
             </span>
-            <h2 className="text-3xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
+            <h2 className="text-3xl font-semibold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
               Sites prontos para suas campanhas
             </h2>
             <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
@@ -232,8 +232,8 @@ export default function ServicoSites() {
                 "Integração com CRM (opcional)",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3 font-medium text-foreground">
-                  <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-secondary text-muted-foreground">
+                    <Check className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   {item}
                 </li>
@@ -253,8 +253,8 @@ export default function ServicoSites() {
           </AnimatedSection>
           <AnimatedSection animation="fadeInUp" delay={100}>
             <div className="rounded-2xl bg-primary p-8 text-white md:p-10">
-              <Code className="mb-6 h-10 w-10" strokeWidth={1.6} aria-hidden="true" />
-              <h3 className="text-2xl font-extrabold tracking-tight">Tecnologias modernas</h3>
+              <Code className="mb-6 h-8 w-8" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="text-2xl font-semibold tracking-tight">Tecnologias modernas</h3>
               <p className="mb-6 mt-3 leading-relaxed text-white/90">
                 Usamos as tecnologias mais modernas do mercado para garantir velocidade, segurança e facilidade de manutenção.
               </p>
@@ -266,7 +266,7 @@ export default function ServicoSites() {
                   { name: "Tailwind", use: "Design moderno" },
                 ].map((t) => (
                   <div key={t.name} className="flex items-center justify-between gap-4 border-b border-white/25 py-3 last:border-0">
-                    <dt className="font-bold">{t.name}</dt>
+                    <dt className="font-semibold">{t.name}</dt>
                     <dd className="text-sm text-white/85">{t.use}</dd>
                   </div>
                 ))}

@@ -8,7 +8,6 @@ import { Check } from "lucide-react";
 import { SEO, generateBreadcrumbSchema, generateFAQSchema, generateServiceSchema } from "@/components/SEO";
 import { 
   TrendingUp, 
-  CheckCircle2, 
   ArrowRight, 
   Target, 
   BarChart3, 
@@ -42,7 +41,7 @@ const features = [
   "Funis estruturados: topo, meio e fundo",
   "Foco em métricas reais: ROAS, CAC, ticket médio",
   "Rotina de otimização diária",
-  "Conexão com CRM HUBRS para qualificação de leads",
+  "Conexão com CRM para qualificação de leads",
   "Relatórios semanais e reuniões de alinhamento",
   "Criativos otimizados para conversão",
 ];
@@ -119,7 +118,7 @@ export default function ServicoPerformance() {
         title={<>Mídia paga cobrada por <span className="text-primary">ROAS</span>, não por impressão.</>}
         lead="Meta Ads e Google Ads operados em rotina diária. Rastreamento de receita por campanha, criativo e público. Você vê o número de venda atribuído ao real investido."
         primary={{ label: "Quero um diagnóstico gratuito", href: "/diagnostico-gratuito" }}
-        secondary={{ label: "Conhecer o CRM HUBRS", href: "/hubrs-crm" }}
+        secondary={{ label: "Ver cases", href: "/cases" }}
         stats={stats.map((s) => ({
           value: <AnimatedCounter end={s.end} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals ?? 0} decimalSeparator="." />,
           label: s.label,
@@ -143,10 +142,10 @@ export default function ServicoPerformance() {
                 <span className="absolute -top-[9px] left-0 h-4 w-4 rounded-full border-2 border-foreground bg-background" aria-hidden="true" />
                 <AnimatedSection>
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="text-sm font-bold tabular-nums text-primary">{String(index + 1).padStart(2, "0")}</span>
-                    <step.icon className="h-6 w-6 text-primary" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="text-sm font-semibold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                    <step.icon className="h-[18px] w-[18px] text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                   </div>
-                  <h3 className="mb-2 text-xl font-bold tracking-tight text-foreground">{step.title}</h3>
+                  <h3 className="mb-2 text-xl font-semibold tracking-tight text-foreground">{step.title}</h3>
                   <p className="text-[15px] leading-relaxed text-muted-foreground">{step.description}</p>
                 </AnimatedSection>
               </li>
@@ -168,14 +167,14 @@ export default function ServicoPerformance() {
       <section className="border-y border-border bg-card py-20 md:py-28">
         <div className="container-mavi grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <AnimatedSection animation="fadeInUp">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary">
-              Integração exclusiva
+            <span className="mb-4 block text-sm text-muted-foreground">
+              Integração com CRM
             </span>
-            <h2 className="text-3xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
+            <h2 className="text-3xl font-semibold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
               Conecte suas campanhas direto ao funil de vendas
             </h2>
             <p className="mb-7 mt-4 max-w-[54ch] text-lg leading-relaxed text-muted-foreground">
-              Com a integração nativa do CRM HUBRS, seus leads de Meta Ads e Google Ads caem automaticamente no CRM, onde você pode acompanhar cada oportunidade do primeiro clique até a venda fechada.
+              A gente integra seu CRM às campanhas: os leads de Meta Ads e Google Ads caem automaticamente no funil, e você acompanha cada oportunidade do primeiro clique até a venda fechada.
             </p>
             <ul className="mb-8 grid gap-3">
               {[
@@ -185,16 +184,16 @@ export default function ServicoPerformance() {
                 "Automação de follow-up via WhatsApp",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3 font-medium text-foreground">
-                  <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-secondary text-muted-foreground">
+                    <Check className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   {item}
                 </li>
               ))}
             </ul>
             <Button asChild variant="hero" size="lg" className="group">
-              <Link to="/hubrs-crm">
-                Conhecer o CRM HUBRS
+              <Link to="/servicos/automacao">
+                Ver Automação & IA
                 <ArrowRight className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </Button>
@@ -208,7 +207,7 @@ export default function ServicoPerformance() {
                 { v: "24/7", l: "Atendimento IA" },
               ].map((m) => (
                 <div key={m.l} className="bg-primary px-6 py-8 md:px-8 md:py-10">
-                  <p className="text-4xl font-extrabold tracking-tight md:text-5xl">{m.v}</p>
+                  <p className="text-4xl font-semibold tabular-nums tracking-tight md:text-5xl">{m.v}</p>
                   <p className="mt-1 text-white/85">{m.l}</p>
                 </div>
               ))}

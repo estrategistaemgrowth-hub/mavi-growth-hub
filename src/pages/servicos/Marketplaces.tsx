@@ -155,11 +155,11 @@ export default function ServicoMarketplaces() {
             {marketplaces.map((mp) => (
               <AnimatedSection key={mp.name}>
                 <div className="group flex items-center gap-5 border-b border-border py-6">
-                  <span className="grid h-16 w-24 shrink-0 place-items-center rounded-xl bg-card px-3 ring-1 ring-border transition-[box-shadow] duration-300 group-hover:ring-primary">
+                  <span className="grid h-16 w-24 shrink-0 place-items-center rounded-xl bg-card px-3 ring-1 ring-border transition-shadow duration-200 group-hover:ring-foreground/30">
                     <img src={mp.logo} alt={mp.name} className="max-h-10 w-auto object-contain" />
                   </span>
                   <div>
-                    <h3 className="text-lg font-bold tracking-tight text-foreground">{mp.name}</h3>
+                    <h3 className="text-lg font-semibold tracking-tight text-foreground">{mp.name}</h3>
                     <p className="text-[15px] text-muted-foreground">{mp.description}</p>
                   </div>
                 </div>
@@ -176,10 +176,10 @@ export default function ServicoMarketplaces() {
           <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {process.map((step, index) => (
               <AnimatedSection key={step.title}>
-                <li className="relative border-t-2 border-primary pt-6">
-                  <span className="text-sm font-bold tabular-nums text-primary">Passo {index + 1}</span>
-                  <step.icon className="my-4 h-7 w-7 text-foreground" strokeWidth={1.6} aria-hidden="true" />
-                  <h3 className="mb-2 text-lg font-bold tracking-tight text-foreground">{step.title}</h3>
+                <li className="relative border-t-2 border-foreground pt-6">
+                  <span className="text-sm font-semibold tabular-nums text-muted-foreground">Passo {index + 1}</span>
+                  <step.icon className="my-4 h-[18px] w-[18px] text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
+                  <h3 className="mb-2 text-lg font-semibold tracking-tight text-foreground">{step.title}</h3>
                   <p className="text-[15px] leading-relaxed text-muted-foreground">{step.description}</p>
                 </li>
               </AnimatedSection>
@@ -201,10 +201,10 @@ export default function ServicoMarketplaces() {
       <section className="border-y border-border bg-card py-20 md:py-28">
         <div className="container-mavi grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <AnimatedSection animation="fadeInUp">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary">
+            <span className="mb-4 block text-sm text-muted-foreground">
               Integração nativa
             </span>
-            <h2 className="text-3xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
+            <h2 className="text-3xl font-semibold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
               Seu ERP conectado a todos os canais
             </h2>
             <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
@@ -212,7 +212,7 @@ export default function ServicoMarketplaces() {
             </p>
             <p className="mb-8 mt-6 flex flex-wrap gap-2">
               {["Bling", "Tiny", "Omie", "Conta Azul"].map((erp) => (
-                <span key={erp} className="rounded-full border border-border bg-background px-4 py-1.5 font-medium text-foreground transition-colors hover:border-primary">
+                <span key={erp} className="rounded-full border border-border bg-background px-4 py-1.5 font-medium text-foreground transition-colors duration-200 hover:border-foreground/30">
                   {erp}
                 </span>
               ))}
@@ -226,7 +226,7 @@ export default function ServicoMarketplaces() {
           </AnimatedSection>
           <AnimatedSection animation="fadeInUp" delay={100}>
             <div className="rounded-2xl bg-primary p-8 text-white md:p-10">
-              <h3 className="mb-6 text-2xl font-extrabold tracking-tight">Benefícios da integração</h3>
+              <h3 className="mb-6 text-2xl font-semibold tracking-tight">Benefícios da integração</h3>
               <ul className="grid">
                 {[
                   "Estoque sincronizado em tempo real",
@@ -236,7 +236,7 @@ export default function ServicoMarketplaces() {
                   "Relatórios consolidados",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3 border-b border-white/25 py-3.5 font-medium last:border-0">
-                    <Check className="h-4 w-4 shrink-0" strokeWidth={2.6} aria-hidden="true" />
+                    <Check className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     {item}
                   </li>
                 ))}

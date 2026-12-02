@@ -27,8 +27,6 @@ const interestOptions = [
   "Marketplaces & ERP",
   "Sites e Landing Pages",
   "Automação & IA",
-  "Micro SaaS",
-  "CRM HubRS",
   "Outros",
 ];
 
@@ -60,13 +58,13 @@ const contatoFaqs = [
   },
   {
     question: "Posso contratar um serviço específico ou precisa ser o pacote completo?",
-    answer: "Você pode contratar serviços avulsos (tráfego pago, e-commerce, Micro SaaS) ou o pacote completo de growth marketing. Montamos a proposta de acordo com sua necessidade.",
+    answer: "Você pode contratar serviços avulsos (tráfego pago, e-commerce, automação) ou o pacote completo de growth marketing. Montamos a proposta de acordo com sua necessidade.",
   },
 ];
 
 // Campos: 48px de altura, foco magenta; o vermelho só aparece depois que a pessoa mexeu no campo (:user-invalid)
 const field =
-  "h-12 rounded-xl border-input bg-background px-4 text-base transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 [&:user-invalid]:border-destructive [&:user-invalid]:ring-2 [&:user-invalid]:ring-destructive/20";
+  "h-12 rounded-lg border-input bg-background px-4 text-base transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 [&:user-invalid]:border-destructive [&:user-invalid]:ring-2 [&:user-invalid]:ring-destructive/20";
 
 export default function Contato() {
   const { toast } = useToast();
@@ -193,13 +191,8 @@ export default function Contato() {
 
       {/* Hero curto: a página existe pro formulário */}
       <section className="relative overflow-hidden bg-background pb-12 pt-32 md:pb-16 md:pt-40">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-80"
-          style={{ background: "linear-gradient(180deg, hsl(336 100% 45% / 0.035), transparent)" }}
-          aria-hidden="true"
-        />
         <AnimatedSection animation="fadeInUp" className="container-mavi relative max-w-3xl lg:max-w-7xl">
-          <h1 className="text-[2.75rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-foreground text-balance sm:text-6xl lg:text-7xl">
+          <h1 className="text-[2.75rem] font-semibold leading-[1.04] tracking-[-0.03em] text-foreground text-balance sm:text-6xl lg:text-7xl">
             Fale com a <span className="text-primary">MAVI</span>
           </h1>
           <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-muted-foreground md:text-xl">
@@ -214,32 +207,32 @@ export default function Contato() {
           <AnimatedSection animation="fadeInUp" delay={100}>
             <form
               onSubmit={handleSubmit}
-              className="space-y-6 rounded-2xl border border-border bg-card p-6 shadow-[0_2px_2px_hsl(325_25%_9%/0.03),0_8px_8px_-4px_hsl(325_25%_9%/0.06)] md:p-10"
+              className="space-y-6 rounded-2xl border border-border bg-card p-6 shadow-md md:p-10"
             >
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="nome" className="font-semibold">Nome *</Label>
+                  <Label htmlFor="nome" className="font-medium">Nome *</Label>
                   <Input id="nome" name="nome" value={formData.nome} onChange={handleInputChange} placeholder="Seu nome completo" required className={field} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="font-semibold">E-mail *</Label>
+                  <Label htmlFor="email" className="font-medium">E-mail *</Label>
                   <Input id="email" name="email" type="email" value={formData.email} onChange={handleInputChange} placeholder="seu@email.com" required className={field} />
                 </div>
               </div>
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="whatsapp" className="font-semibold">WhatsApp *</Label>
+                  <Label htmlFor="whatsapp" className="font-medium">WhatsApp *</Label>
                   <Input id="whatsapp" name="whatsapp" value={formData.whatsapp} onChange={handleInputChange} placeholder="(47) 99999-9999" required className={field} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="empresa" className="font-semibold">Empresa</Label>
+                  <Label htmlFor="empresa" className="font-medium">Empresa</Label>
                   <Input id="empresa" name="empresa" value={formData.empresa} onChange={handleInputChange} placeholder="Nome da sua empresa" className={field} />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="faturamento" className="font-semibold">Faturamento atual</Label>
+                <Label htmlFor="faturamento" className="font-medium">Faturamento atual</Label>
                 <select
                   id="faturamento"
                   name="faturamento"
@@ -257,7 +250,7 @@ export default function Contato() {
               </div>
 
               <fieldset className="space-y-3">
-                <legend className="mb-3 text-sm font-semibold leading-none">O que você quer melhorar? (selecione um ou mais)</legend>
+                <legend className="mb-3 text-sm font-medium leading-none">O que você quer melhorar? (selecione um ou mais)</legend>
                 <div className="flex flex-wrap gap-2">
                   {interestOptions.map((option) => {
                     const checked = formData.interesse.includes(option);
@@ -265,13 +258,13 @@ export default function Contato() {
                       <label
                         key={option}
                         className={cn(
-                          "inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-[border-color,background-color,color] duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/40",
-                          checked ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background text-foreground hover:border-primary/60",
+                          "inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium text-foreground transition-[border-color,background-color] duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/40",
+                          checked ? "border-primary bg-primary/[0.06]" : "border-input bg-background hover:border-foreground/40",
                         )}
                       >
                         <input type="checkbox" checked={checked} onChange={() => handleInterestChange(option)} className="sr-only" />
-                        <span className={cn("grid h-4 w-4 place-items-center rounded-[5px] border-[1.5px]", checked ? "border-white" : "border-current/40")}>
-                          <Check className={cn("h-3 w-3 transition-all duration-300", checked ? "scale-100 opacity-100" : "scale-50 opacity-0")} strokeWidth={3} aria-hidden="true" />
+                        <span className={cn("grid h-4 w-4 place-items-center rounded-[4px] border-[1.5px] transition-colors duration-150", checked ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/50")}>
+                          <Check className={cn("h-3 w-3 transition-opacity duration-150", checked ? "opacity-100" : "opacity-0")} strokeWidth={3} aria-hidden="true" />
                         </span>
                         {option}
                       </label>
@@ -281,7 +274,7 @@ export default function Contato() {
               </fieldset>
 
               <div className="space-y-2">
-                <Label htmlFor="mensagem" className="font-semibold">Mensagem</Label>
+                <Label htmlFor="mensagem" className="font-medium">Mensagem</Label>
                 <Textarea
                   id="mensagem"
                   name="mensagem"
@@ -296,7 +289,7 @@ export default function Contato() {
               <Button type="submit" size="lg" disabled={isSubmitting} className="w-full rounded-full sm:w-auto">
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    <Loader2 className="w-4 h-4 animate-spin" />
                     Enviando...
                   </>
                 ) : (
@@ -310,8 +303,8 @@ export default function Contato() {
           <AnimatedSection animation="fadeInUp" delay={200} className="space-y-5 lg:sticky lg:top-28">
             <div className="rounded-2xl bg-primary p-7 text-primary-foreground">
               <div className="mb-3 flex items-center gap-3">
-                <MessageSquare className="h-7 w-7" strokeWidth={1.8} aria-hidden="true" />
-                <h3 className="text-xl font-extrabold tracking-tight">Prefere WhatsApp?</h3>
+                <MessageSquare className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                <h3 className="text-xl font-semibold">Prefere WhatsApp?</h3>
               </div>
               <p className="mb-6 leading-relaxed text-white/90">
                 Fale diretamente com nossa equipe pelo WhatsApp para um atendimento mais rápido.
@@ -323,10 +316,10 @@ export default function Contato() {
             </div>
 
             <div className="rounded-2xl border border-border bg-card px-7 py-2">
-              <h3 className="border-b border-border py-5 text-lg font-bold text-foreground">Informações de contato</h3>
+              <h3 className="border-b border-border py-5 text-lg font-semibold text-foreground">Informações de contato</h3>
               {channels.map((c) => (
                 <div key={c.label} className="flex items-start gap-4 border-b border-dashed border-input py-4 last:border-0">
-                  <c.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                  <c.icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                   <div className="min-w-0">
                     <p className="text-sm text-muted-foreground">{c.label}</p>
                     <div className="font-medium text-foreground">{c.value}</div>

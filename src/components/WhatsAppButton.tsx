@@ -9,7 +9,7 @@ export function WhatsAppButton() {
     <>
       <button
         onClick={() => setDialogOpen(true)}
-        className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 animate-whatsapp-pulse cursor-pointer"
+        className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full shadow-lg transition-transform duration-200 active:scale-95"
         aria-label="Falar pelo WhatsApp"
       >
         <img 

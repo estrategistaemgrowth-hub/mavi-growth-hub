@@ -133,10 +133,10 @@ export function WhatsAppLeadDialog({ open, onOpenChange }: WhatsAppLeadDialogPro
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-md bg-background border-border">
         <DialogHeader className="text-center">
-          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10">
-            <MessageCircle className="h-6 w-6 text-green-500" />
+          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
+            <MessageCircle className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
           </div>
-          <DialogTitle className="text-xl font-bold text-foreground">
+          <DialogTitle className="text-xl font-semibold text-foreground">
             Fale com a MAVI pelo WhatsApp
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
@@ -222,14 +222,14 @@ export function WhatsAppLeadDialog({ open, onOpenChange }: WhatsAppLeadDialogPro
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-green-500 hover:bg-green-600 text-white"
+            className="w-full bg-green-700 hover:bg-green-800 text-white"
             size="lg"
           >
             {isSubmitting ? "Abrindo WhatsApp..." : "Falar no WhatsApp"}
           </Button>
 
           <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-            <Lock className="w-3.5 h-3.5" aria-hidden="true" /> Seus dados estão seguros e não serão compartilhados.
+            <Lock className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" /> Seus dados estão seguros e não serão compartilhados.
           </p>
         </form>
       </DialogContent>

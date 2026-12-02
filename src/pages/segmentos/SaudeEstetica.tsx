@@ -57,7 +57,7 @@ const solutions = [
   },
   {
     icon: Users,
-    title: "CRM HUBRS para Clínicas",
+    title: "CRM para Clínicas",
     description:
       "Gestão completa de pacientes, histórico de atendimentos, lembretes automáticos e follow-up.",
   },
@@ -188,8 +188,8 @@ const SegmentoSaudeEstetica = () => {
         solutions={solutions}
         benefitsTitle="O que sua clínica ganha com a MAVI"
         benefits={benefits}
-        crmTitle="Conheça o CRM HUBRS"
-        crmText="Desenvolvido pela MAVI, o HUBRS é o CRM ideal para clínicas e salões que querem organizar pacientes, automatizar confirmações e acompanhar o histórico de cada cliente."
+        crmTitle="CRM integrado às campanhas"
+        crmText="A gente implanta e integra o CRM pra sua clínica ou salão organizar pacientes, automatizar confirmações e acompanhar o histórico de cada cliente."
         processSubtitle="Nosso processo para gerar resultados consistentes para clínicas e salões"
         process={process}
         faqSubtitle="Tire suas dúvidas sobre marketing digital para clínicas e salões"

@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/Layout";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { FinalCta } from "@/components/service/ServiceBlocks";
-import { cn } from "@/lib/utils";
 import { Check } from "lucide-react";
 import { SEO, generateBreadcrumbSchema, generateFAQSchema } from "@/components/SEO";
 import {
@@ -13,8 +12,6 @@ import {
   Store,
   Globe,
   Bot,
-  Cpu,
-  MessageSquare,
   ArrowRight,
 } from "lucide-react";
 
@@ -44,7 +41,7 @@ const services = [
       "Funis estruturados (topo, meio, fundo)",
       "Foco em métricas como ROAS, CAC, ticket médio",
       "Rotina de otimização diária",
-      "Conexão com CRM HUBRS",
+      "Conexão com CRM",
     ],
   },
   {
@@ -103,49 +100,16 @@ const services = [
       "Redução do trabalho manual",
     ],
   },
-  {
-    id: "micro-saas",
-    icon: Cpu,
-    title: "Micro SaaS Sob Medida",
-    description: "Desenvolvemos sistemas personalizados para sua operação. Usamos IA no desenvolvimento para entregar mais rápido, com mais qualidade e totalmente adaptado ao seu negócio.",
-    href: "/servicos/micro-saas",
-    benefits: [
-      "Sistema sob medida para seu processo",
-      "Desenvolvimento acelerado com IA",
-      "MVP funcional em semanas",
-      "Integrações com APIs e webhooks",
-      "Deploy + documentação + treinamento",
-    ],
-  },
-  {
-    id: "hubrs",
-    icon: MessageSquare,
-    title: "CRM HUBRS",
-    description: "CRM desenvolvido pela MAVI para centralizar contatos, automatizar WhatsApp, usar IA no atendimento e conectar campanhas direto no funil.",
-    href: "/hubrs-crm",
-    benefits: [
-      "Funil de vendas visual (Kanban)",
-      "Automação de WhatsApp com IA",
-      "Integração com Meta Ads",
-      "Centralização de leads",
-      "Transcrição de áudios",
-    ],
-    highlight: true,
-  },
 ];
 
 const servicosFaqs = [
   {
     question: "Quais serviços a MAVI oferece?",
-    answer: "Oferecemos: e-commerce e lojas virtuais (Tray), marketing de performance (Meta Ads, Google Ads), redes sociais, marketplaces e ERP, sites e landing pages, automação com IA, Micro SaaS sob medida e CRM HUBRS.",
+    answer: "Oferecemos: e-commerce e lojas virtuais (Tray), marketing de performance (Meta Ads, Google Ads), redes sociais, marketplaces e ERP, sites e landing pages e automação com IA.",
   },
   {
     question: "A MAVI trabalha com qual plataforma de e-commerce?",
     answer: "Somos especialistas na plataforma Tray, mas também trabalhamos com VTEX, Shopify, WooCommerce e integrações com marketplaces como Mercado Livre, Magazine Luiza e Amazon.",
-  },
-  {
-    question: "O que é Micro SaaS e por que contratar?",
-    answer: "Micro SaaS é um sistema personalizado para o seu negócio: CRM próprio, painel de leads, dashboard de métricas, portal do cliente. Você para de pagar mensalidades por softwares genéricos e passa a ter uma ferramenta feita para sua operação.",
   },
   {
     question: "Como funciona a gestão de tráfego pago?",
@@ -183,7 +147,7 @@ export default function Servicos() {
       <section className="bg-background pb-12 pt-32 md:pb-16 md:pt-40">
         <div className="container-mavi">
           <AnimatedSection animation="fadeInUp" className="max-w-3xl">
-            <h1 className="mb-5 text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl">
+            <h1 className="mb-5 text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl">
               Nossos <span className="text-primary">Serviços</span>
             </h1>
             <p className="max-w-[56ch] text-lg leading-relaxed text-muted-foreground md:text-xl">
@@ -201,21 +165,14 @@ export default function Servicos() {
             <AnimatedSection key={service.id}>
               <div
                 id={service.id}
-                className={cn(
-                  "grid scroll-mt-28 gap-8 border-b border-border py-12 lg:grid-cols-[1.1fr,0.9fr] lg:gap-16 md:py-14",
-                )}
+                className="grid scroll-mt-28 gap-8 border-b border-border py-12 lg:grid-cols-[1.1fr,0.9fr] lg:gap-16 md:py-14"
               >
                 <div>
-                  <span
-                    className={cn(
-                      "mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold",
-                      service.highlight ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary",
-                    )}
-                  >
-                    <service.icon className="h-4 w-4" aria-hidden="true" />
-                    {service.highlight ? "Solução própria MAVI" : "Serviço"}
+                  <span className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
+                    <service.icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                    Serviço
                   </span>
-                  <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">{service.title}</h2>
+                  <h2 className="mb-4 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">{service.title}</h2>
                   <p className="mb-8 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">{service.description}</p>
                   <div className="flex flex-wrap gap-3">
                     <Button asChild variant="hero" size="lg" className="group">
@@ -229,21 +186,10 @@ export default function Servicos() {
                     </Button>
                   </div>
                 </div>
-                <ul
-                  className={cn(
-                    "self-start rounded-2xl p-6 md:p-8",
-                    service.highlight ? "bg-primary text-white" : "border border-border bg-card",
-                  )}
-                >
+                <ul className="self-start rounded-2xl border border-border bg-card p-6 md:p-8">
                   {service.benefits.map((benefit) => (
-                    <li
-                      key={benefit}
-                      className={cn(
-                        "flex items-center gap-3 border-b py-3 font-medium last:border-0",
-                        service.highlight ? "border-white/25" : "border-border text-foreground",
-                      )}
-                    >
-                      <Check className={cn("h-4 w-4 shrink-0", service.highlight ? "text-white" : "text-primary")} strokeWidth={2.6} aria-hidden="true" />
+                    <li key={benefit} className="flex items-center gap-3 border-b border-border py-3 font-medium text-foreground last:border-0">
+                      <Check className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                       {benefit}
                     </li>
                   ))}

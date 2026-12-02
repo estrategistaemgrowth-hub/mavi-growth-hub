@@ -8,7 +8,6 @@ import { Check } from "lucide-react";
 import { SEO, generateBreadcrumbSchema, generateFAQSchema, generateServiceSchema } from "@/components/SEO";
 import { 
   Users, 
-  CheckCircle2, 
   ArrowRight, 
   Instagram, 
   Facebook,
@@ -149,9 +148,9 @@ export default function ServicoRedesSociais() {
           <div className="grid gap-4 md:grid-cols-[1.15fr,0.85fr]">
             <AnimatedSection animation="fadeInUp">
               <div className="flex h-full flex-col justify-between gap-10 rounded-2xl bg-primary p-8 text-white md:p-10">
-                <Instagram className="h-12 w-12" strokeWidth={1.6} aria-hidden="true" />
+                <Instagram className="h-8 w-8" strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <h3 className="text-3xl font-extrabold tracking-tight">Instagram</h3>
+                  <h3 className="text-3xl font-semibold tracking-tight">Instagram</h3>
                   <p className="mt-3 max-w-[44ch] text-lg leading-relaxed text-white/90">
                     Feed, Stories, Reels, Lives - gestão completa para máximo engajamento e conversão.
                   </p>
@@ -160,9 +159,9 @@ export default function ServicoRedesSociais() {
             </AnimatedSection>
             <AnimatedSection animation="fadeInUp" delay={100}>
               <div className="flex h-full flex-col justify-between gap-10 rounded-2xl border border-border bg-background p-8 md:p-10">
-                <Facebook className="h-12 w-12 text-primary" strokeWidth={1.6} aria-hidden="true" />
+                <Facebook className="h-8 w-8 text-foreground" strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <h3 className="text-3xl font-extrabold tracking-tight text-foreground">Facebook</h3>
+                  <h3 className="text-3xl font-semibold tracking-tight text-foreground">Facebook</h3>
                   <p className="mt-3 max-w-[44ch] text-lg leading-relaxed text-muted-foreground">
                     Página, grupos, marketplace - aproveitando todo o ecossistema para alcançar seu público.
                   </p>
@@ -183,7 +182,7 @@ export default function ServicoRedesSociais() {
                 key={item.title}
                 className="border-b border-border py-7 sm:pr-6 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:[&:not(:first-child)]:pl-6"
               >
-                <p className="text-3xl font-extrabold tracking-tight text-primary">{item.title}</p>
+                <p className="text-3xl font-semibold tabular-nums tracking-tight text-foreground">{item.title}</p>
                 <p className="mt-2 text-[15px] text-muted-foreground">{item.description}</p>
               </AnimatedSection>
             ))}
@@ -195,10 +194,10 @@ export default function ServicoRedesSociais() {
       <section className="border-y border-border bg-card py-20 md:py-28">
         <div className="container-mavi grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <AnimatedSection animation="fadeInUp">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary">
+            <span className="mb-4 block text-sm text-muted-foreground">
               Estratégia integrada
             </span>
-            <h2 className="text-3xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
+            <h2 className="text-3xl font-semibold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
               Orgânico + Pago = Resultados exponenciais
             </h2>
             <p className="mb-7 mt-4 max-w-[54ch] text-lg leading-relaxed text-muted-foreground">
@@ -212,8 +211,8 @@ export default function ServicoRedesSociais() {
                 "Remarketing com conteúdo de valor",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3 font-medium text-foreground">
-                  <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-secondary text-muted-foreground">
+                    <Check className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   {item}
                 </li>
@@ -234,11 +233,11 @@ export default function ServicoRedesSociais() {
           <AnimatedSection animation="fadeInUp" delay={100}>
             <div className="rounded-2xl border border-border bg-background px-7 py-2">
               <div className="flex items-center gap-4 border-b border-border py-6">
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary text-white">
-                  <BarChart3 className="h-6 w-6" aria-hidden="true" />
+                <span className="grid h-10 w-10 place-items-center rounded-lg bg-secondary text-muted-foreground">
+                  <BarChart3 className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold text-foreground">Resultados combinados</h3>
+                  <h3 className="text-xl font-semibold text-foreground">Resultados combinados</h3>
                   <p className="text-muted-foreground">Orgânico + Performance</p>
                 </div>
               </div>
@@ -248,9 +247,9 @@ export default function ServicoRedesSociais() {
                 { v: "-30%", l: "Custo por lead" },
                 { v: "+80%", l: "Conversões" },
               ].map((m) => (
-                <div key={m.l} className="flex items-center justify-between gap-4 border-b border-dashed border-input py-5 last:border-0">
+                <div key={m.l} className="report-row py-4">
                   <span className="font-medium text-muted-foreground">{m.l}</span>
-                  <span className="text-3xl font-extrabold tabular-nums tracking-tight text-primary">{m.v}</span>
+                  <span className="text-3xl font-semibold tabular-nums tracking-tight">{m.v}</span>
                 </div>
               ))}
             </div>

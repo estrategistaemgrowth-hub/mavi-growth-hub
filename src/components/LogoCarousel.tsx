@@ -46,56 +46,24 @@ interface LogoCarouselProps {
   className?: string;
 }
 
-function LogoRow({ 
-  logos, 
-  reverse = false 
-}: { 
-  logos: typeof firstRowLogos; 
-  reverse?: boolean;
-}) {
-  const duplicatedLogos = [...logos, ...logos];
-
-  return (
-    <div
-      className="relative overflow-hidden"
-      style={{
-        WebkitMaskImage:
-          "linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%)",
-        maskImage:
-          "linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%)",
-      }}
-    >
-      {/* Scrolling container */}
-      <div className={cn(
-        "flex",
-        reverse ? "animate-scroll-reverse" : "animate-scroll"
-      )}>
-        {duplicatedLogos.map((client, index) => (
-          <div
-            key={`${client.name}-${index}`}
-            className="flex-shrink-0 mx-6 md:mx-10 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
-          >
-            <img
-              src={client.logo}
-              alt={client.name}
-              className="h-10 md:h-14 w-auto object-contain max-w-[140px] md:max-w-[180px] mix-blend-multiply"
-              onError={(e) => {
-                const parent = (e.currentTarget.parentElement as HTMLElement | null);
-                if (parent) parent.style.display = "none";
-              }}
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
+/** Grade fixa de logos de clientes (antes era uma faixa rolando em loop). */
 export function LogoCarousel({ className }: LogoCarouselProps) {
   return (
-    <div className={cn("flex flex-col gap-8", className)}>
-      <LogoRow logos={firstRowLogos} />
-      <LogoRow logos={secondRowLogos} reverse />
+    <div className={cn("container-mavi grid grid-cols-2 items-center gap-x-8 gap-y-10 sm:grid-cols-4 lg:grid-cols-8", className)}>
+      {[...firstRowLogos, ...secondRowLogos].map((client) => (
+        <div key={client.name} className="flex h-14 items-center justify-center opacity-70 grayscale transition-[filter,opacity] duration-200 hover:opacity-100 hover:grayscale-0">
+          <img
+            src={client.logo}
+            alt={client.name}
+            loading="lazy"
+            className="max-h-12 w-auto max-w-[140px] object-contain mix-blend-multiply"
+            onError={(e) => {
+              const parent = e.currentTarget.parentElement as HTMLElement | null;
+              if (parent) parent.style.display = "none";
+            }}
+          />
+        </div>
+      ))}
     </div>
   );
 }

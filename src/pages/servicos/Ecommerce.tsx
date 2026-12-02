@@ -8,7 +8,6 @@ import seloTray from "@/assets/selos/tray-diamante.png";
 import { SEO, generateBreadcrumbSchema, generateFAQSchema, generateServiceSchema } from "@/components/SEO";
 import { 
   ShoppingCart, 
-  CheckCircle2, 
   ArrowRight, 
   TrendingUp,
   AlertCircle,
@@ -170,11 +169,10 @@ export default function ServicoEcommerce() {
         <div className="container-mavi grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <AnimatedSection animation="fadeInUp">
             <div className="rounded-2xl bg-primary p-8 text-white md:p-10">
-              <div className="mb-8 flex items-center justify-between gap-4">
-                <ShoppingCart className="h-12 w-12" strokeWidth={1.6} aria-hidden="true" />
+              <div className="mb-8 flex items-center gap-4">
                 <img src={seloTray} alt="Tray Parceiro Diamante" className="h-14 w-auto rounded-lg bg-white p-1.5" />
               </div>
-              <h3 className="text-3xl font-extrabold tracking-tight">Especialistas em Tray</h3>
+              <h3 className="text-3xl font-semibold tracking-tight">Especialistas em Tray</h3>
               <p className="mt-1 font-semibold text-white/85">Parceiro Diamante Tray</p>
               <p className="mt-4 max-w-[48ch] leading-relaxed text-white/90">
                 Somos referência em implementação de lojas Tray, com metodologia própria para lançamentos rápidos e integrações complexas. Conhecemos a plataforma profundamente para extrair o máximo de performance.
@@ -185,7 +183,7 @@ export default function ServicoEcommerce() {
                   { v: "5+ anos", l: "De parceria" },
                 ].map((s) => (
                   <div key={s.l} className="bg-primary px-5 py-4">
-                    <p className="text-3xl font-extrabold tracking-tight">{s.v}</p>
+                    <p className="text-3xl font-semibold tabular-nums tracking-tight">{s.v}</p>
                     <p className="text-sm text-white/85">{s.l}</p>
                   </div>
                 ))}
@@ -193,11 +191,11 @@ export default function ServicoEcommerce() {
             </div>
           </AnimatedSection>
           <AnimatedSection animation="fadeInUp" delay={100}>
-            <h3 className="mb-6 text-3xl font-extrabold tracking-tight text-foreground">Por que escolher Tray?</h3>
+            <h3 className="mb-6 text-3xl font-semibold tracking-tight text-foreground">Por que escolher Tray?</h3>
             <ul className="grid gap-3">
               {trayBenefits.map((b) => (
                 <li key={b} className="flex items-center gap-3 border-b border-border pb-3 font-medium text-foreground">
-                  <Zap className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <Zap className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                   {b}
                 </li>
               ))}
@@ -220,12 +218,12 @@ export default function ServicoEcommerce() {
             {cases.map((c) => (
               <AnimatedSection key={c.niche}>
                 <div className="grid gap-3 border-b border-border py-7 md:grid-cols-[180px,1fr,1fr] md:items-center md:gap-10">
-                  <span className="w-fit rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">{c.niche}</span>
+                  <span className="w-fit rounded-full bg-secondary px-3 py-1 text-sm font-medium text-muted-foreground">{c.niche}</span>
                   <p className="text-muted-foreground">
                     <strong className="text-foreground">Desafio:</strong> {c.challenge}
                   </p>
-                  <p className="flex items-start gap-2 text-lg font-bold leading-snug tracking-tight text-foreground">
-                    <TrendingUp className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                  <p className="flex items-start gap-2 text-lg font-semibold leading-snug tracking-tight text-foreground">
+                    <TrendingUp className="mt-1 h-[18px] w-[18px] shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                     {c.result}
                   </p>
                 </div>
@@ -254,14 +252,14 @@ export default function ServicoEcommerce() {
             ].map((g) => (
               <AnimatedSection key={g.title} className="border-t border-border py-6">
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
-                    <g.icon className="h-5 w-5" aria-hidden="true" />
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-secondary text-muted-foreground">
+                    <g.icon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
                   </span>
-                  <h4 className="text-lg font-bold text-foreground">{g.title}</h4>
+                  <h4 className="text-lg font-semibold text-foreground">{g.title}</h4>
                 </div>
                 <p className="flex flex-wrap gap-2">
                   {g.items.map((it) => (
-                    <span key={it} className="rounded-full border border-border bg-background px-3 py-1 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground">
+                    <span key={it} className="rounded-full border border-border bg-background px-3 py-1 text-sm text-muted-foreground transition-colors duration-200 hover:border-foreground/30 hover:text-foreground">
                       {it}
                     </span>
                   ))}

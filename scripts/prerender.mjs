@@ -14,10 +14,11 @@ const dist = path.join(root, "dist");
 const ssrOut = path.join(root, "dist-ssr");
 
 // Rotas públicas lidas do próprio App.tsx, para não manter duas listas.
+// Rotas que só redirecionam (<Navigate>) ficam fora: não têm página nem entram no sitemap.
 function staticRoutes() {
   const app = fs.readFileSync(path.join(root, "src/App.tsx"), "utf8");
-  const skip = (p) => p.includes(":") || p === "*" || p.startsWith("/admin") || p === "/diagnostico";
-  return [...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]).filter((p) => !skip(p));
+  const skip = (p, el) => p.includes(":") || p === "*" || p.startsWith("/admin") || el === "Navigate";
+  return [...app.matchAll(/path="([^"]+)"\s+element=\{<(\w+)/g)].filter((m) => !skip(m[1], m[2])).map((m) => m[1]);
 }
 
 async function fetchBlog(env) {

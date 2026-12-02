@@ -58,7 +58,7 @@ export default function BlogPost() {
     return (
       <Layout>
         <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-          <h1 className="text-2xl font-bold text-foreground">Artigo não encontrado</h1>
+          <h1 className="text-2xl font-semibold text-foreground">Artigo não encontrado</h1>
           <Button asChild>
             <Link to="/blog">Voltar ao Blog</Link>
           </Button>
@@ -121,23 +121,23 @@ export default function BlogPost() {
           </nav>
 
           {post.blog_categories && (
-            <span className="mt-8 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-              <Tag className="h-3 w-3" aria-hidden="true" /> {post.blog_categories.name}
+            <span className="mt-8 inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
+              <Tag className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" /> {post.blog_categories.name}
             </span>
           )}
-          <h1 className="mb-6 mt-4 text-[2.1rem] font-extrabold leading-[1.08] tracking-[-0.025em] text-foreground text-balance md:text-5xl">
+          <h1 className="mb-6 mt-4 text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.025em] text-foreground text-balance md:text-5xl">
             {post.title}
           </h1>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-border py-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary">
-                <User className="h-4 w-4" aria-hidden="true" />
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-secondary text-muted-foreground">
+                <User className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <span className="font-semibold text-foreground">{post.author_name}</span>
+              <span className="font-medium text-foreground">{post.author_name}</span>
             </span>
             {post.published_at && (
-              <span className="flex items-center gap-1.5">
-                <Calendar className="h-4 w-4" aria-hidden="true" />
+              <span className="flex items-center gap-1.5 tabular-nums">
+                <Calendar className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 {new Date(post.published_at).toLocaleDateString("pt-BR", {
                   day: "numeric",
                   month: "long",
@@ -161,13 +161,13 @@ export default function BlogPost() {
         <div className="container-mavi mt-12 max-w-[46rem]">
           {/* Conteúdo: coluna de ~68ch, tipografia de artigo no tema claro */}
           <div
-            className="prose prose-lg max-w-[68ch] prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:mt-12 prose-p:leading-[1.75] prose-p:text-foreground/85 prose-a:font-semibold prose-a:text-primary prose-a:underline-offset-4 prose-strong:text-foreground prose-li:text-foreground/85 prose-li:marker:text-primary prose-blockquote:border-l-primary prose-blockquote:font-medium prose-blockquote:not-italic prose-blockquote:text-foreground prose-img:rounded-xl prose-hr:border-border"
+            className="prose prose-lg max-w-[68ch] prose-headings:font-semibold prose-headings:text-foreground prose-h2:mt-12 prose-p:leading-[1.75] prose-p:text-foreground/85 prose-a:font-medium prose-a:text-primary prose-a:underline-offset-4 prose-strong:text-foreground prose-li:text-foreground/85 prose-li:marker:text-muted-foreground prose-blockquote:border-l-foreground/20 prose-blockquote:font-medium prose-blockquote:not-italic prose-blockquote:text-foreground prose-img:rounded-xl prose-hr:border-border"
             dangerouslySetInnerHTML={{ __html: (post.content || "").replace(/<(\/?)h1\b/gi, "<$1h2") }}
           />
 
           {/* CTA ao final (sem heading, para não mexer na estrutura do artigo) */}
           <div className="mt-14 rounded-2xl bg-primary p-7 text-white md:p-9">
-            <p className="text-2xl font-extrabold leading-tight tracking-tight md:text-3xl">Quer ver o que trava suas vendas hoje?</p>
+            <p className="text-2xl font-semibold leading-tight md:text-3xl md:tracking-tight">Quer ver o que trava suas vendas hoje?</p>
             <p className="mt-3 max-w-[52ch] text-white/90">
               Sessão de 30 minutos, gratuita. A gente olha seu funil, aponta o gargalo e mostra o que mudaria. Sem proposta enfiada no fim.
             </p>

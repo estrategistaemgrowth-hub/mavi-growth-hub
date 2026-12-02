@@ -5,26 +5,27 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 ripple-host",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold ring-offset-background transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-magenta hover:shadow-magenta-lg",
+        default: "bg-primary text-primary-foreground hover:bg-mavi-magenta-dark",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground",
+        // Ação secundária: neutra, o magenta fica só na ação principal
+        outline: "border border-input bg-card text-foreground hover:border-foreground/30 hover:bg-secondary",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        ghost: "hover:bg-secondary hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        hero: "rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-magenta-lg hover:shadow-magenta",
-        heroOutline: "rounded-full border border-mavi-white bg-transparent text-mavi-white hover:bg-mavi-white hover:text-mavi-black",
-        dark: "bg-mavi-black text-mavi-white hover:bg-mavi-gray-dark border border-mavi-gray-dark",
-        magenta: "bg-gradient-to-r from-primary to-primary/80 text-primary-foreground hover:opacity-90 shadow-magenta hover:shadow-magenta-lg",
+        hero: "bg-primary text-primary-foreground hover:bg-mavi-magenta-dark",
+        heroOutline: "border border-input bg-card text-foreground hover:border-foreground/30 hover:bg-secondary",
+        dark: "bg-foreground text-background hover:bg-foreground/90",
+        magenta: "bg-primary text-primary-foreground hover:bg-mavi-magenta-dark",
       },
       size: {
         default: "h-10 px-6 py-2",
         sm: "h-9 px-4",
         lg: "h-12 px-8 text-base",
-        xl: "h-14 px-10 text-lg",
+        xl: "h-14 px-8 text-base",
         icon: "h-10 w-10",
       },
     },
@@ -41,46 +42,10 @@ export interface ButtonProps
   asChild?: boolean;
 }
 
-/**
- * Cria efeito ripple no clique. Funciona tanto com <button> quanto com <Slot> (asChild).
- * Detecta prefers-reduced-motion para desabilitar.
- */
-function spawnRipple(host: HTMLElement, e: React.MouseEvent) {
-  if (typeof window === "undefined") return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const rect = host.getBoundingClientRect();
-  const size = Math.max(rect.width, rect.height) * 1.2;
-  const dot = document.createElement("span");
-  dot.className = "ripple-dot";
-  dot.style.left = `${e.clientX - rect.left}px`;
-  dot.style.top = `${e.clientY - rect.top}px`;
-  dot.style.width = `${size}px`;
-  dot.style.height = `${size}px`;
-  host.appendChild(dot);
-  setTimeout(() => dot.remove(), 700);
-}
-
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, onClick, onPointerDown, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
-
-    const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-      const target = e.currentTarget;
-      // Para asChild (Slot), o Slot encaminha o handler ao filho real
-      spawnRipple(target as HTMLElement, e as unknown as React.MouseEvent);
-      onPointerDown?.(e);
-    };
-
-    return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        onClick={onClick}
-        onPointerDown={handlePointerDown}
-        {...props}
-      />
-    );
+    return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
   },
 );
 Button.displayName = "Button";

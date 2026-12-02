@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 type CTA = { label: string; href: string };
 type Stat = { value: ReactNode; label: string };
 
-const sectionTitle = "text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-[1.06] text-balance";
+const sectionTitle = "text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground leading-[1.06] text-balance";
 const sectionSub = "mt-4 max-w-[58ch] text-lg leading-relaxed text-muted-foreground";
 
 export function BlockHead({ title, subtitle, center = false, as: Tag = "h2" }: { title: ReactNode; subtitle?: ReactNode; center?: boolean; as?: "h2" | "h3" }) {
@@ -42,21 +42,14 @@ export function ServiceHero({
   stats?: Stat[];
 }) {
   return (
-    <section className="relative overflow-hidden bg-background pb-16 pt-32 md:pb-24 md:pt-40">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-80"
-        style={{ background: "linear-gradient(180deg, hsl(336 100% 45% / 0.035), transparent)" }}
-        aria-hidden="true"
-      />
-      <div className="container-mavi relative grid items-center gap-12 lg:grid-cols-[1.15fr,0.85fr] lg:gap-20">
+    <section className="bg-background pb-16 pt-32 md:pb-24 md:pt-40">
+      <div className="container-mavi grid items-center gap-12 lg:grid-cols-[1.15fr,0.85fr] lg:gap-20">
         <AnimatedSection animation="fadeInUp">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pl-2.5 pr-3.5 text-[13px] font-semibold text-muted-foreground">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-primary/10 text-primary">
-              <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
+          <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+            <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             {badge}
           </span>
-          <h1 className="mb-5 mt-6 text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-foreground text-balance sm:text-5xl lg:text-[4rem]">
+          <h1 className="mb-5 mt-4 text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-foreground text-balance sm:text-5xl lg:text-[4rem]">
             {title}
           </h1>
           <p className="max-w-[54ch] text-lg leading-relaxed text-muted-foreground md:text-xl">{lead}</p>
@@ -77,11 +70,11 @@ export function ServiceHero({
 
         {stats && stats.length > 0 && (
           <AnimatedSection animation="fadeInUp" delay={200}>
-            <dl className="rounded-2xl border border-border bg-card px-7 py-2 shadow-[0_2px_2px_hsl(325_25%_9%/0.03),0_8px_8px_-4px_hsl(325_25%_9%/0.06)]">
+            <dl className="rounded-2xl border border-border bg-card px-7 py-3 shadow-sm">
               {stats.map((s, i) => (
-                <div key={s.label} className="flex items-center justify-between gap-4 border-b border-dashed border-input py-5 last:border-0">
+                <div key={s.label} className="report-row py-4">
                   <dt className="font-medium text-muted-foreground">{s.label}</dt>
-                  <dd className={cn("text-3xl font-extrabold tabular-nums tracking-tight md:text-4xl", i === 0 ? "text-primary" : "text-foreground")}>{s.value}</dd>
+                  <dd className={cn("text-3xl font-semibold tabular-nums tracking-tight md:text-4xl", i === 0 ? "text-primary" : "text-foreground")}>{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -129,20 +122,20 @@ export function ProblemPicker({
                 }}
                 className={cn(
                   "cursor-pointer",
-                  "group flex items-start gap-4 rounded-2xl border p-5 text-left transition-[border-color,background-color,transform] duration-300 ease-out hover:-translate-y-0.5 md:p-6",
-                  pressed ? "border-primary bg-primary/5" : "border-border bg-background hover:border-primary/50",
+                  "group flex items-start gap-4 rounded-2xl border p-5 text-left transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:p-6",
+                  pressed ? "border-primary bg-primary/5" : "border-border bg-background hover:border-foreground/25 hover:bg-secondary/50",
                 )}
               >
                 <span
                   className={cn(
-                    "grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-colors duration-300",
-                    pressed ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary",
+                    "grid h-10 w-10 shrink-0 place-items-center rounded-lg transition-colors duration-200",
+                    pressed ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground",
                   )}
                 >
-                  {pressed ? <Check className="h-5 w-5" strokeWidth={2.6} aria-hidden="true" /> : <p.icon className="h-5 w-5" aria-hidden="true" />}
+                  {pressed ? <Check className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" /> : <p.icon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />}
                 </span>
                 <span>
-                  <h3 className="text-lg font-bold leading-snug tracking-tight text-foreground">{p.title}</h3>
+                  <h3 className="text-lg font-semibold leading-snug tracking-tight text-foreground">{p.title}</h3>
                   <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{p.description}</p>
                 </span>
               </div>
@@ -191,8 +184,8 @@ export function DeliverablesBenefits({
           <ul className="mb-8 grid gap-3">
             {features.map((f) => (
               <li key={f} className="flex items-start gap-3 font-medium text-foreground">
-                <span className="mt-0.5 grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-                  <Check className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-secondary text-muted-foreground">
+                  <Check className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 {f}
               </li>
@@ -208,13 +201,13 @@ export function DeliverablesBenefits({
           )}
         </div>
         <AnimatedSection animation="fadeInUp" delay={100}>
-          <h3 className="mb-2 text-2xl font-extrabold tracking-tight text-foreground">{benefitsTitle}</h3>
+          <h3 className="mb-2 text-2xl font-semibold tracking-tight text-foreground">{benefitsTitle}</h3>
           <div className="border-t-2 border-foreground">
             {benefits.map((b) => (
-              <div key={b.title} className="group flex gap-4 border-b border-border py-5">
-                <b.icon className="mt-0.5 h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-hover:scale-110" strokeWidth={1.8} aria-hidden="true" />
+              <div key={b.title} className="flex gap-4 border-b border-border py-5">
+                <b.icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <h4 className="font-bold text-foreground">{b.title}</h4>
+                  <h4 className="font-semibold text-foreground">{b.title}</h4>
                   <p className="mt-0.5 text-[15px] leading-relaxed text-muted-foreground">{b.description}</p>
                 </div>
               </div>
@@ -231,13 +224,13 @@ export function FaqBlock({ title, subtitle, faqs }: { title: string; subtitle?: 
   return (
     <section className="border-y border-border bg-card py-20 md:py-28">
       <div className="container-mavi">
-        <BlockHead title={title} subtitle={subtitle} center />
-        <div className="mx-auto max-w-[860px] border-t border-input">
+        <BlockHead title={title} subtitle={subtitle} />
+        <div className="max-w-[860px] border-t border-input">
           {faqs.map((faq, i) => (
             <details key={faq.question} open={i === 0} className="group border-b border-input">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-lg font-semibold leading-snug tracking-tight text-foreground">{faq.question}</h3>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-input transition-all duration-300 ease-out group-open:rotate-45 group-open:border-primary group-open:bg-primary group-open:text-white">
+                <h3 className="text-lg font-medium leading-snug text-foreground">{faq.question}</h3>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-input text-muted-foreground transition-[transform,color,border-color] duration-200 group-open:rotate-45 group-open:border-foreground/30 group-open:text-foreground">
                   <Plus className="h-4 w-4" aria-hidden="true" />
                 </span>
               </summary>
@@ -256,7 +249,7 @@ export function AssessmentPromo({ title, text, bullets, note }: { title: string;
     <section className="bg-background py-20 md:py-28">
       <div className="container-mavi grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <AnimatedSection animation="fadeInUp">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary">
+          <span className="mb-4 block text-sm text-muted-foreground">
             Diagnóstico gratuito
           </span>
           <h2 className={sectionTitle}>{title}</h2>
@@ -264,8 +257,8 @@ export function AssessmentPromo({ title, text, bullets, note }: { title: string;
           <ul className="mb-8 mt-7 grid gap-3">
             {bullets.map((item) => (
               <li key={item} className="flex items-center gap-3 font-medium text-foreground">
-                <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-                  <Check className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-secondary text-muted-foreground">
+                  <Check className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 {item}
               </li>
@@ -281,12 +274,12 @@ export function AssessmentPromo({ title, text, bullets, note }: { title: string;
         </AnimatedSection>
 
         <AnimatedSection animation="fadeInUp" delay={100} className="hidden lg:block">
-          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_8px_8px_-6px_hsl(325_25%_9%/0.08)]">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
             <div className="flex items-center gap-2.5 border-b border-border px-4 py-3.5 text-[13px] font-semibold text-foreground">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-[11px] font-bold text-white">M</span>
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-[11px] font-semibold text-white">M</span>
               Diagnóstico MAVI
               <span className="ml-auto text-xs font-medium text-muted-foreground">Assessment E-commerce</span>
-              <span className="rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white">Grátis</span>
+              <span className="text-[11px] font-medium text-muted-foreground">Grátis</span>
             </div>
             <div className="grid gap-2.5 bg-background p-4">
               <div className="max-w-[88%] rounded-2xl rounded-bl-md border border-border bg-card px-3.5 py-2.5 text-sm text-foreground">Olá! Vou analisar seu e-commerce em 7 áreas estratégicas. Pronto?</div>
@@ -305,7 +298,7 @@ export function AssessmentPromo({ title, text, bullets, note }: { title: string;
                   <span className="h-2 overflow-hidden rounded-full bg-border">
                     <span className="block h-full rounded-full" style={{ width: `${bar.pct}%`, background: bar.color }} />
                   </span>
-                  <b className="text-right tabular-nums" style={{ color: bar.color }}>{bar.pct}</b>
+                  <b className="text-right font-semibold tabular-nums" style={{ color: bar.color }}>{bar.pct}</b>
                 </div>
               ))}
             </div>
@@ -321,7 +314,7 @@ export function FinalCta({ title, text, primary, secondary }: { title: ReactNode
   return (
     <section className="border-t border-primary/15 bg-primary/5 py-20 text-center md:py-28">
       <AnimatedSection className="container-mavi">
-        <h2 className="text-4xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance md:text-5xl">{title}</h2>
+        <h2 className="text-4xl font-semibold leading-[1.06] tracking-tight text-foreground text-balance md:text-5xl">{title}</h2>
         <p className="mx-auto mb-9 mt-5 max-w-[56ch] text-lg text-muted-foreground">{text}</p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           <Button asChild variant="hero" size="xl" className="group">

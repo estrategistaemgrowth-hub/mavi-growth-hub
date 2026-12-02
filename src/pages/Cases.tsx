@@ -9,7 +9,7 @@ const cases = [
   {
     title: "E-commerce de Eletrônicos",
     challenge: "Loja virtual nova, sem tráfego qualificado e operação desorganizada sem CRM.",
-    strategy: "Implementação de loja Tray + campanhas Meta Ads full funnel + HUBRS CRM para gestão de leads.",
+    strategy: "Implementação de loja Tray + campanhas Meta Ads full funnel + CRM para gestão de leads.",
     results: [
       "+320% de faturamento em 6 meses",
       "ROAS de 8.7x nas campanhas",
@@ -19,7 +19,7 @@ const cases = [
   {
     title: "Moda Feminina",
     challenge: "Alto volume de mensagens no WhatsApp sem controle, perdendo vendas por falta de follow-up.",
-    strategy: "HUBRS CRM com automação de WhatsApp + IA para qualificação + integração com Meta Ads.",
+    strategy: "CRM com automação de WhatsApp + IA para qualificação + integração com Meta Ads.",
     results: [
       "+180% em conversões de WhatsApp",
       "Tempo de resposta: de 4h para 5min",
@@ -39,7 +39,7 @@ const cases = [
   {
     title: "Imobiliária Regional",
     challenge: "Leads chegando por múltiplos canais sem controle, corretores perdendo oportunidades de follow-up.",
-    strategy: "HUBRS CRM integrado com portais imobiliários + automação de WhatsApp + landing pages otimizadas.",
+    strategy: "CRM integrado com portais imobiliários + automação de WhatsApp + landing pages otimizadas.",
     results: [
       "+200% de leads qualificados",
       "Ciclo de venda reduzido em 40%",
@@ -120,14 +120,9 @@ export default function Cases() {
 
       {/* Hero: promessa à esquerda, números da MAVI à direita */}
       <section className="relative overflow-hidden bg-background pb-16 pt-32 md:pb-24 md:pt-40">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-80"
-          style={{ background: "linear-gradient(180deg, hsl(336 100% 45% / 0.035), transparent)" }}
-          aria-hidden="true"
-        />
         <div className="container-mavi relative grid items-center gap-12 lg:grid-cols-[1.15fr,0.85fr] lg:gap-20 [&>*]:min-w-0">
           <AnimatedSection animation="fadeInUp">
-            <h1 className="text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-foreground text-balance sm:text-5xl lg:text-[4.2rem]">
+            <h1 className="text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-foreground text-balance sm:text-5xl lg:text-[4.2rem]">
               Cases &amp; <span className="text-primary">Clientes</span>
             </h1>
             <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted-foreground md:text-xl">
@@ -135,11 +130,11 @@ export default function Cases() {
             </p>
           </AnimatedSection>
           <AnimatedSection animation="fadeInUp" delay={200}>
-            <dl className="rounded-2xl border border-border bg-card px-7 py-2 shadow-[0_2px_2px_hsl(325_25%_9%/0.03),0_8px_8px_-4px_hsl(325_25%_9%/0.06)]">
-              {stats.map((s, i) => (
-                <div key={s.label} className="flex items-center justify-between gap-4 border-b border-dashed border-input py-5 last:border-0">
+            <dl className="rounded-2xl border border-border bg-card px-7 py-3 shadow-md">
+              {stats.map((s) => (
+                <div key={s.label} className="report-row py-4">
                   <dt className="font-medium text-muted-foreground">{s.label}</dt>
-                  <dd className={"text-3xl font-extrabold tabular-nums tracking-tight md:text-4xl " + (i === 0 ? "text-primary" : "text-foreground")}>{s.value}</dd>
+                  <dd className="text-3xl md:text-4xl">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -166,25 +161,25 @@ export default function Cases() {
                 <AnimatedSection key={c.title}>
                   <article className="grid gap-8 border-b border-border py-10 lg:grid-cols-[1fr,1fr,1.1fr] lg:gap-12 [&>*]:min-w-0">
                     <div>
-                      <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary">
-                        <Award className="h-4 w-4" aria-hidden="true" />
+                      <p className="mb-3 flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                        <Award className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                         Case de Sucesso
                       </p>
-                      <h3 className="text-2xl font-extrabold tracking-tight text-foreground">{c.title}</h3>
-                      <p className="mt-4 text-sm font-semibold text-muted-foreground">Desafio:</p>
+                      <h3 className="text-2xl font-semibold text-foreground">{c.title}</h3>
+                      <p className="mt-4 text-sm font-medium text-muted-foreground">Desafio:</p>
                       <p className="mt-1 leading-relaxed text-foreground">{c.challenge}</p>
                     </div>
                     <div className="lg:border-l lg:border-border lg:pl-12">
-                      <p className="text-sm font-semibold text-muted-foreground">Estratégia MAVI:</p>
+                      <p className="text-sm font-medium text-muted-foreground">Estratégia MAVI:</p>
                       <p className="mt-1 leading-relaxed text-foreground">{c.strategy}</p>
                     </div>
-                    <div className="rounded-2xl bg-primary/5 p-6">
-                      <p className="text-sm font-semibold text-primary">Resultados:</p>
-                      <p className="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-primary md:text-3xl">{lead}</p>
-                      <ul className="mt-4 grid gap-2 border-t border-primary/15 pt-4">
+                    <div className="rounded-2xl bg-secondary p-6">
+                      <p className="text-sm font-medium text-muted-foreground">Resultados:</p>
+                      <p className="mt-2 text-2xl font-semibold leading-tight tabular-nums text-primary md:text-3xl">{lead}</p>
+                      <ul className="mt-4 grid gap-2 border-t border-border pt-4">
                         {rest.map((r) => (
                           <li key={r} className="flex items-start gap-2.5 font-medium text-foreground">
-                            <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                            <TrendingUp className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                             {r}
                           </li>
                         ))}
@@ -208,7 +203,7 @@ export default function Cases() {
         title="Quer que a gente resolva um problema de verdade?"
         text="30 minutos pelo WhatsApp. A gente vê sua situação e fala o que faria."
         primary={{ label: "Quero uma consultoria", href: "/contato" }}
-        secondary={{ label: "Conhecer o HUBRS CRM", href: "/hubrs-crm" }}
+        secondary={{ label: "Ver serviços", href: "/servicos" }}
       />
     </Layout>
   );

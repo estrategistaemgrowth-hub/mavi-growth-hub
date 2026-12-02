@@ -13,8 +13,6 @@ const services = [
   { name: "Marketplaces & ERP", href: "/servicos/marketplaces" },
   { name: "Sites e Landing Pages", href: "/servicos/sites" },
   { name: "Automação & IA", href: "/servicos/automacao" },
-  { name: "Micro SaaS", href: "/servicos/micro-saas" },
-  { name: "CRM HUBRS", href: "/hubrs-crm" },
 ];
 
 const segmentsList = [
@@ -29,9 +27,7 @@ const navItems = [
   { name: "Sobre a MAVI", href: "/sobre" },
   { name: "Serviços", href: "/servicos", hasDropdown: true, dropdownType: "services" as const },
   { name: "Segmentos", href: "/segmentos", hasDropdown: true, dropdownType: "segments" as const },
-  
   { name: "Cases & Clientes", href: "/cases" },
-  { name: "Micro SaaS", href: "/servicos/micro-saas", highlight: true },
   { name: "Contato", href: "/contato" },
 ];
 
@@ -74,12 +70,10 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed z-50 transition-all duration-300",
-        isScrolled
-          ? "top-4 left-4 right-4 bg-background/80 backdrop-blur-xl shadow-2xl rounded-xl border border-border/50"
-          : isLightPage
-            ? "top-0 left-0 right-0 bg-background/95 backdrop-blur-md shadow-md"
-            : "top-0 left-0 right-0 bg-transparent"
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
+        isScrolled || isLightPage
+          ? "border-border bg-background/95 backdrop-blur"
+          : "border-transparent bg-transparent"
       )}
     >
       <div className="container-mavi">
@@ -134,8 +128,7 @@ export function Header() {
                               key={dropdownItem.name}
                               to={dropdownItem.href}
                               className={cn(
-                                "block px-4 py-2 text-sm text-foreground hover:bg-muted hover:text-primary transition-colors",
-                                dropdownItem.name === "Micro SaaS" && "text-primary font-medium"
+                                "block px-4 py-2 text-sm text-foreground hover:bg-muted hover:text-primary transition-colors"
                               )}
                             >
                               {dropdownItem.name}
@@ -150,12 +143,10 @@ export function Header() {
                     to={item.href}
                     className={cn(
                       "px-3 py-2 text-sm font-medium transition-colors rounded-md whitespace-nowrap",
-                      item.highlight
-                        ? "text-primary hover:text-primary/80"
-                        : isScrolled || isLightPage
-                          ? "text-foreground hover:text-primary"
-                          : "text-mavi-white/90 hover:text-mavi-white",
-                      location.pathname === item.href && !item.highlight && "text-primary"
+                      isScrolled || isLightPage
+                        ? "text-foreground hover:text-primary"
+                        : "text-mavi-white/90 hover:text-mavi-white",
+                      location.pathname === item.href && "text-primary"
                     )}
                   >
                     {item.name}
@@ -167,11 +158,6 @@ export function Header() {
 
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
-            <Button asChild variant={isScrolled || isLightPage ? "outline" : "heroOutline"} size="sm">
-            <a href="https://crm.hubrs.com.br/pt/users/sign_in" target="_blank" rel="noopener noreferrer">
-                Login do CRM
-              </a>
-            </Button>
             <Button asChild variant={isScrolled || isLightPage ? "default" : "hero"} size="sm">
               <Link to="/diagnostico-gratuito">Diagnóstico Gratuito</Link>
             </Button>
@@ -227,8 +213,7 @@ export function Header() {
                               key={dropdownItem.name}
                               to={dropdownItem.href}
                               className={cn(
-                                "block px-4 py-2 text-sm text-muted-foreground hover:text-primary",
-                                dropdownItem.name === "Micro SaaS" && "text-primary font-medium"
+                                "block px-4 py-2 text-sm text-muted-foreground hover:text-primary"
                               )}
                             >
                               {dropdownItem.name}
@@ -242,7 +227,7 @@ export function Header() {
                       to={item.href}
                       className={cn(
                         "block px-4 py-3 rounded-md hover:bg-muted",
-                        item.highlight ? "text-primary font-medium" : "text-foreground"
+                        location.pathname === item.href ? "text-primary" : "text-foreground"
                       )}
                     >
                       {item.name}
@@ -250,12 +235,7 @@ export function Header() {
                   )}
                 </div>
               ))}
-              <div className="pt-4 px-4 space-y-2">
-                <Button asChild variant="outline" className="w-full">
-                  <a href="https://crm.hubrs.com.br/pt/users/sign_in" target="_blank" rel="noopener noreferrer">
-                    Login do CRM
-                  </a>
-                </Button>
+              <div className="pt-4 px-4">
                 <Button asChild className="w-full">
                   <Link to="/diagnostico-gratuito">Diagnóstico Gratuito</Link>
                 </Button>

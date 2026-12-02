@@ -16,7 +16,6 @@ import {
 } from "@/components/ui/select";
 import { FaqBlock } from "@/components/service/ServiceBlocks";
 import {
-  Zap,
   Star,
   ArrowRight,
   CheckCircle2,
@@ -114,7 +113,7 @@ const DIFERENCIAIS = [
   {
     icon: RefreshCw,
     title: "CRM & Recompra",
-    desc: "O HUBRS automatiza o atendimento e traz o cliente de volta pra comprar de novo, sem depender só de anúncio.",
+    desc: "CRM e automação de atendimento que trazem o cliente de volta pra comprar de novo, sem depender só de anúncio.",
   },
 ];
 
@@ -123,7 +122,7 @@ const ENTREGAS = [
   { icon: Megaphone, label: "Redes Sociais & Criativos", href: "/servicos/redes-sociais" },
   { icon: Store, label: "Marketplaces", href: "/servicos/marketplaces" },
   { icon: MonitorSmartphone, label: "Site & CRO", href: "/servicos/sites" },
-  { icon: RefreshCw, label: "CRM HUBRS", href: "/hubrs-crm" },
+  { icon: RefreshCw, label: "CRM & Automação", href: "/servicos/automacao" },
 ];
 
 const CASES = [
@@ -284,11 +283,11 @@ export default function AssessoriaEcommerce() {
   }
 
   const fieldClass = (hasError?: string) =>
-    `h-12 rounded-xl bg-background text-base focus-visible:border-primary focus-visible:ring-primary/30 ${hasError ? "border-red-500" : "border-input"}`;
-  const labelClass = "mb-1.5 block text-sm font-semibold text-foreground";
+    `h-12 rounded-lg bg-background text-base focus-visible:border-primary focus-visible:ring-primary/30 ${hasError ? "border-red-500" : "border-input"}`;
+  const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
   const errorClass = "mt-1.5 text-xs font-medium text-red-600";
-  const pillLabel = "mb-4 inline-flex w-fit rounded-full bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary";
-  const sectionTitle = "text-3xl font-extrabold leading-[1.08] tracking-tight text-foreground text-balance md:text-4xl";
+  const pillLabel = "mb-4 block text-sm font-medium text-muted-foreground";
+  const sectionTitle = "text-3xl font-semibold leading-[1.08] tracking-tight text-foreground text-balance md:text-4xl";
 
   return (
     <div className="bg-background">
@@ -302,30 +301,27 @@ export default function AssessoriaEcommerce() {
       <section className="relative overflow-hidden bg-background">
         <div className="container-mavi flex items-center justify-between py-5">
           <img src={logoMavi} alt="MAVI" className="h-7 w-auto" />
-          <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5">
-            <span className="h-2 w-2 rounded-full bg-green-600 ring-[3px] ring-green-600/20" />
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-green-600" />
             <span className="text-xs font-medium text-muted-foreground">Diagnóstico gratuito</span>
           </div>
         </div>
 
         <div className="container-mavi pb-14 pt-8 text-center md:pb-20 md:pt-14">
           <motion.span
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pl-2 pr-3.5 text-[13px] font-semibold text-muted-foreground"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25 }}
+            className="mb-6 block text-sm text-muted-foreground"
           >
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-primary/10 text-primary">
-              <Zap className="h-3.5 w-3.5" />
-            </span>
             Growth Marketing para E-commerce
           </motion.span>
 
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mx-auto mb-5 max-w-4xl text-[2.25rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-foreground text-balance sm:text-5xl lg:text-[4rem]"
+            transition={{ duration: 0.3, delay: 0.05 }}
+            className="mx-auto mb-5 max-w-4xl text-[2.25rem] font-semibold leading-[1.06] tracking-[-0.03em] text-foreground text-balance sm:text-5xl lg:text-[4rem]"
           >
             Sua loja pode vender muito mais
             {/* A frase mais longa invisível reserva a altura: a troca não empurra o layout */}
@@ -346,9 +342,9 @@ export default function AssessoriaEcommerce() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ duration: 0.3, delay: 0.1 }}
             className="mx-auto mb-9 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
           >
             Em <strong className="text-foreground">30 minutos</strong>, um especialista da MAVI analisa seu e-commerce
@@ -356,22 +352,24 @@ export default function AssessoriaEcommerce() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.3, delay: 0.15 }}
           >
-            <button
+            <Button
+              type="button"
+              variant="hero"
+              size="xl"
               onClick={scrollToForm}
-              className="group relative inline-flex min-h-14 w-full touch-manipulation items-center justify-center gap-2 whitespace-normal rounded-full bg-primary px-8 py-4 text-base font-bold text-white shadow-magenta transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-primary/90 sm:w-auto"
+              className="group h-auto min-h-14 w-full touch-manipulation whitespace-normal py-4 sm:w-auto"
             >
-              <Zap className="h-4 w-4 shrink-0" />
               Quero meu diagnóstico gratuito de 30 minutos
-              <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+            </Button>
           </motion.div>
 
           <div className="mt-6 flex items-center justify-center gap-2">
-            <div className="flex gap-0.5 text-amber-500">
+            <div className="flex gap-0.5 text-foreground/70" aria-hidden="true">
               {[1, 2, 3, 4, 5].map((i) => (
                 <Star key={i} className="h-3.5 w-3.5 fill-current" />
               ))}
@@ -398,25 +396,25 @@ export default function AssessoriaEcommerce() {
 
             {/* Dois passos em sequência real, ligados por uma linha */}
             <ol className="relative mt-9 grid gap-6 pl-0">
-              <span className="absolute bottom-6 left-[19px] top-6 w-px bg-border" aria-hidden="true" />
+              <span className="absolute bottom-6 left-5 top-6 w-px -translate-x-1/2 bg-border" aria-hidden="true" />
               <li className="relative flex items-start gap-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-white">1</span>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold tabular-nums text-white">1</span>
                 <div className="pt-1.5">
-                  <p className="font-bold text-foreground">Complete o formulário</p>
+                  <p className="font-semibold text-foreground">Complete o formulário</p>
                   <p className="mt-0.5 text-[15px] text-muted-foreground">Leva menos de 1 minuto. Seus dados ficam protegidos.</p>
                 </div>
               </li>
               <li className="relative flex items-start gap-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-primary bg-background text-sm font-bold text-primary">2</span>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border bg-background text-sm font-semibold tabular-nums text-foreground">2</span>
                 <div className="pt-1.5">
-                  <p className="font-bold text-foreground">Agende seus 30 minutos de diagnóstico</p>
+                  <p className="font-semibold text-foreground">Agende seus 30 minutos de diagnóstico</p>
                   <p className="mt-0.5 text-[15px] text-muted-foreground">Um especialista da MAVI chama no WhatsApp pra marcar o melhor horário.</p>
                 </div>
               </li>
             </ol>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-border border-t-4 border-t-primary bg-card shadow-[0_2px_2px_hsl(325_25%_9%/0.03),0_8px_8px_-4px_hsl(325_25%_9%/0.08)]">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-md">
             <form onSubmit={handleSubmit} className="space-y-4 p-6 md:p-8">
               <div>
                 <Label className={labelClass}>Seu nome</Label>
@@ -513,7 +511,7 @@ export default function AssessoriaEcommerce() {
                 type="submit"
                 variant="hero"
                 disabled={isSubmitting}
-                className="mt-2 h-14 w-full touch-manipulation rounded-full text-base font-bold"
+                className="mt-2 h-14 w-full touch-manipulation rounded-full text-base font-semibold"
               >
                 {isSubmitting ? (
                   <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Enviando...</>
@@ -536,10 +534,10 @@ export default function AssessoriaEcommerce() {
           </div>
           <div className="grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10">
             {DIFERENCIAIS.map((d) => (
-              <div key={d.title} className="group flex gap-4 border-b border-border py-6">
-                <d.icon className="mt-0.5 h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-hover:scale-110" strokeWidth={1.8} />
+              <div key={d.title} className="flex gap-4 border-b border-border py-6">
+                <d.icon className="mt-1 h-[18px] w-[18px] shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <h3 className="text-lg font-bold tracking-tight text-foreground">{d.title}</h3>
+                  <h3 className="text-lg font-semibold tracking-tight text-foreground">{d.title}</h3>
                   <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{d.desc}</p>
                 </div>
               </div>
@@ -562,11 +560,11 @@ export default function AssessoriaEcommerce() {
                 href={e.href}
                 className="group flex items-center gap-4 border-b border-border py-5 text-lg font-semibold text-foreground"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
-                  <e.icon className="h-5 w-5" />
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-secondary text-muted-foreground transition-colors duration-200 group-hover:text-foreground">
+                  <e.icon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
                 </span>
-                <span className="transition-transform duration-300 ease-out group-hover:translate-x-1">{e.label}</span>
-                <ArrowRight className="ml-auto h-5 w-5 text-muted-foreground transition-[color,transform] duration-300 group-hover:translate-x-1 group-hover:text-primary" />
+                <span className="transition-colors duration-200 group-hover:text-primary">{e.label}</span>
+                <ArrowRight className="ml-auto h-[18px] w-[18px] text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-primary" strokeWidth={1.5} aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -577,8 +575,8 @@ export default function AssessoriaEcommerce() {
       <section className="bg-background pb-16 md:pb-28">
         <div className="container-mavi">
           <div className="rounded-2xl bg-primary px-6 py-12 text-white md:px-14 md:py-16">
-            <span className="mb-4 inline-flex w-fit rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold">Quem somos</span>
-            <h2 className="max-w-3xl text-3xl font-extrabold leading-[1.08] tracking-tight text-balance md:text-4xl">
+            <span className="mb-4 block text-sm font-medium text-white/80">Quem somos</span>
+            <h2 className="max-w-3xl text-3xl font-semibold leading-[1.08] tracking-tight text-balance md:text-4xl">
               Especialistas em e-commerce, não uma agência genérica de anúncios
             </h2>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">
@@ -593,7 +591,7 @@ export default function AssessoriaEcommerce() {
                 { n: "127%", label: "Crescimento médio" },
               ].map((s) => (
                 <div key={s.label} className="bg-primary px-5 py-5">
-                  <p className="text-3xl font-extrabold tracking-tight md:text-4xl">{s.n}</p>
+                  <p className="text-3xl font-semibold tabular-nums tracking-tight md:text-4xl">{s.n}</p>
                   <p className="mt-1 text-sm text-white/85">{s.label}</p>
                 </div>
               ))}
@@ -611,23 +609,23 @@ export default function AssessoriaEcommerce() {
             {CASES.map((c) => (
               <div key={c.title} className="grid gap-6 border-b border-border py-8 md:grid-cols-[1.1fr,1fr] md:gap-14">
                 <div className="flex gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-                    <c.icon className="h-5 w-5" />
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-secondary text-muted-foreground">
+                    <c.icon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-primary">
-                      <Award className="h-4 w-4" /> Case de Sucesso
+                    <p className="mb-1 flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+                      <Award className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Case de Sucesso
                     </p>
-                    <h3 className="text-xl font-bold tracking-tight text-foreground">{c.title}</h3>
+                    <h3 className="text-xl font-semibold tracking-tight text-foreground">{c.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{c.challenge}</p>
                   </div>
                 </div>
                 <div>
-                  <p className="text-2xl font-extrabold leading-tight tracking-tight text-primary md:text-3xl">{c.results[0]}</p>
+                  <p className="text-2xl font-semibold leading-tight tabular-nums tracking-tight text-primary md:text-3xl">{c.results[0]}</p>
                   <ul className="mt-3 grid gap-1.5">
                     {c.results.slice(1).map((r) => (
-                      <li key={r} className="flex items-start gap-2 text-[15px] font-medium text-foreground">
-                        <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <li key={r} className="flex items-start gap-2 text-[15px] font-medium tabular-nums text-foreground">
+                        <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                         {r}
                       </li>
                     ))}
@@ -642,22 +640,25 @@ export default function AssessoriaEcommerce() {
       <FaqBlock title="Perguntas Frequentes" faqs={FAQS} />
 
       {/* CTA FINAL */}
-      <section className="border-t border-primary/15 bg-primary/5 py-16 text-center md:py-24">
+      <section className="border-t border-border bg-primary/5 py-16 text-center md:py-24">
         <div className="container-mavi">
-          <h2 className="mx-auto max-w-3xl text-3xl font-extrabold leading-[1.08] tracking-tight text-foreground text-balance md:text-5xl">
+          <h2 className="mx-auto max-w-3xl text-3xl font-semibold leading-[1.08] tracking-tight text-foreground text-balance md:text-5xl">
             Pronto pra descobrir onde sua loja está perdendo venda?
           </h2>
           <p className="mx-auto mb-9 mt-5 max-w-xl text-lg text-muted-foreground">
             30 minutos, sem custo, sem compromisso. Só clareza sobre o que fazer agora.
           </p>
-          <button
+          <Button
+            type="button"
+            variant="hero"
+            size="xl"
             onClick={scrollToForm}
-            className="group inline-flex min-h-14 w-full touch-manipulation items-center justify-center gap-2 whitespace-normal rounded-full bg-primary px-8 py-4 text-base font-bold text-white shadow-magenta transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-primary/90 sm:w-auto"
+            className="group h-auto min-h-14 w-full touch-manipulation whitespace-normal py-4 sm:w-auto"
           >
-            Agendar meu diagnóstico gratuito <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
+            Agendar meu diagnóstico gratuito <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+          </Button>
           <div className="mt-6 flex items-center justify-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-green-600" />
+            <CheckCircle2 className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
             <span className="text-sm text-muted-foreground">Sem compromisso · Resposta em horário comercial</span>
           </div>
         </div>

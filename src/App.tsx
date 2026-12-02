@@ -6,12 +6,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Navigate } from "react-router-dom";
-import { ScrollProgress } from "@/components/ScrollProgress";
 import Index from "./pages/Index";
 import Sobre from "./pages/Sobre";
 import Servicos from "./pages/Servicos";
 import Cases from "./pages/Cases";
-import HubRSCRM from "./pages/HubRSCRM";
 import Contato from "./pages/Contato";
 import ServicoEcommerce from "./pages/servicos/Ecommerce";
 import ServicoPerformance from "./pages/servicos/Performance";
@@ -19,7 +17,6 @@ import ServicoRedesSociais from "./pages/servicos/RedesSociais";
 import ServicoMarketplaces from "./pages/servicos/Marketplaces";
 import ServicoSites from "./pages/servicos/Sites";
 import ServicoAutomacao from "./pages/servicos/Automacao";
-import ServicoMicroSaas from "./pages/servicos/MicroSaas";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import AdminLogin from "./pages/admin/AdminLogin";
@@ -62,7 +59,6 @@ export const AppRoutes = () => (
       <>
         <PageTracker />
         <ScrollToTop />
-        <ScrollProgress />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/sobre" element={<Sobre />} />
@@ -82,7 +78,8 @@ export const AppRoutes = () => (
           />
           <Route path="/servicos/sites" element={<ServicoSites />} />
           <Route path="/servicos/automacao" element={<ServicoAutomacao />} />
-          <Route path="/servicos/micro-saas" element={<ServicoMicroSaas />} />
+          {/* Serviços descontinuados: links antigos e do Google caem no serviço mais próximo */}
+          <Route path="/servicos/micro-saas" element={<Navigate to="/servicos" replace />} />
           <Route path="/segmentos" element={<Segmentos />} />
           <Route path="/segmentos/imobiliarias" element={<SegmentoImobiliarias />} />
           <Route path="/segmentos/industria" element={<SegmentoIndustria />} />
@@ -94,7 +91,7 @@ export const AppRoutes = () => (
           <Route path="/admin/blog/novo" element={<AdminBlogEditor />} />
           <Route path="/admin/blog/editar/:id" element={<AdminBlogEditor />} />
           <Route path="/cases" element={<Cases />} />
-          <Route path="/hubrs-crm" element={<HubRSCRM />} />
+          <Route path="/hubrs-crm" element={<Navigate to="/servicos/automacao" replace />} />
           <Route path="/contato" element={<Contato />} />
           <Route path="/privacidade" element={<PoliticaPrivacidade />} />
           <Route path="/termos" element={<TermosUso />} />

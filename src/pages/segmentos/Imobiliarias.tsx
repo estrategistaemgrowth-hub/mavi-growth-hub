@@ -55,7 +55,7 @@ const solutions = [
   },
   {
     icon: Users,
-    title: "CRM HUBRS para Corretores",
+    title: "CRM para Corretores",
     description:
       "Gestão completa do funil de vendas, distribuição automática de leads e acompanhamento de performance.",
   },
@@ -131,7 +131,7 @@ const faqs = [
   {
     question: "Como funciona a integração com o CRM?",
     answer:
-      "O CRM HUBRS recebe automaticamente todos os leads das campanhas, distribui entre corretores, envia mensagens automáticas de boas-vindas e permite acompanhar todo o funil de vendas.",
+      "O CRM recebe automaticamente todos os leads das campanhas, distribui entre corretores, envia mensagens automáticas de boas-vindas e permite acompanhar todo o funil de vendas.",
   },
   {
     question: "Vocês criam sites para imobiliárias?",
@@ -186,8 +186,8 @@ const SegmentoImobiliarias = () => {
         solutions={solutions}
         benefitsTitle="O que sua imobiliária ganha com a MAVI"
         benefits={benefits}
-        crmTitle="Conheça o CRM HUBRS"
-        crmText="Desenvolvido pela MAVI, o HUBRS é o CRM ideal para imobiliárias que querem organizar leads, automatizar follow-up e acompanhar a performance de cada corretor."
+        crmTitle="CRM integrado às campanhas"
+        crmText="A gente implanta e integra o CRM às suas campanhas pra organizar leads, automatizar o follow-up e acompanhar a performance de cada corretor."
         processSubtitle="Nosso processo para gerar resultados consistentes para imobiliárias"
         process={process}
         faqSubtitle="Tire suas dúvidas sobre marketing digital para imobiliárias"

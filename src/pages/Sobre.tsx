@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/Layout";
 import { SEO, generateBreadcrumbSchema, generateFAQSchema } from "@/components/SEO";
 import { AnimatedSection } from "@/components/AnimatedSection";
@@ -10,8 +8,6 @@ import {
   BarChart3,
   Rocket,
   MessageSquare,
-  Zap,
-  ArrowRight,
 } from "lucide-react";
 
 const timeline = [
@@ -31,26 +27,16 @@ const timeline = [
     description: "Desenvolvimento de metodologia própria de gestão de tráfego e otimização de campanhas.",
   },
   {
-    year: "2024",
-    title: "Criação do HubRS CRM",
-    description: "Lançamento do CRM próprio como extensão natural da metodologia, integrando vendas, WhatsApp e IA.",
-  },
-  {
     year: "2025",
     title: "Foco em Growth Marketing",
     description: "Expansão para estratégias completas de Growth Marketing: funis de aquisição, retenção, LTV e metodologias proprietárias para escalar negócios com previsibilidade.",
-  },
-  {
-    year: "2026",
-    title: "Micro SaaS para Performance",
-    description: "Desenvolvimento de sistemas sob medida para mensurar e automatizar dados de performance: dashboards, integrações e ferramentas próprias que transformam operação em vantagem competitiva.",
   },
 ];
 
 const team = [
   { role: "Head de Performance", description: "Estratégia e liderança de campanhas" },
   { role: "Especialista em E-commerce", description: "Implantação e otimização de lojas" },
-  { role: "Especialista em CRM & Automação", description: "Configuração do HubRS e fluxos" },
+  { role: "Especialista em CRM & Automação", description: "Configuração de CRM e fluxos" },
   { role: "Gestor de Tráfego", description: "Mídia paga e otimização diária" },
   { role: "Social Media", description: "Conteúdo estratégico e criativos" },
   { role: "Especialista em Marketplaces", description: "Gestão de canais e integrações" },
@@ -89,12 +75,8 @@ const faqs = [
     answer: "Atendemos e-commerces, imobiliárias, indústrias, clínicas de saúde e estética, e negócios B2B. Nossa metodologia é adaptada para cada segmento com estratégias específicas de crescimento.",
   },
   {
-    question: "A MAVI desenvolve sistemas e Micro SaaS?",
-    answer: "Sim. A partir de 2026, a MAVI expandiu para desenvolvimento de Micro SaaS sob medida, sistemas personalizados para automatizar processos, mensurar dados de performance e eliminar dependência de softwares genéricos.",
-  },
-  {
     question: "Como a MAVI usa inteligência artificial?",
-    answer: "Usamos IA em campanhas de performance, automação de atendimento via WhatsApp, desenvolvimento acelerado de sistemas e análise de dados. A tecnologia é aplicada para gerar mais resultado com menos tempo.",
+    answer: "Usamos IA em campanhas de performance, automação de atendimento via WhatsApp e análise de dados. A tecnologia é aplicada para gerar mais resultado com menos tempo.",
   },
   {
     question: "A MAVI trabalha com empresas de outros estados?",
@@ -121,7 +103,7 @@ export default function Sobre() {
         "name": "Robson Fernandes",
         "jobTitle": "Fundador e Estrategista de Growth",
         "worksFor": { "@id": "https://www.agenciamavi.com.br/#organization" },
-        "knowsAbout": ["Growth Marketing", "E-commerce", "Micro SaaS", "Tráfego Pago", "CRM"],
+        "knowsAbout": ["Growth Marketing", "E-commerce", "Tráfego Pago", "CRM"],
         "url": "https://www.agenciamavi.com.br/sobre"
       }
     ]
@@ -143,13 +125,8 @@ export default function Sobre() {
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-background pb-16 pt-32 md:pb-20 md:pt-40">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-80"
-          style={{ background: "linear-gradient(180deg, hsl(336 100% 45% / 0.035), transparent)" }}
-          aria-hidden="true"
-        />
         <AnimatedSection animation="fadeInUp" className="container-mavi relative">
-          <h1 className="max-w-[16ch] text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-foreground text-balance sm:text-5xl lg:text-[4.2rem]">
+          <h1 className="max-w-[16ch] text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-foreground text-balance sm:text-5xl lg:text-[4.2rem]">
             Quem é a <span className="text-primary">MAVI</span> Marketing?
           </h1>
           <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted-foreground md:text-xl">
@@ -168,7 +145,7 @@ export default function Sobre() {
                 Começamos em 2019 atendendo pequenas empresas locais. A pergunta sempre foi a mesma: quanto entrou de receita pra cada real investido em mídia?
               </p>
               <p>
-                Em 2020 entramos pesado em e-commerce na Tray. Em 2024 lançamos o HubRS CRM porque planilha e WhatsApp solto não escalam. Hoje o CRM roda a operação de vendas dos clientes que atendemos.
+                Em 2020 entramos pesado em e-commerce na Tray. Depois ligamos CRM e WhatsApp às campanhas, porque planilha e conversa solta não escalam.
               </p>
               <p>
                 Mais de 500 negócios passaram pela MAVI. De loja com R$10k/mês a operação com 7 dígitos mensais. O método é o mesmo: tráfego, CRM e automação amarrados na mesma métrica de receita.
@@ -187,8 +164,8 @@ export default function Sobre() {
                     }
                     aria-hidden="true"
                   />
-                  <span className="text-4xl font-extrabold tabular-nums tracking-tight text-primary md:text-5xl">{item.year}</span>
-                  <h3 className="mt-2 text-xl font-bold tracking-tight text-foreground">{item.title}</h3>
+                  <span className="text-4xl font-semibold tabular-nums tracking-tight text-foreground md:text-5xl">{item.year}</span>
+                  <h3 className="mt-2 text-xl font-semibold text-foreground">{item.title}</h3>
                   <p className="mt-1.5 max-w-[52ch] leading-relaxed text-muted-foreground">{item.description}</p>
                 </AnimatedSection>
               </li>
@@ -207,8 +184,8 @@ export default function Sobre() {
                 key={item.title}
                 className="border-b border-border py-7 sm:pr-6 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:[&:not(:first-child)]:pl-6"
               >
-                <item.icon className="mb-4 h-[30px] w-[30px] text-primary" strokeWidth={1.6} aria-hidden="true" />
-                <h3 className="mb-2 text-lg font-bold tracking-tight text-foreground">{item.title}</h3>
+                <item.icon className="mb-4 h-[18px] w-[18px] text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
+                <h3 className="mb-2 text-lg font-semibold text-foreground">{item.title}</h3>
                 <p className="text-[15px] leading-relaxed text-muted-foreground">{item.description}</p>
               </AnimatedSection>
             ))}
@@ -222,73 +199,17 @@ export default function Sobre() {
           <BlockHead title="Nosso time" subtitle="Especialistas dedicados a cada área do seu projeto." />
           <div className="grid gap-x-12 border-t border-border md:grid-cols-2">
             {team.map((member) => (
-              <AnimatedSection key={member.role} className="group flex items-center gap-4 border-b border-border py-5">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Users className="h-5 w-5" aria-hidden="true" />
+              <AnimatedSection key={member.role} className="flex items-center gap-4 border-b border-border py-5">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-secondary text-muted-foreground">
+                  <Users className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="font-bold tracking-tight text-foreground">{member.role}</h3>
+                  <h3 className="font-semibold text-foreground">{member.role}</h3>
                   <p className="text-[15px] text-muted-foreground">{member.description}</p>
                 </div>
               </AnimatedSection>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* HubRS CRM: texto à esquerda, bloco magenta à direita */}
-      <section className="bg-background py-20 md:py-28">
-        <div className="container-mavi grid items-center gap-12 lg:grid-cols-2 lg:gap-20 [&>*]:min-w-0">
-          <AnimatedSection animation="fadeInUp">
-            <h2 className="text-3xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
-              HubRS CRM: o motor por trás da operação
-            </h2>
-            <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-muted-foreground">
-              Cansamos de ver lead bom morrer no WhatsApp do vendedor. Construímos o HubRS pra puxar o lead da campanha, qualificar com IA e empurrar pro funil até virar venda.
-            </p>
-            <ul className="mb-8 mt-7 grid gap-3">
-              {[
-                "Centralização de todos os contatos e leads",
-                "Automação de WhatsApp com IA",
-                "Integração direta com Meta Ads",
-                "Funil visual para acompanhamento de vendas",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-3 border-b border-border pb-3 font-medium text-foreground">
-                  <Zap className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Button asChild variant="hero" size="lg" className="group">
-              <Link to="/hubrs-crm">
-                Conhecer o HubRS CRM
-                <ArrowRight className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </Button>
-          </AnimatedSection>
-
-          <AnimatedSection animation="fadeInUp" delay={100}>
-            <div className="rounded-2xl bg-primary p-8 text-white md:p-10">
-              <div className="mb-8 flex items-center gap-4">
-                <MessageSquare className="h-12 w-12 shrink-0" strokeWidth={1.6} aria-hidden="true" />
-                <div>
-                  <h3 className="text-3xl font-extrabold tracking-tight">HubRS CRM</h3>
-                  <p className="font-semibold text-white/85">Desenvolvido pela MAVI</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/25">
-                {[
-                  { v: "24/7", l: "Atendimento IA" },
-                  { v: "3x", l: "Mais conversões" },
-                ].map((s) => (
-                  <div key={s.l} className="bg-primary px-5 py-4">
-                    <p className="text-3xl font-extrabold tracking-tight">{s.v}</p>
-                    <p className="text-sm text-white/85">{s.l}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </AnimatedSection>
         </div>
       </section>
 

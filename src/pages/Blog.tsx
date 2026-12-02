@@ -7,7 +7,6 @@ import { SEO, generateBreadcrumbSchema } from "@/components/SEO";
 import { BlogCard } from "@/components/BlogCard";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Newspaper } from "lucide-react";
 
 interface BlogPost {
   id: string;
@@ -116,13 +115,10 @@ export default function Blog() {
       {/* Hero */}
       <section className="bg-background pb-10 pt-32 md:pt-40">
         <div className="container-mavi">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pl-2.5 pr-3.5 text-[13px] font-semibold text-muted-foreground">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-primary/10 text-primary">
-              <Newspaper className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
+          <span className="block text-sm font-medium text-muted-foreground">
             Blog
           </span>
-          <h1 className="mb-4 mt-6 text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl">
+          <h1 className="mb-4 mt-4 text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl">
             Blog <span className="text-primary">MAVI</span>
           </h1>
           <p className="max-w-[58ch] text-lg leading-relaxed text-muted-foreground md:text-xl">
@@ -143,8 +139,8 @@ export default function Blog() {
                 aria-pressed={on}
                 onClick={() => setCategory(cat.slug)}
                 className={cn(
-                  "shrink-0 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors",
-                  on ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card text-muted-foreground hover:border-primary hover:text-foreground",
+                  "shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                  on ? "border-primary bg-primary/[0.06] text-primary" : "border-input bg-card text-muted-foreground hover:border-foreground/40 hover:text-foreground",
                 )}
               >
                 {cat.name}

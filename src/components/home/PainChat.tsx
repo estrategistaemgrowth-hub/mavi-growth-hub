@@ -45,9 +45,9 @@ const DORES: { icon: LucideIcon; label: string; reply: string; cta: string; href
   {
     icon: Crosshair,
     label: "Não consigo atribuir os resultados corretamente",
-    reply: "Pixel, WhatsApp e CRM desconectados escondem a origem da venda. O HUBRS junta lead, conversa e venda no mesmo funil.",
-    cta: "Conhecer o CRM HUBRS",
-    href: "/hubrs-crm",
+    reply: "Pixel, WhatsApp e CRM desconectados escondem a origem da venda. A gente integra os três pra lead, conversa e venda ficarem no mesmo funil.",
+    cta: "Ver Automação & IA",
+    href: "/servicos/automacao",
   },
 ];
 
@@ -94,7 +94,7 @@ export function PainChat() {
         </div>
       </div>
 
-      <div className="grid min-h-[420px] content-start gap-3 bg-gradient-to-b from-card to-background p-4 sm:p-5" aria-live="polite">
+      <div className="grid min-h-[420px] content-start gap-3 bg-background p-4 sm:p-5" aria-live="polite">
         <div className={bubble}>Oi! Eu sou a Camila, da MAVI.</div>
         <div className={bubble}>Qual é o seu maior desafio de marketing hoje?</div>
 
@@ -105,9 +105,9 @@ export function PainChat() {
                 key={label}
                 type="button"
                 onClick={() => pick(i)}
-                className="flex w-full items-center gap-3 rounded-xl border border-input bg-card px-3.5 py-3 text-left text-sm font-medium text-foreground transition-[border-color,background-color,transform] duration-300 ease-out hover:translate-x-1 hover:border-primary hover:bg-primary/5"
+                className="flex w-full items-center gap-3 rounded-xl border border-input bg-card px-3.5 py-3 text-left text-sm font-medium text-foreground transition-colors duration-200 hover:border-primary hover:bg-primary/5"
               >
-                <Icon className="h-[18px] w-[18px] shrink-0 text-primary" aria-hidden="true" />
+                <Icon className="h-[18px] w-[18px] shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                 {label}
               </button>
             ))}

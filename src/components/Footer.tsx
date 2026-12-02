@@ -13,7 +13,6 @@ const quickLinks = [
   { name: "Segmentos", href: "/segmentos" },
   { name: "Blog", href: "/blog" },
   { name: "Cases & Clientes", href: "/cases" },
-  { name: "CRM HUBRS", href: "/hubrs-crm" },
   { name: "Contato", href: "/contato" },
 ];
 
@@ -22,8 +21,8 @@ const services = [
   { name: "Marketing de Performance", href: "/servicos/performance" },
   { name: "Redes Sociais e Conteúdo", href: "/servicos/redes-sociais" },
   { name: "Marketplaces & ERP", href: "/servicos/marketplaces" },
-  { name: "Micro SaaS", href: "/servicos/micro-saas" },
-  { name: "CRM HUBRS", href: "/hubrs-crm" },
+  { name: "Sites e Landing Pages", href: "/servicos/sites" },
+  { name: "Automação & IA", href: "/servicos/automacao" },
 ];
 
 const segmentsLinks = [

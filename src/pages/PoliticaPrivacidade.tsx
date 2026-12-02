@@ -21,7 +21,7 @@ export default function PoliticaPrivacidade() {
       <section className="pt-32 pb-16 bg-mavi-black">
         <div className="container-mavi">
           <div className="max-w-3xl animate-fade-in-up">
-            <h1 className="text-4xl md:text-5xl font-bold text-mavi-white mb-6">
+            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-mavi-white mb-6">
               Política de <span className="text-primary">Privacidade</span>
             </h1>
             <p className="text-xl text-mavi-white/70 leading-relaxed">
@@ -35,7 +35,7 @@ export default function PoliticaPrivacidade() {
         <div className="max-w-4xl mx-auto prose prose-lg animate-fade-in-up animation-delay-200">
           <div className="space-y-8 text-foreground">
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">1. Introdução</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">1. Introdução</h2>
               <p className="text-muted-foreground leading-relaxed">
                 A MAVI Marketing Digital ("MAVI", "nós", "nosso") está comprometida em proteger a privacidade 
                 e os dados pessoais de nossos clientes, parceiros e visitantes do site. Esta Política de 
@@ -45,7 +45,7 @@ export default function PoliticaPrivacidade() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">2. Dados que Coletamos</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">2. Dados que Coletamos</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Podemos coletar os seguintes tipos de dados pessoais:
               </p>
@@ -58,7 +58,7 @@ export default function PoliticaPrivacidade() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">3. Como Utilizamos seus Dados</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">3. Como Utilizamos seus Dados</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Utilizamos seus dados pessoais para as seguintes finalidades:
               </p>
@@ -73,7 +73,7 @@ export default function PoliticaPrivacidade() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">4. Base Legal para Tratamento</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">4. Base Legal para Tratamento</h2>
               <p className="text-muted-foreground leading-relaxed">
                 O tratamento de dados pessoais é realizado com base nas seguintes hipóteses legais previstas 
                 na LGPD: (i) consentimento do titular; (ii) execução de contrato; (iii) cumprimento de 
@@ -83,7 +83,7 @@ export default function PoliticaPrivacidade() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">5. Compartilhamento de Dados</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">5. Compartilhamento de Dados</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Podemos compartilhar seus dados pessoais com:
               </p>
@@ -99,7 +99,7 @@ export default function PoliticaPrivacidade() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">6. Cookies e Tecnologias de Rastreamento</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">6. Cookies e Tecnologias de Rastreamento</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Utilizamos cookies e tecnologias similares para melhorar sua experiência de navegação, 
                 analisar o tráfego do site e personalizar conteúdos. Você pode gerenciar suas preferências 
@@ -109,7 +109,7 @@ export default function PoliticaPrivacidade() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">7. Segurança dos Dados</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">7. Segurança dos Dados</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Implementamos medidas técnicas e organizacionais apropriadas para proteger seus dados 
                 pessoais contra acesso não autorizado, alteração, divulgação ou destruição. Isso inclui 
@@ -119,7 +119,7 @@ export default function PoliticaPrivacidade() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">8. Retenção de Dados</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">8. Retenção de Dados</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Mantemos seus dados pessoais pelo tempo necessário para cumprir as finalidades descritas 
                 nesta política, ou conforme exigido por lei. Após esse período, os dados serão eliminados 
@@ -128,7 +128,7 @@ export default function PoliticaPrivacidade() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">9. Seus Direitos</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">9. Seus Direitos</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 De acordo com a LGPD, você possui os seguintes direitos:
               </p>
@@ -144,7 +144,7 @@ export default function PoliticaPrivacidade() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">10. Contato do Encarregado (DPO)</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">10. Contato do Encarregado (DPO)</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Para exercer seus direitos ou esclarecer dúvidas sobre esta Política de Privacidade, 
                 entre em contato com nosso Encarregado de Proteção de Dados:
@@ -157,7 +157,7 @@ export default function PoliticaPrivacidade() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">11. Alterações nesta Política</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">11. Alterações nesta Política</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Esta Política de Privacidade pode ser atualizada periodicamente. Recomendamos que você 
                 a revise regularmente. Alterações significativas serão comunicadas através de nosso site 

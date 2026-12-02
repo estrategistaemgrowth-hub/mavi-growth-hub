@@ -3,7 +3,6 @@ import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { ServiceHero, BlockHead } from "@/components/service/ServiceBlocks";
-import { cn } from "@/lib/utils";
 import { SEO, generateBreadcrumbSchema } from "@/components/SEO";
 import {
   ShoppingCart,
@@ -139,21 +138,16 @@ const Segmentos = () => {
               <AnimatedSection key={segment.title}>
                 <Link
                   to={segment.href}
-                  className="group grid gap-5 border-b border-border py-8 transition-colors hover:bg-primary/[0.03] md:grid-cols-[auto,1fr,1fr] md:items-start md:gap-10 md:px-2"
+                  className="group grid gap-5 border-b border-border py-8 transition-colors hover:bg-secondary/60 md:grid-cols-[auto,1fr,1fr] md:items-start md:gap-10 md:px-2"
                 >
-                  <span
-                    className={cn(
-                      "grid h-14 w-14 place-items-center rounded-2xl transition-colors",
-                      segment.featured ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground",
-                    )}
-                  >
-                    <segment.icon className="h-7 w-7" strokeWidth={1.7} aria-hidden="true" />
+                  <span className="grid h-11 w-11 place-items-center rounded-lg bg-secondary text-muted-foreground">
+                    <segment.icon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="text-2xl font-extrabold tracking-tight text-foreground">{segment.title}</h3>
+                      <h3 className="text-2xl font-semibold text-foreground">{segment.title}</h3>
                       {segment.featured && (
-                        <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">Especialidade</span>
+                        <span className="rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-foreground">Especialidade</span>
                       )}
                     </div>
                     <p className="mt-2 max-w-[50ch] leading-relaxed text-muted-foreground">{segment.description}</p>
@@ -180,8 +174,8 @@ const Segmentos = () => {
       <section className="bg-background py-20 md:py-28">
         <div className="container-mavi grid items-center gap-12 lg:grid-cols-2 lg:gap-20 [&>*]:min-w-0">
           <AnimatedSection animation="fadeInUp">
-            <span className="mb-5 inline-flex rounded-full bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary">Por que a MAVI?</span>
-            <h2 className="text-3xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
+            <span className="mb-4 block text-sm font-medium text-muted-foreground">Por que a MAVI?</span>
+            <h2 className="text-3xl font-semibold leading-[1.06] tracking-tight text-foreground text-balance md:text-4xl lg:text-5xl">
               Mais de 15 segmentos atendidos
             </h2>
             <p className="mb-8 mt-4 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
@@ -194,9 +188,9 @@ const Segmentos = () => {
                 { icon: Users, title: "Equipe Especializada", text: "Profissionais certificados em Google, Meta e RD Station dedicados ao seu projeto." },
               ].map((item) => (
                 <div key={item.title} className="flex gap-4 border-b border-border py-5">
-                  <item.icon className="mt-0.5 h-6 w-6 shrink-0 text-primary" strokeWidth={1.8} aria-hidden="true" />
+                  <item.icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                   <div>
-                    <h4 className="font-bold text-foreground">{item.title}</h4>
+                    <h4 className="font-semibold text-foreground">{item.title}</h4>
                     <p className="mt-0.5 text-[15px] leading-relaxed text-muted-foreground">{item.text}</p>
                   </div>
                 </div>
@@ -206,7 +200,7 @@ const Segmentos = () => {
 
           <AnimatedSection animation="fadeInUp" delay={100}>
             <div className="rounded-2xl bg-primary p-10 text-white md:p-14">
-              <div className="text-7xl font-extrabold tracking-tight md:text-8xl">500+</div>
+              <div className="text-7xl font-semibold tracking-tight tabular-nums md:text-8xl">500+</div>
               <p className="mt-4 text-xl font-semibold">Clientes satisfeitos</p>
               <p className="mt-1 text-white/85">Em mais de 15 segmentos diferentes</p>
             </div>
@@ -215,9 +209,9 @@ const Segmentos = () => {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-primary/15 bg-primary/5 py-20 text-center md:py-28">
+      <section className="border-t border-border bg-secondary py-20 text-center md:py-28">
         <AnimatedSection className="container-mavi">
-          <h2 className="text-4xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance md:text-5xl">
+          <h2 className="text-4xl font-semibold leading-[1.06] tracking-tight text-foreground text-balance md:text-5xl">
             Não encontrou seu segmento?
           </h2>
           <p className="mx-auto mb-9 mt-5 max-w-[56ch] text-lg text-muted-foreground">

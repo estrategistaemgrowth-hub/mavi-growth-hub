@@ -21,11 +21,11 @@ export default function TermosUso() {
       <section className="pt-32 pb-16 bg-mavi-black">
         <div className="container-mavi">
           <div className="max-w-3xl animate-fade-in-up">
-            <h1 className="text-4xl md:text-5xl font-bold text-mavi-white mb-6">
+            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-mavi-white mb-6">
               Termos de <span className="text-primary">Uso</span>
             </h1>
             <p className="text-xl text-mavi-white/70 leading-relaxed">
-              Última atualização: Dezembro de 2024
+              Última atualização: Dezembro de 2026
             </p>
           </div>
         </div>
@@ -35,7 +35,7 @@ export default function TermosUso() {
         <div className="max-w-4xl mx-auto prose prose-lg animate-fade-in-up animation-delay-200">
           <div className="space-y-8 text-foreground">
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">1. Aceitação dos Termos</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">1. Aceitação dos Termos</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Ao acessar e utilizar o site da MAVI Marketing Digital (www.agenciamavi.com.br) e nossos 
                 serviços, você concorda com estes Termos de Uso. Se você não concordar com qualquer parte 
@@ -45,7 +45,7 @@ export default function TermosUso() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">2. Descrição dos Serviços</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">2. Descrição dos Serviços</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 A MAVI Marketing Digital oferece serviços de:
               </p>
@@ -56,12 +56,11 @@ export default function TermosUso() {
                 <li>Gestão de marketplaces e integrações com ERP.</li>
                 <li>Desenvolvimento de sites e landing pages.</li>
                 <li>Automação de marketing e implementação de IA.</li>
-                <li>CRM HUBRS para gestão de vendas e relacionamento.</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">3. Uso do Site</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">3. Uso do Site</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Ao utilizar nosso site, você concorda em:
               </p>
@@ -76,18 +75,18 @@ export default function TermosUso() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">4. Propriedade Intelectual</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">4. Propriedade Intelectual</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Todo o conteúdo presente neste site, incluindo mas não limitado a textos, gráficos, 
                 logotipos, ícones, imagens, clipes de áudio, downloads digitais, compilações de dados 
                 e software, é propriedade da MAVI Marketing Digital ou de seus fornecedores de conteúdo 
                 e está protegido pelas leis brasileiras e tratados internacionais de direitos autorais. 
-                A marca "MAVI", "HUBRS" e logos relacionados são marcas registradas.
+                A marca "MAVI" e logos relacionados são marcas registradas.
               </p>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">5. Contratação de Serviços</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">5. Contratação de Serviços</h2>
               <p className="text-muted-foreground leading-relaxed">
                 A contratação de serviços está sujeita a proposta comercial específica e contrato próprio, 
                 que prevalecerá sobre estes Termos de Uso no que for aplicável. Os valores, prazos e 
@@ -97,22 +96,7 @@ export default function TermosUso() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">6. Uso do CRM HUBRS</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                O acesso e uso do CRM HUBRS está sujeito às seguintes condições adicionais:
-              </p>
-              <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                <li>Cada conta é pessoal e intransferível.</li>
-                <li>O cliente é responsável por manter suas credenciais seguras.</li>
-                <li>É proibido compartilhar acesso com terceiros não autorizados.</li>
-                <li>Os dados inseridos no sistema são de responsabilidade do cliente.</li>
-                <li>O uso para fins ilegais resultará em cancelamento imediato.</li>
-                <li>Backups são realizados periodicamente, mas o cliente é responsável por manter cópias de seus dados importantes.</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">7. Limitação de Responsabilidade</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">6. Limitação de Responsabilidade</h2>
               <p className="text-muted-foreground leading-relaxed">
                 A MAVI Marketing Digital não será responsável por danos indiretos, incidentais, especiais, 
                 consequenciais ou punitivos, incluindo perda de lucros, dados, uso, fundo de comércio ou 
@@ -124,7 +108,7 @@ export default function TermosUso() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">8. Resultados de Campanhas</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">7. Resultados de Campanhas</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Os resultados de campanhas de marketing digital dependem de diversos fatores externos 
                 que estão além do controle da MAVI, incluindo: qualidade do produto/serviço do cliente, 
@@ -135,7 +119,7 @@ export default function TermosUso() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">9. Links para Terceiros</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">8. Links para Terceiros</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Nosso site pode conter links para sites de terceiros que não são operados por nós. 
                 Não temos controle sobre e não assumimos responsabilidade pelo conteúdo, políticas de 
@@ -145,7 +129,7 @@ export default function TermosUso() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">10. Modificações</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">9. Modificações</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Reservamo-nos o direito de modificar ou substituir estes Termos de Uso a qualquer momento. 
                 Se uma revisão for material, tentaremos fornecer um aviso com pelo menos 30 dias de 
@@ -155,7 +139,7 @@ export default function TermosUso() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">11. Rescisão</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">10. Rescisão</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Podemos encerrar ou suspender seu acesso imediatamente, sem aviso prévio ou responsabilidade, 
                 por qualquer motivo, incluindo, sem limitação, se você violar estes Termos de Uso. 
@@ -165,7 +149,7 @@ export default function TermosUso() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">12. Lei Aplicável e Foro</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">11. Lei Aplicável e Foro</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Estes Termos de Uso serão regidos e interpretados de acordo com as leis do Brasil, 
                 sem consideração a conflitos de disposições legais. Qualquer disputa decorrente destes 
@@ -175,7 +159,7 @@ export default function TermosUso() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">13. Contato</h2>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">12. Contato</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Se você tiver alguma dúvida sobre estes Termos de Uso, entre em contato conosco:
               </p>

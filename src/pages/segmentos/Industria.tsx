@@ -162,9 +162,9 @@ const faqs = [
       "Utilizamos Google Ads para captar buscas de compradores, LinkedIn Ads para atingir decisores e landing pages otimizadas para converter visitantes em contatos comerciais.",
   },
   {
-    question: "O CRM HUBRS é adequado para vendas industriais?",
+    question: "O CRM é adequado para vendas industriais?",
     answer:
-      "Sim! O HUBRS permite gerenciar todo o funil comercial, acompanhar orçamentos, registrar reuniões e manter o histórico de relacionamento com cada cliente.",
+      "Sim. Configuramos o CRM pra gerenciar todo o funil comercial, acompanhar orçamentos, registrar reuniões e manter o histórico de relacionamento com cada cliente.",
   },
 ];
 
@@ -211,7 +211,7 @@ const SegmentoIndustria = () => {
         benefitsTitle="O que sua indústria ganha com a MAVI"
         benefits={benefits}
         crmTitle="CRM para Vendas B2B"
-        crmText="O CRM HUBRS permite gerenciar todo o funil comercial, acompanhar orçamentos e manter o histórico de relacionamento com clientes industriais."
+        crmText="A gente implanta e integra o CRM pra você gerenciar todo o funil comercial, acompanhar orçamentos e manter o histórico de relacionamento com clientes industriais."
         processSubtitle="Nosso processo para gerar resultados para indústrias"
         process={process}
         faqSubtitle="Tire suas dúvidas sobre marketing digital para indústrias"

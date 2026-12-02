@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SEO } from "@/components/SEO";
-import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 
 // ─── SEO / GEO / AIO Schemas ──────────────────────────────────────────────────
 const ASSESSMENT_SCHEMA = {
@@ -189,7 +189,7 @@ import {
   Check,
   Loader2,
   ChevronRight,
-  Sparkles,
+  ListChecks,
   ArrowRight,
   ShoppingBag,
   TrendingUp,
@@ -204,7 +204,6 @@ import {
   Download,
   FileText,
   Star,
-  Zap,
 } from "lucide-react";
 import logoMavi from "@/assets/logo-mavi-colorida.png";
 import camilaAvatar from "@/assets/camila-avatar.jpg";
@@ -709,34 +708,34 @@ function getPersona(avgScore: number): PersonaData {
       label: "Loja em Construção",
       description:
         "Você está dando os primeiros passos. A base ainda precisa ser estruturada para crescer com consistência e sem desperdiçar investimento.",
-      colorClass: "text-red-600",
+      colorClass: "text-red-700",
     };
   if (avgScore < 50)
     return {
       label: "Loja em Crescimento",
       description:
         "Sua loja tem potencial, mas pontos críticos estão travando o crescimento e custando vendas (e dinheiro) todo mês.",
-      colorClass: "text-orange-600",
+      colorClass: "text-orange-700",
     };
   if (avgScore < 65)
     return {
       label: "Loja em Aceleração",
       description:
         "Você já tem uma base. Os gaps identificados custam receita real. Corrigi-los é o caminho mais rápido para crescer com consistência.",
-      colorClass: "text-yellow-600",
+      colorClass: "text-amber-700",
     };
   if (avgScore < 80)
     return {
       label: "Loja Consolidada",
       description:
         "Sua operação é sólida. O foco agora é escalar com eficiência e fechar os gaps que ainda limitam seu teto de crescimento.",
-      colorClass: "text-blue-600",
+      colorClass: "text-green-700",
     };
   return {
     label: "Loja de Alta Performance",
     description:
       "Você opera no topo. Pequenos ajustes nos pontos mais fracos podem gerar grandes saltos de resultado.",
-    colorClass: "text-green-600",
+    colorClass: "text-green-800",
   };
 }
 
@@ -858,7 +857,7 @@ function ScoreRing({ score, color, size = 148, stroke = 11 }: { score: number; c
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-4xl font-extrabold tabular-nums" style={{ color }}>{display}</span>
+        <span className="text-4xl font-semibold tabular-nums" style={{ color }}>{display}</span>
         <span className="text-[10px] text-muted-foreground">/100</span>
       </div>
     </div>
@@ -1028,8 +1027,6 @@ function validateLeadWhatsapp(raw: string): string | undefined {
 }
 
 export default function Assessment() {
-  // Só visual: desliga os loops infinitos de animação para quem pede menos movimento
-  const reduceMotion = useReducedMotion();
   const [phase, setPhase] = useState<Phase>("url-input");
   const [lojaUrl, setLojaUrl] = useState("");
   const [urlError, setUrlError] = useState<string | undefined>();
@@ -1223,8 +1220,8 @@ export default function Assessment() {
           const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
           return `<line x1="${cx}" y1="${cy}" x2="${(cx + r * Math.cos(angle)).toFixed(1)}" y2="${(cy + r * Math.sin(angle)).toFixed(1)}" stroke="#e5e7eb" stroke-width="1"/>`;
         }).join("")}
-        <polygon points="${radarPolygon}" fill="#E6007E" fill-opacity="0.15" stroke="#E6007E" stroke-width="2"/>
-        ${radarPoints.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#E6007E"/>`).join("")}
+        <polygon points="${radarPolygon}" fill="#E6005C" fill-opacity="0.15" stroke="#E6005C" stroke-width="2"/>
+        ${radarPoints.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#E6005C"/>`).join("")}
         ${radarLabels}
       </svg>`;
 
@@ -1238,8 +1235,8 @@ export default function Assessment() {
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <strong style="font-size:12px;color:#111827">${p.label}</strong>
             <div style="display:flex;align-items:center;gap:6px">
-              <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:${c}22;color:${c};font-weight:700">${labelScore(s)}</span>
-              <span style="font-size:14px;font-weight:900;color:${c}">${s}/100</span>
+              <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:${c}22;color:${c};font-weight:600">${labelScore(s)}</span>
+              <span style="font-size:14px;font-weight:600;color:${c}">${s}/100</span>
             </div>
           </div>
           <div style="width:100%;background:#f3f4f6;border-radius:3px;height:7px;margin-bottom:8px;overflow:hidden">
@@ -1258,16 +1255,16 @@ export default function Assessment() {
         *{margin:0;padding:0;box-sizing:border-box}
         body{font-family:'Segoe UI',Arial,sans-serif;color:#111827;background:#fff;padding:28px 32px;font-size:13px;max-width:760px;margin:0 auto}
         @media print{@page{size:A4;margin:15mm 18mm}body{padding:0;max-width:100%}.no-break{page-break-inside:avoid}}
-        h1{font-size:20px;font-weight:800;color:#E6007E;margin-bottom:2px}
+        h1{font-size:20px;font-weight:600;color:#E6005C;margin-bottom:2px}
         .sub{color:#6b7280;font-size:11px;margin-bottom:20px}
-        .hero{display:flex;gap:16px;align-items:stretch;background:#fdf2f8;border:1px solid #fce7f3;border-radius:10px;padding:16px;margin-bottom:20px}
-        .score-big{font-size:44px;font-weight:900;line-height:1;color:${colorScore(finalAvg)}}
+        .hero{display:flex;gap:16px;align-items:stretch;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin-bottom:20px}
+        .score-big{font-size:44px;font-weight:600;line-height:1;color:${colorScore(finalAvg)}}
         .label-info{font-size:10px;color:#9ca3af;margin-bottom:2px}
         .label-val{font-weight:600;color:#374151;font-size:13px;word-break:break-all}
-        .section-title{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9ca3af;margin:16px 0 8px}
+        .section-title{font-size:11px;font-weight:600;color:#6b7280;margin:16px 0 8px}
         .two-col{display:flex;gap:20px;align-items:flex-start;margin-bottom:16px}
         .footer{margin-top:24px;padding-top:12px;border-top:1px solid #e5e7eb;font-size:10px;color:#9ca3af;text-align:center}
-        .brand{color:#E6007E;font-weight:700}
+        .brand{color:#E6005C;font-weight:600}
       </style>
     </head><body>
       <h1>Diagnostico de E-commerce</h1>
@@ -1280,7 +1277,7 @@ export default function Assessment() {
           <p class="label-info" style="margin-top:10px">Responsavel</p>
           <p class="label-val">${nome}</p>
           <p class="label-info" style="margin-top:10px">Perfil</p>
-          <p style="font-weight:700;color:#E6007E;font-size:13px">${finalPersona.label}</p>
+          <p style="font-weight:600;color:#E6005C;font-size:13px">${finalPersona.label}</p>
         </div>
         <div style="text-align:center;padding:0 12px">
           <div class="score-big">${finalAvg}</div>
@@ -1292,7 +1289,7 @@ export default function Assessment() {
                 <div style="width:80px;background:#f3f4f6;border-radius:2px;height:4px;overflow:hidden">
                   <div style="width:${Math.max(s,2)}%;background:${colorScore(s)};height:4px;display:block"></div>
                 </div>
-                <span style="font-weight:700;color:${colorScore(s)};width:22px">${s}</span>
+                <span style="font-weight:600;color:${colorScore(s)};width:22px">${s}</span>
               </div>`).join("")}
           </div>
         </div>
@@ -1313,7 +1310,7 @@ export default function Assessment() {
               <div style="width:90px;background:#f3f4f6;border-radius:2px;height:6px;overflow:hidden">
                 <div style="width:${Math.max(s,2)}%;background:${c};height:6px;display:block"></div>
               </div>
-              <span style="font-size:11px;font-weight:800;color:${c};width:28px;text-align:right">${s}</span>
+              <span style="font-size:11px;font-weight:600;color:${c};width:28px;text-align:right">${s}</span>
             </div>`;
           }).join("")}
         </div>
@@ -1570,14 +1567,11 @@ export default function Assessment() {
             DOBRA 1 — HERO
         ══════════════════════════════════════════════════════ */}
         <section className="relative flex flex-col overflow-hidden bg-background lg:min-h-[640px]">
-          {/* Véu quase imperceptível da marca no topo (fundo limpo) */}
-          <div className="absolute inset-x-0 top-0 h-80 pointer-events-none" style={{ background: "linear-gradient(180deg, hsl(336 100% 45% / 0.035), transparent)" }} />
-
           {/* Nav */}
           <div className="relative z-10 flex items-center justify-between px-6 md:px-12 py-5 flex-shrink-0 border-b border-border/70">
             <img src={logoMavi} alt="MAVI" className="h-7" />
-            <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1">
-              <span className="w-2 h-2 rounded-full bg-green-600 ring-[3px] ring-green-600/20" />
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-600" aria-hidden="true" />
               <span className="text-muted-foreground text-xs font-medium">Diagnóstico online</span>
             </div>
           </div>
@@ -1593,16 +1587,11 @@ export default function Assessment() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6 }}
                 >
-                  <motion.span
-                    className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-full border border-border text-muted-foreground bg-card mb-3 lg:mb-6 [&>svg]:text-primary"
-                    initial={{ scale: 0.9, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 0.2 }}
-                  >
-                    <Zap className="w-3 h-3" /> Assessment · E-commerce · Gratuito
-                  </motion.span>
+                  <p className="text-sm text-muted-foreground mb-3 lg:mb-6">
+                    Assessment · E-commerce · Gratuito
+                  </p>
 
-                  <h1 className="text-[32px] leading-[1.06] md:text-5xl lg:text-[58px] font-extrabold text-foreground tracking-[-0.03em] mb-2.5 lg:mb-5">
+                  <h1 className="text-[32px] leading-[1.06] md:text-5xl lg:text-[58px] font-semibold text-foreground tracking-[-0.03em] mb-2.5 lg:mb-5">
                     Descubra o que está
                     {/* A frase mais longa invisível reserva a altura: a troca não empurra o layout */}
                     <span className="grid">
@@ -1633,7 +1622,7 @@ export default function Assessment() {
                       { n: "5min", label: "para o resultado" },
                     ].map((s, i) => (
                       <div key={s.label}>
-                        <p className={`text-3xl font-extrabold tracking-tight tabular-nums ${i === 0 ? "text-primary" : "text-foreground"}`}>{s.n}</p>
+                        <p className={`text-3xl font-semibold tracking-tight tabular-nums ${i === 0 ? "text-primary" : "text-foreground"}`}>{s.n}</p>
                         <p className="text-xs text-muted-foreground">{s.label}</p>
                       </div>
                     ))}
@@ -1647,20 +1636,20 @@ export default function Assessment() {
                   transition={{ duration: 0.6, delay: 0.2 }}
                   ref={lpFormRef}
                 >
-                  <div className="bg-card rounded-2xl overflow-hidden border border-border shadow-[0_2px_2px_hsl(325_25%_9%/0.03),0_8px_8px_-4px_hsl(325_25%_9%/0.06)]">
+                  <div className="bg-card rounded-2xl overflow-hidden border border-border shadow-sm">
                     <div className="p-6 sm:p-7">
                       <div className="flex items-center gap-3 mb-5">
                         <img src={camilaAvatar} alt="" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
                         <div>
-                          <p className="font-bold text-foreground text-sm">Diagnóstico de E-commerce</p>
+                          <p className="font-semibold text-foreground text-sm">Diagnóstico de E-commerce</p>
                           <p className="text-xs text-muted-foreground">Resultado gratuito e imediato</p>
                         </div>
                       </div>
 
                       <form onSubmit={handleUrlSubmit} className="space-y-4">
                         <div>
-                          <Label className="text-foreground text-sm font-semibold flex items-center gap-2 mb-1.5">
-                            <Globe className="w-3.5 h-3.5 text-primary" />
+                          <Label className="text-foreground text-sm font-medium flex items-center gap-2 mb-1.5">
+                            <Globe className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                             URL da sua loja virtual
                           </Label>
                           <Input
@@ -1669,7 +1658,7 @@ export default function Assessment() {
                             value={lojaUrl}
                             onChange={(e) => { setLojaUrl(e.target.value); setUrlError(undefined); }}
                             placeholder="https://sualoja.com.br"
-                            className={`bg-background text-foreground placeholder:text-muted-foreground h-12 rounded-xl text-base focus-visible:ring-primary/30 ${urlError ? "border-red-500 focus:border-red-500" : "border-input focus:border-primary"}`}
+                            className={`bg-background text-foreground placeholder:text-muted-foreground h-12 rounded-lg text-base focus-visible:ring-primary/30 ${urlError ? "border-red-500 focus:border-red-500" : "border-input focus:border-primary"}`}
                           />
                           {urlError ? (
                             <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium"><span>!</span>{urlError}</p>
@@ -1680,44 +1669,31 @@ export default function Assessment() {
                           )}
                         </div>
 
-                        {/* CTA animado */}
-                        <motion.div className="relative" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                          {/* Anel pulsante — chama atenção pro CTA sem ser infantil */}
-                          {!reduceMotion && (
-                            <motion.div
-                              className="absolute inset-0 rounded-full border-2 border-primary pointer-events-none"
-                              initial={{ opacity: 0.5, scale: 1 }}
-                              animate={{ opacity: [0.5, 0], scale: [1, 1.06] }}
-                              transition={{ duration: 1.6, repeat: Infinity, ease: [0.16, 1, 0.3, 1] }}
-                            />
+                        <button
+                          type="submit"
+                          disabled={isCheckingUrl}
+                          className="group relative w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold text-base rounded-full py-4 min-h-[56px] transition-colors touch-manipulation disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        >
+                          {isCheckingUrl ? (
+                            <>
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                              Verificando URL...
+                            </>
+                          ) : (
+                            <>
+                              Analisar minha loja gratuitamente
+                              <span className="transition-transform duration-200 group-hover:translate-x-1">
+                                →
+                              </span>
+                            </>
                           )}
-                          <button
-                            type="submit"
-                            disabled={isCheckingUrl}
-                            className="relative w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold text-base rounded-full py-4 min-h-[56px] transition-colors touch-manipulation overflow-hidden disabled:opacity-70 shadow-[0_6px_8px_-6px_hsl(336_100%_45%/0.6)]"
-                          >
-                            {isCheckingUrl ? (
-                              <>
-                                <Loader2 className="w-4 h-4 animate-spin" />
-                                Verificando URL...
-                              </>
-                            ) : (
-                              <>
-                                <Zap className="w-4 h-4" />
-                                Analisar minha loja gratuitamente
-                                <motion.span animate={reduceMotion ? undefined : { x: [0, 4, 0] }} transition={{ duration: 1, repeat: Infinity }}>
-                                  →
-                                </motion.span>
-                              </>
-                            )}
-                          </button>
-                        </motion.div>
+                        </button>
                       </form>
 
                       {/* Social proof */}
                       <div className="flex items-center gap-2 mt-4 pt-4 border-t border-border">
                         <div className="flex gap-0.5">
-                          {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />)}
+                          {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 fill-foreground text-foreground" />)}
                         </div>
                         <p className="text-xs text-muted-foreground font-medium">+200 e-commerces já analisados</p>
                       </div>
@@ -1727,7 +1703,7 @@ export default function Assessment() {
                     <div className="bg-background border-t border-border px-6 sm:px-7 py-3 flex flex-wrap gap-x-5 gap-y-1">
                       {["100% gratuito", "Sem cadastro", "Resultado imediato"].map((g) => (
                         <span key={g} className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-green-600" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
                           {g}
                         </span>
                       ))}
@@ -1741,12 +1717,12 @@ export default function Assessment() {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.7 }}
                   >
-                    <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <User className="w-4 h-4 text-primary" />
+                    <div className="w-9 h-9 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+                      <User className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                     </div>
                     <div>
                       <div className="flex gap-0.5 mb-1">
-                        {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-amber-500 text-amber-500" />)}
+                        {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-foreground text-foreground" />)}
                       </div>
                       <p className="text-foreground text-sm leading-relaxed">
                         "Em 5 minutos soube exatamente o que estava freando meu e-commerce. Mudei o foco e as vendas subiram 40% em 2 meses."
@@ -1760,15 +1736,13 @@ export default function Assessment() {
           </div>
 
           {/* Scroll cue */}
-          <motion.div
+          <div
             className="relative z-10 flex flex-col items-center pb-6 flex-shrink-0 cursor-pointer"
-            animate={reduceMotion ? undefined : { y: [0, 6, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
             onClick={scrollToForm}
           >
-            <span className="text-muted-foreground text-[11px] uppercase tracking-widest mb-1">Saiba mais</span>
-            <ChevronRight className="w-4 h-4 text-muted-foreground rotate-90" />
-          </motion.div>
+            <span className="text-muted-foreground text-xs mb-1">Saiba mais</span>
+            <ChevronRight className="w-4 h-4 text-muted-foreground rotate-90" strokeWidth={1.5} />
+          </div>
         </section>
 
         {/* ══════════════════════════════════════════════════════
@@ -1783,10 +1757,10 @@ export default function Assessment() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <span className="inline-block text-sm font-semibold text-primary mb-3">
+              <span className="inline-block text-sm font-medium text-muted-foreground mb-3">
                 Resultados reais de clientes MAVI
               </span>
-              <h2 className="text-3xl md:text-5xl font-extrabold text-foreground mb-4 leading-[1.06] tracking-tight text-balance">
+              <h2 className="text-3xl md:text-5xl font-semibold text-foreground mb-4 leading-[1.06] tracking-tight text-balance">
                 Quem usou o diagnóstico<br />transformou o resultado
               </h2>
               <p className="text-muted-foreground text-lg max-w-[58ch]">
@@ -1832,17 +1806,17 @@ export default function Assessment() {
                 >
                   <div>
                     <p className="text-sm font-semibold text-foreground mb-2">{c.segment}</p>
-                    <span className="inline-block text-xs font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-full">{c.roas}</span>
+                    <span className="inline-block text-xs font-medium text-muted-foreground tabular-nums">{c.roas}</span>
                   </div>
                   <div>
-                    <p className="text-4xl md:text-5xl font-extrabold tracking-tight text-primary tabular-nums">{c.metric}</p>
+                    <p className="text-4xl md:text-5xl font-semibold tracking-tight text-primary tabular-nums">{c.metric}</p>
                     <p className="text-sm text-muted-foreground">{c.metricLabel}</p>
                   </div>
                   <div>
                     <p className="text-base text-foreground leading-relaxed">"{c.quote}"</p>
                     <div className="flex items-center gap-2 mt-3">
                       <div className="flex gap-0.5">
-                        {[1,2,3,4,5].map(j => <Star key={j} className="w-3 h-3 fill-amber-500 text-amber-500" />)}
+                        {[1,2,3,4,5].map(j => <Star key={j} className="w-3 h-3 fill-foreground text-foreground" />)}
                       </div>
                       <p className="text-xs text-muted-foreground">{c.role}</p>
                       {/* Identidade do cliente preservada (borrada) */}
@@ -1856,8 +1830,8 @@ export default function Assessment() {
             {/* Resultado preview */}
             <motion.div
               className="bg-background border border-border rounded-2xl p-6 md:p-8 max-w-2xl mx-auto"
-              initial={{ opacity: 0, scale: 0.97 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
@@ -1886,10 +1860,10 @@ export default function Assessment() {
                         initial={{ width: 0 }}
                         whileInView={{ width: `${bar.pct}%` }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.8, delay: i * 0.1 }}
+                        transition={{ duration: 0.3, delay: i * 0.05 }}
                       />
                     </div>
-                    <span className="text-sm font-bold w-8 text-right" style={{ color: bar.color }}>{bar.pct}</span>
+                    <span className="text-sm font-semibold tabular-nums w-8 text-right" style={{ color: bar.color }}>{bar.pct}</span>
                   </motion.div>
                 ))}
               </div>
@@ -1915,10 +1889,10 @@ export default function Assessment() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <span className="inline-block text-sm font-semibold text-primary mb-3">
+                <span className="inline-block text-sm font-medium text-muted-foreground mb-3">
                   Simples assim
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-10 leading-[1.08] tracking-tight text-balance">
+                <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-10 leading-[1.08] tracking-tight text-balance">
                   3 passos para descobrir o gargalo do seu e-commerce
                 </h2>
 
@@ -1934,7 +1908,7 @@ export default function Assessment() {
                       n: "02",
                       title: "Responda 21 perguntas simples",
                       desc: "Sem jargão técnico. Linguagem direta para quem está começando ou já escala: você encaixa em qualquer nível.",
-                      icon: Sparkles,
+                      icon: ListChecks,
                     },
                     {
                       n: "03",
@@ -1954,14 +1928,14 @@ export default function Assessment() {
                         transition={{ delay: i * 0.12 }}
                       >
                         <div className="flex-shrink-0 flex flex-col items-center">
-                          <div className="w-11 h-11 rounded-full bg-primary text-white flex items-center justify-center">
-                            <Icon className="w-5 h-5" />
+                          <div className="w-11 h-11 rounded-full border border-border bg-card text-foreground flex items-center justify-center">
+                            <Icon className="w-[18px] h-[18px]" strokeWidth={1.5} />
                           </div>
-                          {i < 2 && <div className="w-0.5 flex-1 mt-2 bg-primary/25 min-h-[24px]" />}
+                          {i < 2 && <div className="w-px flex-1 mt-2 bg-border min-h-[24px]" />}
                         </div>
                         <div className="pb-6">
-                          <span className="text-xs font-bold text-primary tabular-nums">{step.n}</span>
-                          <p className="text-foreground font-bold text-lg mt-0.5 mb-1">{step.title}</p>
+                          <span className="text-xs font-medium text-muted-foreground tabular-nums">{step.n}</span>
+                          <p className="text-foreground font-semibold text-lg mt-0.5 mb-1">{step.title}</p>
                           <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
                         </div>
                       </motion.div>
@@ -1977,12 +1951,10 @@ export default function Assessment() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
-                <div className="bg-primary/5 border border-primary/20 rounded-2xl p-7">
+                <div className="bg-card border border-border rounded-2xl p-7">
                   <div className="text-center mb-6">
-                    <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center mx-auto mb-3">
-                      <Target className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground mb-2">
+                    <Target className="w-6 h-6 text-muted-foreground mx-auto mb-3" strokeWidth={1.5} aria-hidden="true" />
+                    <h3 className="text-xl font-semibold text-foreground mb-2">
                       Pronto para descobrir o que está freando suas vendas?
                     </h3>
                     <p className="text-muted-foreground text-sm">
@@ -1990,16 +1962,13 @@ export default function Assessment() {
                     </p>
                   </div>
 
-                  <motion.div className="relative" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-                    <button
-                      onClick={scrollToForm}
-                      className="relative w-full flex items-center justify-center gap-2 bg-primary text-white font-bold text-base rounded-full py-4 min-h-[56px] hover:bg-primary/90 transition-colors touch-manipulation shadow-[0_6px_8px_-6px_hsl(336_100%_45%/0.6)]"
-                    >
-                      <Zap className="w-4 h-4" />
-                      Começar diagnóstico gratuito
-                      <motion.span animate={reduceMotion ? undefined : { x: [0, 4, 0] }} transition={{ duration: 1, repeat: Infinity }}>→</motion.span>
-                    </button>
-                  </motion.div>
+                  <button
+                    onClick={scrollToForm}
+                    className="group relative w-full flex items-center justify-center gap-2 bg-primary text-white font-semibold text-base rounded-full py-4 min-h-[56px] hover:bg-primary/90 transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    Começar diagnóstico gratuito
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </button>
 
                   <div className="flex flex-col gap-2 mt-5">
                     {[
@@ -2008,15 +1977,15 @@ export default function Assessment() {
                       "Diagnóstico personalizado para sua loja",
                     ].map((g) => (
                       <div key={g} className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-muted-foreground flex-shrink-0" strokeWidth={1.5} />
                         <p className="text-foreground text-sm">{g}</p>
                       </div>
                     ))}
                   </div>
 
-                  <div className="mt-5 pt-5 border-t border-primary/15 flex items-start gap-3">
+                  <div className="mt-5 pt-5 border-t border-border flex items-start gap-3">
                     <div className="flex gap-0.5 flex-shrink-0 pt-0.5">
-                      {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-amber-500 text-amber-500" />)}
+                      {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-foreground text-foreground" />)}
                     </div>
                     <div>
                       <p className="text-foreground text-sm leading-relaxed">
@@ -2034,13 +2003,13 @@ export default function Assessment() {
         {/* SEO content — visível para crawlers, discreta para usuário */}
         <div className="max-w-3xl mx-auto px-6 py-16 md:py-20 space-y-12 border-t border-border">
           <section aria-labelledby="o-que-e">
-            <h2 id="o-que-e" className="text-2xl font-extrabold tracking-tight text-foreground mb-3">O que é um diagnóstico de e-commerce?</h2>
+            <h2 id="o-que-e" className="text-2xl font-semibold tracking-tight text-foreground mb-3">O que é um diagnóstico de e-commerce?</h2>
             <p className="text-muted-foreground text-base leading-relaxed">
               Um <strong>diagnóstico de e-commerce</strong> é uma avaliação estruturada que analisa as principais dimensões de uma loja virtual para identificar falhas no desempenho, gargalos de crescimento e oportunidades inexploradas. A ferramenta da MAVI avalia <strong>7 dimensões críticas</strong>, catálogo de produtos, redes sociais, marketplaces (Shopee, Mercado Livre, TikTok Shop), SEO orgânico, tráfego pago, investimento em mídia e design, gerando um <strong>score por área e um plano de prioridades</strong>.
             </p>
           </section>
           <section aria-labelledby="faq-lp">
-            <h2 id="faq-lp" className="text-2xl font-extrabold tracking-tight text-foreground mb-4">Perguntas frequentes</h2>
+            <h2 id="faq-lp" className="text-2xl font-semibold tracking-tight text-foreground mb-4">Perguntas frequentes</h2>
             <div className="border-t border-input">
               {[
                 { q: "O diagnóstico é realmente gratuito?", a: "Sim, 100% gratuito. Sem cartão, sem assinatura." },
@@ -2051,7 +2020,7 @@ export default function Assessment() {
                 <details key={item.q} className="group border-b border-input">
                   <summary className="flex items-center justify-between gap-4 py-4 cursor-pointer font-semibold text-foreground text-base list-none [&::-webkit-details-marker]:hidden">
                     {item.q}
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-input text-lg leading-none transition-all duration-300 group-open:rotate-45 group-open:border-primary group-open:bg-primary group-open:text-white" aria-hidden="true">+</span>
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-input text-lg leading-none transition-[transform,border-color,color] duration-200 group-open:rotate-45 group-open:border-foreground group-open:text-foreground" aria-hidden="true">+</span>
                   </summary>
                   <p className="pb-4 pr-10 text-sm text-muted-foreground leading-relaxed">{item.a}</p>
                 </details>
@@ -2070,11 +2039,11 @@ export default function Assessment() {
       <div className="min-h-[100dvh] bg-background flex flex-col items-center justify-center p-6">
         <div className="text-center max-w-md w-full">
           <img src={logoMavi} alt="MAVI" className="h-7 mx-auto mb-10" />
-          <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-6">
-            <BarChart3 className="w-8 h-8 text-white motion-safe:animate-pulse" />
+          <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6">
+            <BarChart3 className="w-6 h-6 text-foreground" strokeWidth={1.5} />
           </div>
           <p className="text-muted-foreground text-sm mb-1">Analisando</p>
-          <p className="text-foreground font-bold text-lg truncate max-w-xs mx-auto mb-8">
+          <p className="text-foreground font-semibold text-lg truncate max-w-xs mx-auto mb-8">
             {lojaUrl}
           </p>
 
@@ -2082,12 +2051,12 @@ export default function Assessment() {
             {ANALYZING_STEPS.map((step, i) => (
               <div
                 key={i}
-                className={`flex items-center gap-3 transition-all duration-300 ${
+                className={`flex items-center gap-3 transition-opacity duration-300 ${
                   i <= analyzingStep ? "opacity-100" : "opacity-25"
                 }`}
               >
                 {i < analyzingStep ? (
-                  <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-green-700 flex-shrink-0" />
                 ) : i === analyzingStep ? (
                   <Loader2 className="w-4 h-4 text-primary animate-spin flex-shrink-0" />
                 ) : (
@@ -2131,11 +2100,11 @@ export default function Assessment() {
                 <img src={logoMavi} alt="MAVI" className="h-6" />
                 {currentPillar && (
                   <div className="flex items-center gap-1.5 text-muted-foreground">
-                    <currentPillar.icon className="w-3.5 h-3.5 text-primary" />
+                    <currentPillar.icon className="w-3.5 h-3.5 text-muted-foreground" />
                     <span className="text-xs font-medium">{currentPillar.label}</span>
                   </div>
                 )}
-                <span className="text-xs font-bold tabular-nums text-primary bg-primary/10 rounded-full px-2.5 py-0.5">{progress}%</span>
+                <span className="text-xs font-medium tabular-nums text-muted-foreground">{progress}%</span>
               </div>
               {/* Progresso segmentado por pilar — mostra estrutura real (7 pilares), não só um número */}
               <div className="flex items-center gap-1">
@@ -2150,7 +2119,7 @@ export default function Assessment() {
                       title={p.label}
                     >
                       <div
-                        className={`h-full rounded-full transition-[width] duration-500 ease-out ${
+                        className={`h-full rounded-full transition-[width] duration-300 ease-out ${
                           isCurrent ? "bg-primary" : "bg-primary/60"
                         }`}
                         style={{ width: `${Math.round((answered / total) * 100)}%` }}
@@ -2185,7 +2154,7 @@ export default function Assessment() {
                         msg.type === "answer"
                           ? "bg-primary text-white rounded-br-md"
                           : msg.type === "system"
-                          ? "bg-primary/5 text-foreground rounded-bl-md border border-primary/15 font-medium"
+                          ? "bg-secondary text-foreground rounded-bl-md border border-border font-medium"
                           : "bg-background text-foreground rounded-bl-md border border-border"
                       }`}
                     >
@@ -2221,7 +2190,7 @@ export default function Assessment() {
               <>
                 {chatPhase === "faturamento" ? (
                   <div className="flex-shrink-0 border-t border-border px-5 pt-4 pb-5 bg-background">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full text-primary bg-primary/10 mb-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground mb-3">
                       <DollarSign className="w-3 h-3" />
                       Faturamento mensal
                     </span>
@@ -2239,14 +2208,14 @@ export default function Assessment() {
                             key={opt.value}
                             onClick={() => selectFaturamento(opt.value, opt.label, i)}
                             disabled={selectedIdx !== null}
-                            className={`w-full flex items-center gap-3 text-left px-4 py-3 rounded-xl border text-[15px] font-medium transition-[border-color,background-color,color,transform] duration-200 ease-out active:scale-[0.99] touch-manipulation min-h-[48px] ${
+                            className={`w-full flex items-center gap-3 text-left px-4 py-3 rounded-lg border text-[15px] font-medium transition-[border-color,background-color,color,transform] duration-200 ease-out active:scale-[0.99] touch-manipulation min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                               isSelected
                                 ? "border-primary bg-primary text-white"
-                                : "border-input bg-card text-foreground hover:border-primary hover:bg-primary/5 hover:translate-x-0.5"
+                                : "border-input bg-card text-foreground hover:border-foreground/30 hover:bg-secondary"
                             }`}
                           >
                             <span
-                              className={`flex-shrink-0 w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold ${
+                              className={`flex-shrink-0 w-7 h-7 rounded-full border flex items-center justify-center text-xs font-semibold ${
                                 isSelected
                                   ? "border-white/70 bg-white text-primary"
                                   : "border-input text-muted-foreground"
@@ -2262,7 +2231,7 @@ export default function Assessment() {
                   </div>
                 ) : currentPillar && currentQuestion ? (
                   <div className="flex-shrink-0 border-t border-border px-5 pt-4 pb-5 bg-background">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full text-primary bg-primary/10 mb-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground mb-3">
                       <currentPillar.icon className="w-3 h-3" />
                       {currentPillar.label}
                     </span>
@@ -2274,14 +2243,14 @@ export default function Assessment() {
                             key={i}
                             onClick={() => selectAnswer(opt, i)}
                             disabled={selectedIdx !== null}
-                            className={`w-full flex items-center gap-3 text-left px-4 py-3 rounded-xl border text-[15px] font-medium transition-[border-color,background-color,color,transform] duration-200 ease-out active:scale-[0.99] touch-manipulation min-h-[48px] ${
+                            className={`w-full flex items-center gap-3 text-left px-4 py-3 rounded-lg border text-[15px] font-medium transition-[border-color,background-color,color,transform] duration-200 ease-out active:scale-[0.99] touch-manipulation min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                               isSelected
                                 ? "border-primary bg-primary text-white"
-                                : "border-input bg-card text-foreground hover:border-primary hover:bg-primary/5 hover:translate-x-0.5"
+                                : "border-input bg-card text-foreground hover:border-foreground/30 hover:bg-secondary"
                             }`}
                           >
                             <span
-                              className={`flex-shrink-0 w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold ${
+                              className={`flex-shrink-0 w-7 h-7 rounded-full border flex items-center justify-center text-xs font-semibold ${
                                 isSelected
                                   ? "border-white/70 bg-white text-primary"
                                   : "border-input text-muted-foreground"
@@ -2305,7 +2274,7 @@ export default function Assessment() {
         <div className="hidden lg:flex w-72 xl:w-80 flex-col bg-background border-l border-border h-full overflow-y-auto flex-shrink-0">
           <div className="p-4 border-b border-border">
             <div className="flex items-center justify-between mb-0.5">
-              <span className="text-[10px] font-semibold tracking-widest uppercase text-primary">
+              <span className="text-xs font-medium text-foreground">
                 Self-Assessment
               </span>
               <span className="text-[10px] text-muted-foreground">
@@ -2319,11 +2288,11 @@ export default function Assessment() {
 
           <div className="p-4 border-b border-border space-y-3">
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-0.5">Loja</p>
+              <p className="text-xs text-muted-foreground mb-0.5">Loja</p>
               <p className="text-sm font-medium text-foreground truncate">{lojaUrl}</p>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">Persona</p>
+              <p className="text-xs text-muted-foreground mb-1">Persona</p>
               {livePersona ? (
                 <div className="flex items-center gap-2">
                   {(() => { const I = personaIcon(livePersona.label); return <I className={`w-5 h-5 ${livePersona.colorClass}`} aria-hidden="true" />; })()}
@@ -2332,10 +2301,7 @@ export default function Assessment() {
                   </span>
                 </div>
               ) : (
-                <div className="flex items-center gap-2 text-foreground/80">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span className="text-xs italic text-muted-foreground">Aparece ao finalizar</span>
-                </div>
+                <span className="text-xs text-muted-foreground">Aparece ao finalizar</span>
               )}
             </div>
           </div>
@@ -2343,7 +2309,7 @@ export default function Assessment() {
           {/* Radar */}
           <div className="p-4 border-b border-border">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Radar</p>
+              <p className="text-xs text-muted-foreground">Radar</p>
               <span className="text-[10px] text-foreground/80">7 pilares</span>
             </div>
             <div className="h-48">
@@ -2357,8 +2323,8 @@ export default function Assessment() {
                   <Radar
                     name="Score"
                     dataKey="value"
-                    stroke="#E6007E"
-                    fill="#E6007E"
+                    stroke="#E6005C"
+                    fill="#E6005C"
                     fillOpacity={0.15}
                     strokeWidth={1.5}
                   />
@@ -2369,7 +2335,7 @@ export default function Assessment() {
 
           {/* Scores */}
           <div className="p-4 flex-1">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-3">Scores</p>
+            <p className="text-xs text-muted-foreground mb-3">Scores</p>
             <div className="space-y-2.5">
               {PILLARS.map((p, i) => {
                 const score = pillarScores[i];
@@ -2381,14 +2347,14 @@ export default function Assessment() {
                     </span>
                     <div className="flex-1 h-1.5 bg-border rounded-full overflow-hidden">
                       <div
-                        className="h-full rounded-full transition-all duration-700"
+                        className="h-full rounded-full transition-[width] duration-300"
                         style={{
                           width: `${score}%`,
-                          background: answered ? "#E6007E" : "transparent",
+                          background: answered ? "#E6005C" : "transparent",
                         }}
                       />
                     </div>
-                    <span className="text-[10px] text-muted-foreground w-4 text-right">
+                    <span className="text-[10px] text-muted-foreground tabular-nums w-4 text-right">
                       {answered ? score : "—"}
                     </span>
                   </div>
@@ -2431,20 +2397,20 @@ export default function Assessment() {
             <div className="grid lg:grid-cols-3 gap-5">
               <div className="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-sm">
                 {(() => { const I = personaIcon(finalPersona.label); return <I className={`w-10 h-10 mb-2 ${finalPersona.colorClass}`} strokeWidth={1.5} aria-hidden="true" />; })()}
-                <div className={`text-base font-bold mb-2 ${finalPersona.colorClass}`}>{finalPersona.label}</div>
-                <div className="text-5xl font-extrabold mb-1" style={{ color: overallColor }}>
+                <div className={`text-base font-semibold mb-2 ${finalPersona.colorClass}`}>{finalPersona.label}</div>
+                <div className="text-5xl font-semibold tabular-nums mb-1" style={{ color: overallColor }}>
                   {finalAvg}<span className="text-2xl text-foreground/80">/100</span>
                 </div>
                 <div className="text-xs text-muted-foreground">Score geral</div>
               </div>
               <div className="lg:col-span-2 bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-3">Mapa de Maturidade</p>
+                <p className="text-xs text-muted-foreground mb-3">Mapa de Maturidade</p>
                 <div className="h-52">
                   <ResponsiveContainer width="100%" height="100%">
                     <RadarChart data={radarData} margin={{ top: 10, right: 30, bottom: 10, left: 30 }}>
                       <PolarGrid stroke="rgba(0,0,0,0.08)" />
                       <PolarAngleAxis dataKey="subject" tick={{ fill: "rgba(55,65,81,0.7)", fontSize: 11 }} />
-                      <Radar name="Score" dataKey="value" stroke="#E6007E" fill="#E6007E" fillOpacity={0.15} strokeWidth={2} />
+                      <Radar name="Score" dataKey="value" stroke="#E6005C" fill="#E6005C" fillOpacity={0.15} strokeWidth={2} />
                     </RadarChart>
                   </ResponsiveContainer>
                 </div>
@@ -2453,7 +2419,7 @@ export default function Assessment() {
 
             {/* Pillar bars */}
             <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-4">Score por Dimensão</p>
+              <p className="text-xs text-muted-foreground mb-4">Score por Dimensão</p>
               <div className="space-y-3">
                 {PILLARS.map((p, i) => {
                   const s = pillarScores[i];
@@ -2461,12 +2427,12 @@ export default function Assessment() {
                   const Icon = p.icon;
                   return (
                     <div key={p.id} className="flex items-center gap-3">
-                      <Icon className="w-4 h-4 text-primary flex-shrink-0" />
+                      <Icon className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                       <span className="text-sm text-gray-600 w-32 sm:w-40 flex-shrink-0">{p.label}</span>
                       <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
                         <div className="h-full rounded-full" style={{ width: `${s}%`, background: color }} />
                       </div>
-                      <span className="text-sm font-bold w-8 text-right" style={{ color }}>{s}</span>
+                      <span className="text-sm font-semibold tabular-nums w-8 text-right" style={{ color }}>{s}</span>
                     </div>
                   );
                 })}
@@ -2484,7 +2450,7 @@ export default function Assessment() {
                     <div className="h-3 bg-gray-200 rounded w-4/5" />
                   </div>
                   <div className="mt-4 pt-3 border-t border-gray-200">
-                    <div className="h-3 bg-primary/25 rounded w-2/3" />
+                    <div className="h-3 bg-gray-300 rounded w-2/3" />
                   </div>
                 </div>
               ))}
@@ -2498,54 +2464,54 @@ export default function Assessment() {
           style={{ background: "rgba(249,250,251,0.75)", backdropFilter: "blur(4px)" }}
         >
           <div
-            className="w-full max-w-sm bg-card rounded-2xl border border-border shadow-[0_2px_2px_hsl(325_25%_9%/0.04),0_8px_8px_-4px_hsl(325_25%_9%/0.1)] overflow-hidden"
+            className="w-full max-w-sm bg-card rounded-2xl border border-border shadow-lg overflow-hidden"
           >
             <div className="p-5 sm:p-6">
               {/* Cabeçalho compacto */}
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
-                  <Lock className="w-4 h-4 text-white" />
+                <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+                  <Lock className="w-4 h-4 text-foreground" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h2 className="text-lg font-extrabold tracking-tight text-foreground leading-tight">Seu diagnóstico está pronto!</h2>
+                  <h2 className="text-lg font-semibold tracking-tight text-foreground leading-tight">Seu diagnóstico está pronto!</h2>
                   <p className="text-xs text-muted-foreground mt-0.5">Preencha para desbloquear o relatório completo</p>
                 </div>
               </div>
 
               {/* Score teaser compacto — 1 linha */}
-              <div className="flex items-center gap-3 mb-4 px-3 py-2.5 bg-primary/5 rounded-xl border border-primary/15">
+              <div className="flex items-center gap-3 mb-4 px-3 py-2.5 bg-secondary rounded-lg border border-border">
                 {(() => { const I = personaIcon(finalPersona.label); return <I className={`w-6 h-6 shrink-0 ${finalPersona.colorClass}`} aria-hidden="true" />; })()}
                 <div className="flex items-baseline gap-1">
-                  <span className="text-xl font-extrabold" style={{ color: overallColor }}>{finalAvg}</span>
+                  <span className="text-xl font-semibold tabular-nums" style={{ color: overallColor }}>{finalAvg}</span>
                   <span className="text-xs text-foreground/80">/100</span>
                 </div>
                 <div className="w-px h-5 bg-border" />
-                <span className={`text-xs font-bold ${finalPersona.colorClass}`}>{finalPersona.label}</span>
+                <span className={`text-xs font-semibold ${finalPersona.colorClass}`}>{finalPersona.label}</span>
               </div>
 
               <form onSubmit={handleLeadSubmit} className="space-y-3">
                 <div>
-                  <Label className="text-foreground text-xs font-semibold mb-1 block">Nome *</Label>
+                  <Label className="text-foreground text-xs font-medium mb-1 block">Nome *</Label>
                   <Input required value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Seu nome"
-                    className="bg-background border-input text-foreground h-11 text-base rounded-xl touch-manipulation" />
+                    className="bg-background border-input text-foreground h-11 text-base rounded-lg touch-manipulation" />
                 </div>
                 <div>
-                  <Label className="text-foreground text-xs font-semibold mb-1 block">E-mail *</Label>
+                  <Label className="text-foreground text-xs font-medium mb-1 block">E-mail *</Label>
                   <Input required type="email" value={email}
                     onChange={(e) => { setEmail(e.target.value); setLeadErrors((p) => ({ ...p, email: undefined })); }}
                     placeholder="seu@email.com"
-                    className={`bg-background h-11 text-base rounded-xl touch-manipulation ${leadErrors.email ? "border-red-500 focus:border-red-500" : "border-input"} text-foreground`} />
+                    className={`bg-background h-11 text-base rounded-lg touch-manipulation ${leadErrors.email ? "border-red-500 focus:border-red-500" : "border-input"} text-foreground`} />
                   {leadErrors.email && <p className="text-xs text-red-600 font-medium mt-1 flex items-center gap-1"><span>!</span>{leadErrors.email}</p>}
                 </div>
                 <div>
-                  <Label className="text-foreground text-xs font-semibold mb-1 block">WhatsApp *</Label>
+                  <Label className="text-foreground text-xs font-medium mb-1 block">WhatsApp *</Label>
                   <Input required type="tel" value={whatsapp}
                     onChange={(e) => { setWhatsapp(e.target.value); setLeadErrors((p) => ({ ...p, whatsapp: undefined })); }}
                     placeholder="(47) 99999-9999"
-                    className={`bg-background h-11 text-base rounded-xl touch-manipulation ${leadErrors.whatsapp ? "border-red-500 focus:border-red-500" : "border-input"} text-foreground`} />
+                    className={`bg-background h-11 text-base rounded-lg touch-manipulation ${leadErrors.whatsapp ? "border-red-500 focus:border-red-500" : "border-input"} text-foreground`} />
                   {leadErrors.whatsapp && <p className="text-xs text-red-600 font-medium mt-1 flex items-center gap-1"><span>!</span>{leadErrors.whatsapp}</p>}
                 </div>
-                <Button type="submit" variant="hero" className="w-full min-h-[52px] text-base touch-manipulation font-bold" disabled={isSubmitting}>
+                <Button type="submit" variant="hero" className="w-full min-h-[52px] text-base touch-manipulation font-semibold" disabled={isSubmitting}>
                   {isSubmitting ? (
                     <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Processando...</>
                   ) : (
@@ -2582,16 +2548,14 @@ export default function Assessment() {
                 {nome} · {new Date().toLocaleDateString("pt-BR")}
               </p>
             </div>
-            <motion.button
+            <button
               onClick={downloadPDF}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-input bg-card text-foreground text-xs font-semibold hover:border-primary hover:text-primary transition-colors touch-manipulation min-h-[36px]"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-input bg-card text-foreground text-xs font-medium hover:border-foreground/30 hover:bg-secondary transition-colors touch-manipulation min-h-[36px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               title="Baixar relatório em PDF"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span className="hidden sm:inline">Baixar PDF</span>
-            </motion.button>
+            </button>
           </div>
         </div>
       </div>
@@ -2604,12 +2568,12 @@ export default function Assessment() {
       >
         {/* Autenticidade — mostra que a análise foi feita em cima dos dados reais da pessoa */}
         <motion.div
-          className="bg-card border border-border rounded-full px-4 py-2.5 flex items-center gap-2.5 w-fit max-w-full"
+          className="flex items-center gap-2.5 w-fit max-w-full"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
         >
-          <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-muted-foreground flex-shrink-0" strokeWidth={1.5} />
           <p className="text-xs text-muted-foreground leading-snug">
             Analisamos <strong className="text-foreground">{lojaUrl.replace(/^https?:\/\//, "")}</strong>
             {" · "}{TOTAL_QUESTIONS}/{TOTAL_QUESTIONS} perguntas respondidas{" · "}
@@ -2626,7 +2590,7 @@ export default function Assessment() {
         >
           <div className="bg-card border border-border rounded-2xl p-6 flex flex-col items-center justify-center text-center">
             <ScoreRing score={finalAvg} color={overallColor} />
-            <div className={`text-lg font-bold mt-3 mb-2 ${finalPersona.colorClass}`}>
+            <div className={`text-lg font-semibold mt-3 mb-2 ${finalPersona.colorClass}`}>
               <span className="inline-flex items-center gap-2">{(() => { const I = personaIcon(finalPersona.label); return <I className="w-5 h-5" aria-hidden="true" />; })()}{finalPersona.label}</span>
             </div>
             <div className="text-xs text-muted-foreground mb-4">Score geral do e-commerce</div>
@@ -2634,7 +2598,7 @@ export default function Assessment() {
           </div>
 
           <div className="lg:col-span-2 bg-card border border-border rounded-2xl p-6">
-            <p className="text-base font-bold tracking-tight text-foreground mb-4">
+            <p className="text-base font-semibold tracking-tight text-foreground mb-4">
               Mapa de Maturidade: 7 Dimensões
             </p>
             <div className="h-64">
@@ -2648,8 +2612,8 @@ export default function Assessment() {
                   <Radar
                     name="Score"
                     dataKey="value"
-                    stroke="#E6007E"
-                    fill="#E6007E"
+                    stroke="#E6005C"
+                    fill="#E6005C"
                     fillOpacity={0.15}
                     strokeWidth={2}
                   />
@@ -2668,10 +2632,10 @@ export default function Assessment() {
             transition={{ duration: 0.5, delay: 0.15 }}
           >
             <div className="relative z-10">
-              <p className="text-xs uppercase tracking-widest text-white/85 mb-3 font-semibold">
+              <p className="text-sm text-white/85 mb-3 font-medium">
                 Estimativa de Receita Não Capturada
               </p>
-              <p className="text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-2 tabular-nums">
+              <p className="text-5xl md:text-6xl font-semibold tracking-tight text-white mb-2 tabular-nums">
                 R$ {dinheiraNaMesa.toLocaleString("pt-BR")}
               </p>
               <p className="text-base text-white/90 mb-4">por mês, dinheiro que está na mesa</p>
@@ -2690,7 +2654,7 @@ export default function Assessment() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <p className="text-base font-bold tracking-tight text-foreground mb-5">Score por Dimensão</p>
+          <p className="text-base font-semibold tracking-tight text-foreground mb-5">Score por Dimensão</p>
           <div className="space-y-4">
             {PILLARS.map((p, i) => {
               const s = pillarScores[i];
@@ -2698,7 +2662,7 @@ export default function Assessment() {
               const Icon = p.icon;
               return (
                 <div key={p.id} className="flex items-center gap-3">
-                  <Icon className="w-4 h-4 text-primary flex-shrink-0" />
+                  <Icon className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                   <span className="text-sm text-foreground w-32 sm:w-40 flex-shrink-0">{p.label}</span>
                   <div className="flex-1 h-2.5 bg-border rounded-full overflow-hidden">
                     <motion.div
@@ -2706,10 +2670,10 @@ export default function Assessment() {
                       style={{ background: color }}
                       initial={{ width: 0 }}
                       animate={{ width: `${s}%` }}
-                      transition={{ duration: 0.8, delay: 0.3 + i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.3, delay: 0.1 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
                     />
                   </div>
-                  <span className="text-sm font-bold w-8 text-right" style={{ color }}>{s}</span>
+                  <span className="text-sm font-semibold tabular-nums w-8 text-right" style={{ color }}>{s}</span>
                 </div>
               );
             })}
@@ -2721,7 +2685,7 @@ export default function Assessment() {
 
         {/* Insights por pilar */}
         <div>
-          <p className="text-2xl font-extrabold tracking-tight text-foreground mb-5">
+          <p className="text-2xl font-semibold tracking-tight text-foreground mb-5">
             Diagnóstico Detalhado: Pontos de Melhoria
           </p>
 
@@ -2737,18 +2701,18 @@ export default function Assessment() {
                   const Icon = p.icon;
                   const svc = PILLAR_SERVICE_MAP[p.id];
                   return (
-                    <div key={p.id} className="bg-primary/5 border border-primary rounded-2xl p-5 relative">
+                    <div key={p.id} className="bg-card border border-foreground/20 rounded-2xl p-5 relative">
 
                       <div className="flex items-center gap-2 mb-3">
-                        <Icon className="w-4 h-4 text-primary flex-shrink-0" />
-                        <span className="text-xs font-extrabold uppercase tracking-wide text-primary">
+                        <Icon className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                        <span className="text-sm font-semibold text-foreground">
                           {insight.title}
                         </span>
                       </div>
                       <ul className="space-y-2 mb-4">
                         {insight.points.map((pt, j) => (
                           <li key={j} className="flex items-start gap-2 text-sm text-foreground leading-relaxed font-medium">
-                            <span className="text-primary mt-0.5 flex-shrink-0">→</span>
+                            <span className="text-muted-foreground mt-0.5 flex-shrink-0">→</span>
                             {pt}
                           </li>
                         ))}
@@ -2758,7 +2722,7 @@ export default function Assessment() {
                           href={`https://wa.me/5547999293541?text=${encodeURIComponent(svc.waText)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-1.5 bg-primary text-white text-sm font-bold py-3 px-4 rounded-full hover:bg-primary/90 transition-colors touch-manipulation w-full min-h-[44px]"
+                          className="flex items-center justify-center gap-1.5 bg-primary text-white text-sm font-semibold py-3 px-4 rounded-full hover:bg-primary/90 transition-colors touch-manipulation w-full min-h-[44px]"
                         >
                           Quero resolver isso agora <ArrowRight className="w-3.5 h-3.5" />
                         </a>
@@ -2778,27 +2742,27 @@ export default function Assessment() {
               const insight = p.insight(s);
               const Icon = p.icon;
               const borderColor = s >= 70 ? "bg-green-600" : s >= 50 ? "bg-amber-500" : "bg-red-600";
-              const labelColor = s >= 70 ? "text-green-700" : s >= 50 ? "text-yellow-700" : "text-red-700";
+              const labelColor = s >= 70 ? "text-green-700" : s >= 50 ? "text-amber-700" : "text-red-700";
               return (
                 <div key={p.id} className="bg-card border border-border rounded-2xl p-5">
                   <div className="flex items-center gap-2 mb-3">
                     <span className={`h-2 w-2 rounded-full flex-shrink-0 ${borderColor}`} aria-hidden="true" />
-                    <Icon className="w-4 h-4 text-primary flex-shrink-0" />
-                    <span className={`text-xs font-bold uppercase tracking-wide ${labelColor}`}>
+                    <Icon className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                    <span className={`text-sm font-semibold ${labelColor}`}>
                       {insight.title}
                     </span>
                   </div>
                   <ul className="space-y-2 mb-4">
                     {insight.points.map((pt, j) => (
                       <li key={j} className="flex items-start gap-2 text-sm text-muted-foreground leading-relaxed">
-                        <span className="text-primary mt-0.5 flex-shrink-0">→</span>
+                        <span className="text-muted-foreground mt-0.5 flex-shrink-0">→</span>
                         {pt}
                       </li>
                     ))}
                   </ul>
                   <div className="pt-3 border-t border-border flex items-center gap-2">
                     <span className="text-xs text-muted-foreground">Área de foco:</span>
-                    <span className="text-xs text-primary font-semibold">{insight.cta}</span>
+                    <span className="text-xs text-foreground font-medium">{insight.cta}</span>
                   </div>
                 </div>
               );
@@ -2817,10 +2781,10 @@ export default function Assessment() {
           return (
             <div>
               <div className="text-center mb-6">
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
+                <p className="text-xs text-muted-foreground mb-1">
                   Próximos Passos
                 </p>
-                <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
                   Como a MAVI pode ajudar seu e-commerce
                 </h2>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -2832,20 +2796,20 @@ export default function Assessment() {
                   const svc = PILLAR_SERVICE_MAP[pillar.id];
                   const Icon = pillar.icon;
                   const priorityLabel = idx === 0 ? "Prioridade Alta" : idx === 1 ? "Prioridade Média" : "Prioridade";
-                  const priorityColor = idx === 0 ? "bg-red-50 text-red-700 border-red-200" : idx === 1 ? "bg-yellow-50 text-yellow-700 border-yellow-200" : "bg-blue-50 text-blue-700 border-blue-200";
-                  const borderTop = idx === 0 ? "border-primary" : "border-border";
+                  const priorityColor = idx === 0 ? "bg-red-50 text-red-700 border-red-200" : idx === 1 ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-secondary text-muted-foreground border-border";
+                  const borderTop = idx === 0 ? "border-foreground/20" : "border-border";
                   return (
                     <div key={pillar.id} className={`bg-card border ${borderTop} rounded-2xl p-5 flex flex-col`}>
                       <div className="flex items-start justify-between gap-2 mb-3">
-                        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                          <Icon className="w-5 h-5 text-primary" />
+                        <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center flex-shrink-0">
+                          <Icon className="w-[18px] h-[18px] text-muted-foreground" />
                         </div>
                         <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${priorityColor}`}>
                           {priorityLabel}
                         </span>
                       </div>
-                      <h3 className="text-base font-bold text-foreground mb-0.5">{svc.service}</h3>
-                      <p className="text-xs text-primary font-semibold mb-2">{svc.tagline}</p>
+                      <h3 className="text-base font-semibold text-foreground mb-0.5">{svc.service}</h3>
+                      <p className="text-xs text-muted-foreground font-medium mb-2">{svc.tagline}</p>
                       <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-4">{svc.description}</p>
                       <div className="flex flex-col gap-2 mt-auto">
                         <a
@@ -2872,10 +2836,10 @@ export default function Assessment() {
         })()}
 
         {/* CTA */}
-        <div className="relative bg-primary/5 border border-primary/20 rounded-2xl p-6 md:p-10 overflow-hidden">
+        <div className="relative bg-card border border-border rounded-2xl p-6 md:p-10 overflow-hidden">
           <div className="relative z-10 max-w-2xl mx-auto text-center">
-            <BarChart3 className="w-8 h-8 text-primary mx-auto mb-4" />
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground mb-2 text-balance">
+            <BarChart3 className="w-6 h-6 text-muted-foreground mx-auto mb-4" strokeWidth={1.5} />
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-2 text-balance">
               Quer um plano de ação para esses resultados?
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
@@ -2905,22 +2869,20 @@ export default function Assessment() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <FileText className="w-5 h-5 text-primary" />
+          <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+            <FileText className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
           </div>
           <div className="flex-1 text-center sm:text-left">
-            <p className="text-sm font-bold text-foreground">Salve seu diagnóstico em PDF</p>
+            <p className="text-sm font-semibold text-foreground">Salve seu diagnóstico em PDF</p>
             <p className="text-xs text-muted-foreground mt-0.5">Baixe o relatório completo com scores e recomendações por área</p>
           </div>
-          <motion.button
+          <button
             onClick={downloadPDF}
-            className="flex-shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-full border border-input bg-card text-foreground text-sm font-semibold hover:border-primary hover:text-primary transition-colors touch-manipulation whitespace-nowrap min-h-[44px]"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
+            className="flex-shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-full border border-input bg-card text-foreground text-sm font-medium hover:border-foreground/30 hover:bg-secondary transition-colors touch-manipulation whitespace-nowrap min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4" strokeWidth={1.5} />
             Baixar PDF
-          </motion.button>
+          </button>
         </motion.div>
 
         <p className="text-center text-xs text-muted-foreground pb-8">
