@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796410176975,
+      "tag": "0000_tighten_landing_assessoria_leads_insert",
+      "breakpoints": true
+    }
+  ]
+}
