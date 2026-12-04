@@ -12,16 +12,29 @@ import {
   UserRound,
   FileBarChart,
   Clock,
+  TrendingUp,
+  PenLine,
+  Mail,
+  MessageCircle,
+  UserSearch,
+  CalendarCheck,
+  MonitorPlay,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 /* SVI (Setor Virtual Inteligente): squads de agentes de IA por setor da empresa.
    Só entram aqui funções que a MAVI entrega hoje (decisão do usuário em 2026-12-04). */
 
 const problems = [
-  { icon: Wallet, title: "Cobrança sempre para depois?", description: "Atraso vira inadimplência e ninguém tem tempo de falar com cada cliente." },
-  { icon: Megaphone, title: "Campanha sem acompanhamento?", description: "Ninguém olha o resultado todo dia e o dinheiro mal gasto só aparece no fim do mês." },
-  { icon: Handshake, title: "Lead esperando resposta?", description: "Quem pede orçamento à noite só é atendido no dia seguinte, já falando com o concorrente." },
-  { icon: HeadphonesIcon, title: "WhatsApp lotado de pergunta repetida?", description: "A equipe responde a mesma dúvida vinte vezes por dia e o cliente espera horas." },
+  { icon: Wallet, title: "Preciso de um assistente de cobrança", description: "O Agente de Cobrança fala com cada cliente atrasado e o de Lembretes avisa antes do vencimento." },
+  { icon: TrendingUp, title: "Preciso de um gestor de tráfego", description: "Lê Meta Ads e Google Ads todo dia, aponta o que gastou sem retorno e propõe os ajustes." },
+  { icon: PenLine, title: "Preciso de um copywriter", description: "Escreve anúncios, e-mails e posts no tom da sua marca, a partir das ofertas da semana." },
+  { icon: Mail, title: "Preciso de alguém para o e-mail marketing", description: "Segmenta a base, monta as sequências e acompanha abertura e clique de cada envio." },
+  { icon: MessageCircle, title: "Preciso de um SDR para responder os leads", description: "Responde na hora, inclusive à noite, qualifica e agenda com o vendedor certo." },
+  { icon: UserSearch, title: "Preciso de alguém para prospectar", description: "O BDR busca empresas no perfil do seu cliente ideal e abre a conversa." },
+  { icon: CalendarCheck, title: "Preciso de uma atendente para a agenda da clínica", description: "Marca, confirma e remarca horários pelo WhatsApp, a qualquer hora do dia." },
+  { icon: HeadphonesIcon, title: "Preciso de alguém para responder o WhatsApp", description: "Tira as dúvidas repetidas e passa para a sua equipe o caso que pede uma pessoa." },
 ];
 
 const sectors = [
@@ -68,11 +81,30 @@ const sectors = [
     title: "Setor de Atendimento",
     promise: "O cliente tem resposta a qualquer hora.",
     agents: [
-      { role: "Agente de Atendimento", text: "Tira dúvidas sobre produtos, prazos e políticas, treinado com as informações da sua empresa." },
+      { role: "Agente de Atendimento", text: "Tira dúvidas sobre produtos, prazos e políticas e cuida da agenda: marca, confirma e remarca horários." },
       { role: "Agente de Pedidos", text: "Informa o status do pedido e da entrega quando o cliente pergunta." },
       { role: "Passagem para humano", text: "Reclamação ou caso fora do padrão vai para a sua equipe, com o histórico da conversa." },
     ],
   },
+];
+
+/* Matérias reais, conferidas em 2026-12-04. Número e frase saem do texto de cada matéria. */
+const press = [
+  { outlet: "TI Inside", date: "17 ago 2026", img: "/svi/imprensa-tiinside.webp", w: 900, h: 477, big: "76%", text: "das empresas brasileiras já operam agentes de IA em produção, acima da média global de 62%. Estudo da Sinch com 2.527 líderes de dez países." },
+  { outlet: "Exame", date: "29 set 2026", img: "/svi/imprensa-exame.webp", w: 900, h: 421, big: "40%", text: "dos aplicativos corporativos terão agentes de IA até o fim de 2026, segundo o Gartner. Em 2025, eram menos de 5%." },
+  { outlet: "Agência Sebrae", date: "17 ago 2026", img: "/svi/imprensa-sebrae.webp", w: 900, h: 563, big: "52%", text: "dos pequenos negócios brasileiros usaram IA nas duas semanas anteriores à pesquisa. Nos Estados Unidos, 21%." },
+  { outlet: "Gartner", date: "5 mar 2025", img: "/svi/imprensa-gartner.webp", w: 900, h: 348, big: "80%", text: "dos problemas comuns de atendimento serão resolvidos por agentes de IA sem intervenção humana até 2029, com 30% menos custo operacional." },
+];
+
+/* O que o setor virtual assume. Cada linha usa só o que os agentes acima já fazem. */
+const handoffs = [
+  { task: "Cobrar cliente atrasado", today: "Alguém manda mensagem um por um, quando sobra tempo.", svi: "O Agente de Cobrança fala com cada vencido no WhatsApp ou e-mail, no tom que você definiu." },
+  { task: "Lembrar do vencimento", today: "Fica esquecido na correria do mês.", svi: "O Agente de Lembretes avisa antes e reenvia o link de pagamento." },
+  { task: "Responder o lead da noite", today: "A resposta sai no dia seguinte.", svi: "O SDR responde na hora, qualifica e agenda com o vendedor certo." },
+  { task: "Acompanhar as campanhas", today: "Alguém olha uma vez por semana, ou no fim do mês.", svi: "O Gestor de Tráfego lê Meta Ads e Google Ads todo dia e propõe os ajustes." },
+  { task: "Escrever anúncio, e-mail e post", today: "Vira tarefa para depois.", svi: "O Copywriter escreve no tom da marca a partir das ofertas da semana." },
+  { task: "Prospectar clientes novos", today: "Ninguém tem tempo de buscar.", svi: "O BDR prospecta empresas no perfil do seu cliente ideal e abre a conversa." },
+  { task: "Responder a mesma dúvida no WhatsApp", today: "A equipe repete a resposta o dia inteiro.", svi: "O Agente de Atendimento responde com as informações da sua empresa e passa o caso difícil para uma pessoa." },
 ];
 
 const features = [
@@ -107,6 +139,10 @@ const faqs = [
   {
     question: "Preciso contratar os quatro setores?",
     answer: "Não. Você começa pelo setor que mais pesa hoje e adiciona os outros quando quiser. Cada setor tem a sua mensalidade.",
+  },
+  {
+    question: "Posso ter um agente que não está na lista?",
+    answer: "Sim. Os agentes da página são os mais pedidos. Cada setor pode ganhar agentes exclusivos, desenhados no diagnóstico para um processo específico da sua empresa, como a agenda de uma clínica ou a conferência de pedidos de um e-commerce.",
   },
   {
     question: "Como o SVI é cobrado?",
@@ -172,27 +208,67 @@ export default function ServicoAutomacao() {
         badge="Setor Virtual Inteligente · SVI"
         title={<>Um setor inteiro da sua empresa <span className="text-primary">trabalhando com IA</span>, sem abrir vaga</>}
         lead="O SVI coloca um time de agentes de IA dentro do seu financeiro, marketing, vendas ou atendimento. A MAVI implanta, treina com os dados do seu negócio e acompanha todo mês."
-        primary={{ label: "Quero montar meu setor virtual", href: "/contato" }}
+        primary={{ label: "Quero um diagnóstico do meu negócio", href: "/contato" }}
         stats={[
           { label: "Setores disponíveis", value: "4" },
-          { label: "Agentes por setor", value: "até 3" },
+          { label: "Agentes", value: "Sob medida" },
           { label: "Implantação", value: "7 a 30 dias" },
           { label: "Funcionamento", value: "24/7" },
         ]}
       />
 
       <ProblemPicker
-        title="Qual setor da sua empresa pede mais uma pessoa?"
-        subtitle="Toque no que acontece aí. Cada um tem um setor virtual pronto para assumir."
-        problems={problems}
+        title="Qual dessas vagas a sua empresa precisa abrir?"
+        subtitle="Toque nas que você precisa. Cada uma tem um agente pronto para assumir, sem processo seletivo."
+        problems={problems} hint="Toque nas vagas que você precisa preencher."
       />
+
+      {/* Imprensa: o mercado já está montando setores com IA */}
+      <section className="border-y border-border bg-card py-20 md:py-28">
+        <div className="container-mavi">
+          <BlockHead
+            title="Agentes de IA já saíram do teste e entraram na operação das empresas"
+            subtitle="O que as pesquisas mais recentes mostram sobre o Brasil e o mundo."
+          />
+          <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
+            {press.map((n, i) => (
+              <AnimatedSection key={n.outlet} delay={(i % 2) * 90}>
+                <figure>
+                  <img
+                    src={n.img}
+                    alt={`Print da matéria de ${n.outlet}`}
+                    width={n.w}
+                    height={n.h}
+                    loading="lazy"
+                    className="aspect-[16/9] w-full rounded-2xl border border-border bg-white object-cover object-left-top shadow-md"
+                  />
+                  <figcaption className="mt-5 grid grid-cols-[auto,1fr] items-start gap-x-5">
+                    <span className="text-5xl font-semibold tabular-nums leading-none tracking-tight text-primary">{n.big}</span>
+                    <span>
+                      <span className="block text-[15px] leading-relaxed text-foreground">{n.text}</span>
+                      <span className="mt-1 block text-sm text-muted-foreground">
+                        {n.outlet} · {n.date}
+                      </span>
+                    </span>
+                  </figcaption>
+                </figure>
+              </AnimatedSection>
+            ))}
+          </div>
+          <AnimatedSection className="mt-14 border-t-2 border-foreground pt-6">
+            <p className="max-w-3xl text-lg leading-relaxed text-foreground">
+              A mesma pesquisa da Sinch mostra que <strong className="font-semibold">80% das empresas brasileiras já precisaram pausar ou reverter uma implantação de IA</strong> por questões de governança. Por isso o SVI vem com regras de aprovação definidas por você e supervisão mensal da MAVI.
+            </p>
+          </AnimatedSection>
+        </div>
+      </section>
 
       {/* Os quatro setores e os agentes de cada um */}
       <section className="bg-background py-20 md:py-28">
         <div className="container-mavi">
           <BlockHead
             title="Quatro setores, cada um com o seu time de agentes"
-            subtitle="Você contrata o setor de que precisa agora e adiciona os outros depois. Cada agente tem uma função, como um funcionário."
+            subtitle="Estes são os agentes mais pedidos. Cada setor também pode ganhar agentes exclusivos, criados para um processo que só a sua empresa tem."
           />
           <div className="grid gap-x-12 lg:grid-cols-2">
             {sectors.map((s) => (
@@ -217,9 +293,84 @@ export default function ServicoAutomacao() {
                       <dd className="text-[15px] leading-relaxed text-muted-foreground">{a.text}</dd>
                     </div>
                   ))}
+                  <div className="grid gap-1 py-4 sm:grid-cols-[220px,1fr] sm:gap-6">
+                    <dt className="flex items-center gap-2 font-semibold text-foreground">
+                      <span className="h-2 w-2 shrink-0 rounded-full border-2 border-primary" aria-hidden="true" />
+                      Agente exclusivo
+                    </dt>
+                    <dd className="text-[15px] leading-relaxed text-muted-foreground">Criado sob medida para um processo da sua área de {s.name.toLowerCase()}.</dd>
+                  </div>
                 </dl>
               </AnimatedSection>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* O que sai da mesa da equipe + eficiência */}
+      <section className="bg-background py-20 md:py-28">
+        <div className="container-mavi">
+          <BlockHead
+            title="O que sai da mesa da sua equipe"
+            subtitle="O trabalho repetitivo passa para o agente. A decisão continua com você."
+          />
+          <AnimatedSection>
+            <div className="hidden grid-cols-[1fr,1.2fr,1.5fr] gap-6 border-b-2 border-foreground pb-3 text-sm font-semibold text-muted-foreground md:grid">
+              <span>Tarefa</span>
+              <span>Hoje</span>
+              <span className="text-primary">Com o setor virtual</span>
+            </div>
+            <dl>
+              {handoffs.map((h) => (
+                <div key={h.task} className="grid gap-1 border-b border-border py-4 md:grid-cols-[1fr,1.2fr,1.5fr] md:gap-6">
+                  <dt className="font-semibold text-foreground">{h.task}</dt>
+                  <dd className="text-[15px] leading-relaxed text-muted-foreground"><span className="font-medium md:hidden">Hoje: </span>{h.today}</dd>
+                  <dd className="flex gap-2 text-[15px] leading-relaxed text-foreground">
+                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                    {h.svi}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </AnimatedSection>
+
+          <div className="mt-16 grid gap-10 lg:grid-cols-[1.3fr,1fr]">
+            <AnimatedSection className="rounded-2xl border border-border bg-card p-7 shadow-sm md:p-9">
+              <h3 className="text-2xl font-semibold tracking-tight text-foreground">Horas de setor funcionando por semana</h3>
+              <div className="mt-8 space-y-6">
+                <div>
+                  <div className="flex items-baseline justify-between text-[15px]">
+                    <span className="font-semibold text-foreground">Setor virtual</span>
+                    <span className="text-3xl font-semibold tabular-nums tracking-tight text-primary">168 h</span>
+                  </div>
+                  <div className="mt-2 h-3 rounded-full bg-primary" />
+                </div>
+                <div>
+                  <div className="flex items-baseline justify-between text-[15px]">
+                    <span className="font-semibold text-foreground">Jornada CLT de uma pessoa</span>
+                    <span className="text-3xl font-semibold tabular-nums tracking-tight text-foreground">44 h</span>
+                  </div>
+                  <div className="mt-2 h-3 w-[26%] rounded-full bg-foreground/70" />
+                </div>
+              </div>
+              <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
+                O setor virtual atende de madrugada, no fim de semana e no feriado. São quase quatro vezes as horas da jornada semanal prevista na Constituição (art. 7º, XIII).
+              </p>
+            </AnimatedSection>
+            <AnimatedSection delay={100} className="rounded-2xl border border-border bg-card p-7 shadow-sm md:p-9">
+              <h3 className="text-2xl font-semibold tracking-tight text-foreground">Abrir uma vaga ou montar o setor</h3>
+              <dl className="mt-6">
+                <div className="report-row py-3">
+                  <dt className="whitespace-nowrap font-semibold text-foreground">Vaga nova</dt>
+                  <dd className="text-[15px] text-muted-foreground">Salário, encargos, férias, 13º, treinamento e recomeçar se a pessoa sair</dd>
+                </div>
+                <div className="report-row py-3">
+                  <dt className="whitespace-nowrap font-semibold text-foreground">Setor virtual</dt>
+                  <dd className="text-[15px] text-muted-foreground">Setup único e mensalidade fixa por setor, com supervisão da MAVI</dd>
+                </div>
+              </dl>
+              <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">Sua equipe fica com o que pede uma pessoa: negociar, decidir e cuidar do cliente que precisa de atenção.</p>
+            </AnimatedSection>
           </div>
         </div>
       </section>
@@ -255,6 +406,26 @@ export default function ServicoAutomacao() {
               </AnimatedSection>
             ))}
           </div>
+          <Dialog>
+            <div className="mt-12 flex flex-col items-center gap-3 text-center">
+              <DialogTrigger asChild>
+                <Button variant="hero" size="xl" className="rounded-full">
+                  <MonitorPlay className="h-5 w-5" aria-hidden="true" />
+                  Ver um escritório virtual em ação
+                </Button>
+              </DialogTrigger>
+              <p className="text-sm text-muted-foreground">Demonstração com os quatro setores e dados fictícios.</p>
+            </div>
+            <DialogContent className="flex h-[90vh] w-[96vw] max-w-none flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl">
+              <div className="border-b border-border px-5 py-3 pr-12">
+                <DialogTitle className="text-base font-semibold">Escritório virtual · demonstração</DialogTitle>
+                <DialogDescription className="mt-1 text-xs">
+                  Empresa fictícia com Marketing, Vendas, Financeiro e Atendimento. Clique numa mesa para ver o que cada agente faz.
+                </DialogDescription>
+              </div>
+              <iframe src="/svi/escritorio-demo.html" title="Escritório virtual de demonstração do Setor Virtual Inteligente" className="w-full flex-1 bg-[#14171a]" allow="fullscreen" />
+            </DialogContent>
+          </Dialog>
         </div>
       </section>
 
@@ -262,7 +433,7 @@ export default function ServicoAutomacao() {
         title="O que vem em cada setor"
         subtitle="Implantação completa e acompanhamento todo mês."
         features={features}
-        cta={{ label: "Solicitar proposta", href: "/contato" }}
+        cta={{ label: "Agendar diagnóstico", href: "/contato" }}
         benefitsTitle="Você continua no controle"
         benefits={benefits}
       />
@@ -309,12 +480,12 @@ export default function ServicoAutomacao() {
             </AnimatedSection>
             <AnimatedSection delay={100} className="rounded-2xl border border-border bg-card p-7 shadow-sm md:p-9">
               <h3 className="text-2xl font-semibold tracking-tight text-foreground">Mensalidade por setor</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">Cobre a operação dos agentes, a supervisão da MAVI e o relatório mensal. Comece por um setor e adicione os outros quando quiser.</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">Varia conforme os agentes de cada setor, inclusive os exclusivos. Cobre a operação, a supervisão da MAVI e o relatório mensal.</p>
               <dl className="mt-6">
                 {sectors.map((s) => (
                   <div key={s.name} className="report-row py-3">
                     <dt className="font-semibold text-foreground">{s.name}</dt>
-                    <dd className="text-[15px] tabular-nums text-muted-foreground">{s.agents.filter((a) => a.role !== "Passagem para humano").length} agentes</dd>
+                    <dd className="text-[15px] text-muted-foreground">Conforme os agentes do setor</dd>
                   </div>
                 ))}
               </dl>
@@ -326,9 +497,9 @@ export default function ServicoAutomacao() {
       <FaqBlock title="Perguntas frequentes" subtitle="Tire suas dúvidas sobre o Setor Virtual Inteligente." faqs={faqs} />
 
       <FinalCta
-        title="Comece por um setor"
-        text="Na conversa de diagnóstico, a gente mapeia qual setor da sua empresa dá retorno mais rápido com agentes de IA e como ele ficaria montado."
-        primary={{ label: "Agendar diagnóstico", href: "/contato" }}
+        title="Descubra onde a sua empresa pode ter agentes de IA"
+        text="No diagnóstico, a MAVI olha os processos do seu negócio e mostra onde agentes de IA podem assumir trabalho: em qual setor, em quais tarefas e por onde começar. A primeira conversa é gratuita."
+        primary={{ label: "Agendar diagnóstico gratuito", href: "/contato" }}
       />
     </Layout>
   );

@@ -90,9 +90,11 @@ export function ProblemPicker({
   title,
   subtitle,
   problems,
+  hint = "Toque nos que acontecem com você.",
 }: {
   title: string;
   subtitle?: string;
+  hint?: string;
   problems: { icon: LucideIcon; title: string; description: string }[];
 }) {
   const [on, setOn] = useState<number[]>([]);
@@ -145,7 +147,7 @@ export function ProblemPicker({
         <div className="mt-6 flex min-h-12 flex-wrap items-center gap-x-5 gap-y-3" aria-live="polite">
           <p className="font-semibold text-foreground">
             {n === 0
-              ? "Toque nos que acontecem com você."
+              ? hint
               : `${n} de ${problems.length}. Isso tem conserto, e a primeira conversa é gratuita.`}
           </p>
           {n > 0 && (

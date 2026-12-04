@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escritório virtual · demonstração · MAVI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c100e; --panel:rgba(15,19,17,.92); --line:rgba(236,230,216,.10);
+  --ink:#ece6d8; --mute:#9b978a; --amber:#ff4f8b; --ok:#6cc58f; --warn:#e9806e; --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#scene{position:fixed;inset:0}
+#scene canvas{display:block}
+.labels{position:absolute;inset:0;pointer-events:none}
+.ms{font-family:'Material Symbols Rounded';font-size:18px;line-height:1;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';-webkit-font-feature-settings:'liga';font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20;display:inline-block;vertical-align:-4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+header{position:fixed;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:12px;pointer-events:none;z-index:5}
+header>*{pointer-events:auto}
+.brand{padding:8px 14px;display:flex;flex-direction:column;gap:1px}
+.brand b{font-size:12px;letter-spacing:.18em;color:var(--amber);font-weight:600}
+.brand span{font-size:12.5px;color:var(--mute)}
+.crew{margin:0 auto;display:flex;align-items:center;gap:12px;padding:6px 14px 6px 14px;border-radius:999px}
+.crew .dots{display:flex;padding-left:6px}
+.crew .dot{all:unset;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#14110c;margin-left:-6px;border:2px solid #121614;cursor:pointer;transition:transform .15s}
+.crew .dot .ms{font-size:15px;vertical-align:0}
+.crew .dot:hover,.crew .dot:focus-visible{transform:translateY(-2px)}
+.crew .count{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.ctrls{display:flex;gap:6px;padding:6px}
+button.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:7px;font-size:12px;color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+button.btn:hover{background:rgba(255,255,255,.08)}
+button.btn[aria-pressed=true]{border-color:rgba(255,79,139,.55);color:var(--amber);background:rgba(255,79,139,.08)}
+button.btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+#roster{position:fixed;left:12px;top:76px;width:244px;max-height:calc(100% - 76px - 214px);overflow:auto;padding:6px;z-index:4}
+#roster .hd{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:6px 8px 8px}
+.ag{display:grid;grid-template-columns:28px 1fr 10px;gap:0 10px;align-items:center;padding:7px 8px;border-radius:8px;cursor:pointer;outline:none}
+.ag:hover,.ag:focus-visible{background:rgba(255,255,255,.05)}
+.ag.sel{background:rgba(255,79,139,.12)}
+.ag .ic{grid-row:span 2;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:#14110c}
+.ag .ic .ms{vertical-align:0}
+.ag b{font-size:13px;font-weight:600}
+.ag small{grid-column:2;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag .live{grid-row:1/span 2;grid-column:3;width:8px;height:8px;border-radius:50%;background:#3a3f3b}
+.ag.busy .live{background:var(--amber);animation:pulse 1.4s infinite}
+.ag.busy small{color:#e7d6ae}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,79,139,.6)}70%{box-shadow:0 0 0 7px rgba(255,79,139,0)}100%{box-shadow:0 0 0 0 rgba(255,79,139,0)}}
+
+#detail{position:fixed;right:12px;top:76px;width:352px;max-height:calc(100% - 76px - 62px);overflow:auto;padding:16px 18px 18px;z-index:4}
+#detail .x{position:absolute;top:10px;right:10px}
+#detail h2{margin:0;font-size:19px;font-weight:600;display:flex;gap:10px;align-items:center;padding-right:36px}
+#detail h2 .sw{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#14110c;flex:none}
+#detail h2 .sw .ms{vertical-align:0}
+#detail .role{color:var(--mute);margin:4px 0 4px;font-size:13px}
+#detail h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px;font-weight:600}
+#detail p{margin:0;text-wrap:pretty}
+#detail ul,#detail ol{margin:0;padding:0;list-style:none}
+#detail li{display:flex;gap:8px;padding:3px 0;align-items:flex-start;text-wrap:pretty}
+#detail li .ms{font-size:17px;vertical-align:0;margin-top:1px;flex:none}
+.yes .ms{color:var(--ok)} .no .ms{color:var(--warn)}
+.where{font:12px/1.5 'IBM Plex Mono',monospace;color:#cfc8b6;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:8px 10px;border-radius:7px}
+.steps li{color:var(--mute);border-radius:6px;padding:4px 6px!important;margin:0 -6px}
+.steps li .k{font:600 11px 'IBM Plex Mono',monospace;width:18px;flex:none;margin-top:2px}
+.steps li.on{color:var(--ink);background:rgba(255,79,139,.12)}
+.steps li.on .k{color:var(--amber)}
+blockquote.ref{margin:0;padding:10px 12px;border-radius:8px;background:rgba(183,155,224,.08);border:1px solid rgba(183,155,224,.25);font-size:13px;color:#ddd5ea;text-wrap:pretty}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.field{font-size:12px;padding:6px 8px;border-radius:6px;border:1px dashed var(--line);color:var(--mute);display:flex;gap:6px;align-items:center;transition:all .3s}
+.field .ms{font-size:15px;vertical-align:0}
+.field.on{border-style:solid;border-color:rgba(108,197,143,.45);color:var(--ink);background:rgba(108,197,143,.08)}
+.field.on .ms{color:var(--ok)}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+
+#console{position:fixed;left:12px;bottom:12px;width:min(720px,calc(100% - 392px));height:190px;display:flex;flex-direction:column;z-index:4}
+#console .hd{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#console .hd .sp{flex:1}
+#log{flex:1;overflow:auto;padding:6px 12px 8px;font:12px/1.6 'IBM Plex Mono',monospace}
+.ln{display:grid;grid-template-columns:64px 112px 1fr;gap:8px;animation:lnin .35s ease}
+.ln time{color:#6f6c63}
+.ln .who{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln .tx{color:#d8d2c4}
+.ln.ok .tx{color:#bfe6cc} .ln.warn .tx{color:#f2c0b5} .ln.mute .tx{color:var(--mute)}
+@keyframes lnin{from{opacity:0;transform:translateY(4px)}}
+#safe{position:fixed;right:12px;bottom:12px;padding:9px 12px;font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center;z-index:4}
+#safe .ms{color:var(--ok);font-size:17px}
+#toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);padding:8px 14px;font-size:12.5px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:6}
+#toast.on{opacity:1}
+
+/* 3D labels */
+.tag{pointer-events:auto;cursor:pointer;background:rgba(14,17,15,.9);border:1px solid rgba(255,255,255,.13);border-radius:7px;padding:4px 9px 5px;min-width:96px;max-width:210px;transition:border-color .2s}
+.tag .n{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#f3eee2;white-space:nowrap}
+.tag .n i{width:7px;height:7px;border-radius:50%;background:#555;flex:none}
+.tag.busy .n i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.tag .s{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag.busy .s{color:#e7d6ae}
+.tag.sel{border-color:var(--amber)}
+.labels.off .tag{visibility:hidden}
+.xtag{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:#cfc8b6;background:rgba(14,17,15,.78);border:1px solid rgba(255,255,255,.1);padding:3px 7px;border-radius:5px;white-space:nowrap}
+.bwrap{pointer-events:none}
+.bubble{max-width:230px;padding:7px 10px;border-radius:12px;font-size:12.5px;line-height:1.35;background:#f6f1e6;color:#1d1a14;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:pop .25s ease both;transform-origin:center bottom}
+.bubble.lead{background:#d9f7c4}
+.bubble small{display:block;font-size:9.5px;color:#6b665c;margin-bottom:2px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.bubble.out{animation:popout .3s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(6px)}}
+@keyframes popout{to{opacity:0;transform:scale(.9) translateY(-6px)}}
+.ptag{font:600 10.5px 'IBM Plex Mono',monospace;color:#14110c;padding:2px 6px;border-radius:4px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.meet{font-size:12px;background:rgba(14,17,15,.92);border:1px solid rgba(255,122,89,.6);color:#ffd9cc;padding:6px 10px;border-radius:8px;white-space:nowrap;animation:pop .3s ease both}
+
+@media (max-width:1100px){
+  #roster{display:none}
+  .crew .count{display:none}
+  #console{width:calc(100% - 24px);height:150px}
+  #detail{top:auto;bottom:174px;max-height:38vh;width:calc(100% - 24px)}
+  #safe{display:none}
+}
+@media (max-width:700px){ .brand span{display:none} .ctrls .lbl{display:none} }
+.ag .sec{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);grid-column:2}
+#roster .grp{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:10px 8px 4px;display:flex;align-items:center;gap:8px}
+#roster .grp i{width:8px;height:8px;border-radius:2px;display:inline-block}
+#detail .chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-top:8px}
+#detail .chip i{width:7px;height:7px;border-radius:50%}@media (max-width:700px){.brand{display:none}#console{height:104px}#detail:not(.sel){display:none}#detail{bottom:128px;max-height:46vh}}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+
+<header>
+  <div class="brand panel"><b>SETOR VIRTUAL · DEMONSTRAÇÃO</b><span>Empresa Exemplo · dados fictícios · MAVI</span></div>
+  <div class="crew panel"><div class="dots" id="dots"></div><div class="count"><span class="ms">groups</span><span id="crewCount"></span></div></div>
+  <div class="ctrls panel">
+    <button class="btn" id="bTour" aria-pressed="true" title="Câmera segue a etapa da vez"><span class="ms">videocam</span><span class="lbl">Tour</span></button>
+    <button class="btn" id="bPause" aria-pressed="false" title="Pausar"><span class="ms">pause</span><span class="lbl">Pausar</span></button>
+    <button class="btn" id="bSpeed" aria-pressed="false" title="Velocidade"><span class="ms">speed</span><span class="lbl" id="speedLbl">1x</span></button>
+    <button class="btn" id="bLabels" aria-pressed="true" title="Nomes sobre as mesas"><span class="ms">label</span><span class="lbl">Nomes</span></button>
+    <button class="btn" id="bHome" title="Visão geral"><span class="ms">zoom_out_map</span></button>
+  </div>
+</header>
+
+<aside id="roster" class="panel" aria-label="Agentes"><div class="hd">Quem trabalha aqui</div><div id="rosterList"></div></aside>
+<aside id="detail" class="panel" aria-live="polite"></aside>
+
+<section id="console" class="panel" aria-label="Console de eventos">
+  <div class="hd"><span class="ms">terminal</span>Console de eventos<span class="sp"></span><span id="cycleLbl"></span></div>
+  <div id="log"></div>
+</section>
+<div id="safe" class="panel"><span class="ms">verified_user</span>Simulação com dados fictícios. Nada é enviado a ninguém.</div>
+<div id="toast" class="panel"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const $ = s => document.querySelector(s);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================================================================
+   QUEM É QUEM — empresa fictícia, quatro setores
+   ================================================================ */
+const SECTORS = {
+  mkt:{ name:'Marketing', color:'#e58f65' },
+  ven:{ name:'Vendas', color:'#6fb4e8' },
+  fin:{ name:'Financeiro', color:'#d9a441' },
+  at:{ name:'Atendimento', color:'#56c886' },
+};
+const AGENTS = [
+  { id:'copy', sec:'mkt', name:'Copywriter', icon:'edit_note', color:'#e58f65', role:'Escreve anúncios, e-mails e posts', idle:'Revisando o tom da marca',
+    faz:'Escreve anúncios, e-mails e posts no tom da marca, a partir das ofertas da semana.',
+    pode:['Criar variações de anúncio para teste','Adaptar o texto a cada canal'],
+    nao:['Publicar sem a sua aprovação','Prometer o que a empresa não oferece'] },
+  { id:'trafego', sec:'mkt', name:'Gestor de Tráfego', icon:'trending_up', color:'#f2a65a', role:'Acompanha Meta Ads e Google Ads', idle:'De olho nas campanhas',
+    faz:'Lê as campanhas todo dia, aponta o que gastou sem retorno e propõe os ajustes.',
+    pode:['Comparar o custo por lead das campanhas','Sugerir pausa ou troca de anúncio'],
+    nao:['Mudar verba sem a sua aprovação'] },
+  { id:'email', sec:'mkt', name:'Analista de E-mail', icon:'mail', color:'#f07f8f', role:'Cuida da base de e-mails', idle:'Base segmentada',
+    faz:'Segmenta a base, monta as sequências e acompanha abertura e clique de cada envio.',
+    pode:['Separar a base por interesse','Pausar o envio para quem pediu para sair'],
+    nao:['Enviar para quem se descadastrou'] },
+  { id:'sdr', sec:'ven', name:'SDR', icon:'forum', color:'#6fb4e8', role:'Responde e qualifica os leads', idle:'Conversas em dia',
+    faz:'Responde na hora quem chegou, faz as perguntas de qualificação e agenda com o vendedor certo.',
+    pode:['Responder a qualquer hora, inclusive à noite','Oferecer horários reais da agenda'],
+    nao:['Dar desconto por conta própria','Insistir com quem disse que não tem interesse'] },
+  { id:'bdr', sec:'ven', name:'BDR', icon:'person_search', color:'#8fb8f0', role:'Prospecta empresas no perfil', idle:'Lista do dia pronta',
+    faz:'Busca empresas no perfil do seu cliente ideal e abre a conversa.',
+    pode:['Filtrar empresas pelo perfil que você definiu','Registrar cada contato no CRM'],
+    nao:['Falar com quem pediu para não ser contatado'] },
+  { id:'closer', sec:'ven', name:'Closer', icon:'handshake', color:'#7d9cf0', role:'Prepara e acompanha o fechamento', idle:'Propostas acompanhadas',
+    faz:'Em venda simples, conduz até o pagamento. Em venda consultiva, prepara a reunião e faz o follow-up para o seu vendedor.',
+    pode:['Montar o resumo do lead para a reunião','Fazer o follow-up da proposta'],
+    nao:['Fechar fora da tabela de preços'] },
+  { id:'cobranca', sec:'fin', name:'Agente de Cobrança', icon:'payments', color:'#d9a441', role:'Fala com quem atrasou', idle:'Vencidos em dia',
+    faz:'Acompanha os vencidos e conversa com cada cliente pelo WhatsApp ou e-mail, no tom que você definir.',
+    pode:['Reenviar o link de pagamento','Propor parcelamento dentro da regra'],
+    nao:['Dar desconto acima do limite que você definiu'] },
+  { id:'lembretes', sec:'fin', name:'Agente de Lembretes', icon:'notifications', color:'#e8c15a', role:'Avisa antes do vencimento', idle:'Lembretes programados',
+    faz:'Avisa antes do vencimento e reenvia o link de pagamento quando o cliente pede.',
+    pode:['Programar avisos por data','Responder com o link de pagamento'],
+    nao:['Cobrar quem já pagou'] },
+  { id:'gestao', sec:'fin', name:'Agente de Gestão', icon:'account_balance', color:'#c9a36a', role:'Organiza o que entra e o que atrasou', idle:'Resumo atualizado',
+    faz:'Organiza recebidos, atrasados e previstos num resumo para o dono do negócio.',
+    pode:['Atualizar o painel do dono','Separar recebido, atrasado e previsto'],
+    nao:['Mexer em conta bancária'] },
+  { id:'atend', sec:'at', name:'Agente de Atendimento', icon:'support_agent', color:'#56c886', role:'Dúvidas e agenda', idle:'Atendimentos em dia',
+    faz:'Tira dúvidas sobre produtos, prazos e políticas e cuida da agenda: marca, confirma e remarca horários.',
+    pode:['Responder a qualquer hora','Marcar e remarcar horários'],
+    nao:['Inventar resposta fora da base da empresa'] },
+  { id:'pedidos', sec:'at', name:'Agente de Pedidos', icon:'local_shipping', color:'#7fd0a4', role:'Status de pedido e entrega', idle:'Pedidos conferidos',
+    faz:'Informa o status do pedido e da entrega quando o cliente pergunta.',
+    pode:['Consultar o status do pedido','Avisar quando a entrega sai'],
+    nao:['Prometer prazo que a entrega não tem'] },
+  { id:'equipe', sec:'at', human:true, name:'Sua equipe', icon:'person', color:'#e9e2d4', role:'Pessoa da sua empresa', idle:'Cuidando dos casos especiais',
+    faz:'Recebe o que foge do padrão, como reclamação e negociação especial, já com o histórico completo da conversa.',
+    pode:['Assumir qualquer conversa a qualquer momento','Aprovar o que pede aprovação'],
+    nao:[] },
+];
+const byId = Object.fromEntries(AGENTS.map(a => [a.id, a]));
+const STEPS = [
+  ['trafego','Tráfego encontra a campanha que gasta sem retorno'],
+  ['copy','Copywriter escreve os anúncios novos'],
+  ['email','Analista de E-mail dispara a sequência'],
+  ['sdr','SDR responde o lead que chegou do anúncio'],
+  ['bdr','BDR prospecta empresas no perfil'],
+  ['closer','Closer prepara a reunião do vendedor'],
+  ['lembretes','Lembretes avisa quem vence amanhã'],
+  ['cobranca','Cobrança fala com quem atrasou'],
+  ['gestao','Gestão fecha o resumo do dia'],
+  ['atend','Atendimento marca um horário na agenda'],
+  ['pedidos','Pedidos informa onde está a entrega'],
+  ['equipe','Caso fora do padrão vai para a sua equipe'],
+];
+const CLIENTS = ['Carla','Bruno','Lia','Marcos','Paula','Renato'];
+/* ================================================================
+   RENDER
+   ================================================================ */
+await Promise.race([
+  Promise.all([document.fonts.load('600 40px "IBM Plex Sans"'), document.fonts.load('400 14px "IBM Plex Mono"'), document.fonts.load('600 14px "IBM Plex Mono"')]),
+  new Promise(r => setTimeout(r, 1800))
+]);
+
+const host = $('#scene');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+host.appendChild(renderer.domElement);
+const labelR = new CSS2DRenderer();
+labelR.setSize(innerWidth, innerHeight);
+labelR.domElement.className = 'labels';
+host.appendChild(labelR.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0e1512);
+scene.fog = new THREE.Fog(0x0e1512, 70, 150);
+const camera = new THREE.PerspectiveCamera(36, innerWidth/innerHeight, 0.1, 400);
+camera.position.set(44, 52, 58);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = .08;
+controls.maxPolarAngle = 1.22; controls.minDistance = 8; controls.maxDistance = 90;
+controls.target.set(0, 0, 0);
+
+scene.add(new THREE.HemisphereLight(0xfff1dc, 0x26332b, 1.0));
+const sun = new THREE.DirectionalLight(0xffe0b5, 2.3);
+sun.position.set(-20, 36, 16); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left:-30, right:30, top:24, bottom:-24, near:1, far:100 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0x9fc4ff, .35); fill.position.set(25, 18, 30); scene.add(fill);
+
+const M = (c, o={}) => new THREE.MeshStandardMaterial({ color:c, roughness:.82, metalness:0, ...o });
+function box(w, h, d, mat, x, y, z, parent=scene, shadow=true){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m;
+}
+function canvasTex(c){ const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+
+/* ---------- ambiente ---------- */
+function woodTex(){
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  const cols = ['#a8744a','#b07c50','#9c6a42','#b5845a','#a26f45'];
+  const ph = 64;
+  for (let r = 0; r < 8; r++){
+    let x = -(r % 2) * 110, i = 0;
+    while (x < 512){
+      const w = 170 + ((r * 7 + i * 13) % 4) * 28;
+      g.fillStyle = cols[(r * 3 + i) % cols.length]; g.fillRect(x, r*ph, w, ph);
+      g.globalAlpha = .08; g.fillStyle = '#000';
+      for (let k = 0; k < 5; k++) g.fillRect(x, r*ph + 8 + k*11, w, 1);
+      g.globalAlpha = 1; g.strokeStyle = 'rgba(55,32,18,.55)'; g.lineWidth = 2; g.strokeRect(x, r*ph, w, ph);
+      x += w; i++;
+    }
+  }
+  const t = canvasTex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 3.4); return t;
+}
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), M(0x1b291e, { roughness:1 }));
+ground.rotation.x = -Math.PI/2; ground.position.y = -.35; ground.receiveShadow = true; scene.add(ground);
+box(46, .1, 32, M(0x41443f), 0, -.32, 0, scene, false);
+const floor = new THREE.Mesh(new THREE.BoxGeometry(42, .3, 28), new THREE.MeshStandardMaterial({ map:woodTex(), roughness:.72 }));
+floor.position.y = -.15; floor.receiveShadow = true; scene.add(floor);
+
+const wallM = M(0xe9e2d4, { roughness:.92 }), capM = M(0x5f5850);
+function wall(x1, z1, x2, z2, h=2.2, t=.35, mat=wallM){
+  const len = Math.hypot(x2-x1, z2-z1), ry = -Math.atan2(z2-z1, x2-x1);
+  const m = box(len, h, t, mat, (x1+x2)/2, h/2, (z1+z2)/2); m.rotation.y = ry;
+  if (mat === wallM){ const c = box(len+.02, .06, t+.04, capM, (x1+x2)/2, h+.03, (z1+z2)/2); c.rotation.y = ry; }
+  return m;
+}
+const glassM = new THREE.MeshStandardMaterial({ color:0xc4e6ff, transparent:true, opacity:.16, roughness:.05, metalness:.1, depthWrite:false });
+const postM = M(0x2b2f33, { metalness:.4, roughness:.5 });
+function glass(x1, z1, x2, z2, h=2.1){
+  const g = wall(x1, z1, x2, z2, h, .06, glassM); g.castShadow = false;
+  box(.1, h, .1, postM, x1, h/2, z1); box(.1, h, .1, postM, x2, h/2, z2);
+  const len = Math.hypot(x2-x1, z2-z1); const top = box(len, .06, .08, postM, (x1+x2)/2, h, (z1+z2)/2); top.rotation.y = -Math.atan2(z2-z1, x2-x1);
+}
+wall(-21,-14, 21,-14); wall(-21,-14,-21,14); wall(21,-14,21,14,.5); wall(-21,14,21,14,.5);
+
+function rug(x, z, w, d, color){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ color, transparent:true, opacity:.16, roughness:1, depthWrite:false }));
+  m.rotation.x = -Math.PI/2; m.position.set(x, .006, z); m.receiveShadow = true; scene.add(m); return m;
+}
+function floorText(text, x, z, w=5.2, color='rgba(244,236,218,.55)'){
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 150; const g = c.getContext('2d');
+  g.font = '600 84px "IBM Plex Sans", sans-serif'; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if ('letterSpacing' in g) g.letterSpacing = '10px';
+  g.fillText(text, 512, 78);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w*150/1024), new THREE.MeshBasicMaterial({ map:canvasTex(c), transparent:true, depthWrite:false }));
+  m.rotation.x = -Math.PI/2; m.position.set(x, .012, z); scene.add(m); return m;
+}
+
+// árvores lá fora
+const trunkM = M(0x5a3e2b), leafMs = [M(0x2f6b3a), M(0x3b7d44), M(0x285c33)];
+for (let i = 0; i < 46; i++){
+  const a = i * 2.399, r = 30 + (i * 7 % 23);
+  const x = Math.cos(a) * r * 1.25, z = Math.sin(a) * r;
+  if (Math.abs(x) < 26 && Math.abs(z) < 19) continue;
+  const s = .8 + (i % 5) * .18;
+  box(.4*s, 1.6*s, .4*s, trunkM, x, .45*s, z);
+  const top = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5*s, 0), leafMs[i % 3]);
+  top.position.set(x, 2.3*s, z); top.castShadow = true; scene.add(top);
+}
+
+/* ---------- utilidades de cena ---------- */
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.3,'rgba(255,255,255,.5)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+function glow(color, size, opacity=1){
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color, transparent:true, opacity, blending:THREE.AdditiveBlending, depthWrite:false }));
+  s.scale.setScalar(size); return s;
+}
+function css2d(el, x, y, z, parent=scene){ const o = new CSS2DObject(el); o.position.set(x, y, z); parent.add(o); return o; }
+function xtag(text, x, y, z){ const d = document.createElement('div'); d.className = 'xtag'; d.textContent = text; return css2d(d, x, y, z); }
+
+function makeScreen(w=320, h=196){
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  return { c, ctx:c.getContext('2d'), tex:canvasTex(c), w, h };
+}
+const deskM = M(0xd9c7a7, { roughness:.6 }), legM = M(0x3a3d42, { roughness:.6, metalness:.3 }), chairM = M(0x2c3036), monM = M(0x1b1d21, { roughness:.4 });
+
+const stations = {};
+function station(id, x, z, ry=0){
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; g.userData.id = id; scene.add(g);
+  return (stations[id] = { id, g });
+}
+function buildDesk(st){
+  const g = st.g;
+  box(2.1, .08, .92, deskM, 0, .76, -1.0, g);
+  box(.08, .72, .84, legM, -.98, .38, -1.0, g); box(.08, .72, .84, legM, .98, .38, -1.0, g);
+  box(1.9, .36, .04, legM, 0, .5, -1.43, g);
+  box(.64, .09, .6, chairM, 0, .47, .12, g); box(.64, .62, .08, chairM, 0, .84, .45, g);
+  box(.07, .42, .07, legM, 0, .24, .12, g, false); box(.5, .04, .5, legM, 0, .03, .12, g, false);
+  box(.72, .03, .22, M(0x2a2d31), 0, .815, -.72, g);
+  const mon = new THREE.Group(); mon.position.set(0, 1.42, -1.25); g.add(mon);
+  box(1.18, .76, .05, monM, 0, 0, 0, mon); box(.08, .24, .06, monM, 0, -.49, -.02, mon); box(.42, .03, .26, monM, 0, -.6, -.02, mon);
+  const sc = makeScreen();
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(1.08, .66), new THREE.MeshBasicMaterial({ map:sc.tex, toneMapped:false }));
+  plane.position.z = .03; mon.add(plane);
+  st.screen = sc; st.mon = mon;
+  return st;
+}
+const tmpV = new THREE.Vector3();
+function wpos(st, x, y, z){ st.g.updateMatrixWorld(true); return st.g.localToWorld(new THREE.Vector3(x, y, z)); }
+
+/* ---------- pessoas (voxel) ---------- */
+const people = {};
+function pivot(parent, x, y, z){ const p = new THREE.Group(); p.position.set(x, y, z); parent.add(p); return p; }
+function makePerson(o){
+  const g = new THREE.Group();
+  const skin = M(o.skin), shirt = M(o.shirt), pants = M(o.pants ?? 0x2d3340), hair = M(o.hair), dark = M(0x18191b);
+  const torso = box(.62, .7, .36, shirt, 0, 1.1, 0, g);
+  box(.64, .1, .38, M(new THREE.Color(o.shirt).multiplyScalar(.75)), 0, .8, 0, g);
+  const head = pivot(g, 0, 1.5, 0);
+  box(.48, .48, .46, skin, 0, .22, 0, head);
+  box(.52, .15, .5, hair, 0, .5, -.01, head);
+  box(.52, .36, .12, hair, 0, .3, -.21, head);
+  if (o.longHair) box(.52, .5, .14, hair, 0, .08, -.25, head);
+  box(.07, .07, .02, dark, -.11, .24, .235, head); box(.07, .07, .02, dark, .11, .24, .235, head);
+  if (o.glasses){ const gm = M(0x111111); box(.16, .1, .02, gm, -.11, .24, .25, head); box(.16, .1, .02, gm, .11, .24, .25, head); box(.08, .02, .02, gm, 0, .26, .25, head); }
+  if (o.headset){ box(.56, .05, .1, dark, 0, .5, 0, head); box(.06, .16, .16, dark, -.27, .22, 0, head); box(.06, .16, .16, dark, .27, .22, 0, head); box(.04, .04, .2, dark, -.25, .12, .14, head); }
+  if (o.cap){ const cm = M(o.cap); box(.54, .12, .54, cm, 0, .5, 0, head); box(.46, .04, .24, cm, 0, .45, .34, head); }
+  const legL = pivot(g, -.16, .75, 0), legR = pivot(g, .16, .75, 0);
+  for (const L of [legL, legR]){ box(.24, .72, .28, pants, 0, -.36, 0, L); box(.25, .1, .34, dark, 0, -.7, .04, L); }
+  const armL = pivot(g, -.42, 1.4, 0), armR = pivot(g, .42, 1.4, 0);
+  for (const A of [armL, armR]){ box(.18, .62, .2, shirt, 0, -.29, 0, A); box(.17, .14, .18, skin, 0, -.66, 0, A); }
+  return { g, head, legL, legR, armL, armR, torso };
+}
+function addPerson(id, opts, parent, seated){
+  const a = byId[id];
+  const p = makePerson({ shirt:new THREE.Color(a.color).getHex(), ...opts });
+  p.g.userData.id = id;
+  if (seated){ p.g.position.set(0, -.2, .05); p.g.rotation.y = Math.PI; }
+  parent.add(p.g);
+  const tagEl = makeTag(a);
+  const tag = css2d(tagEl, 0, 2.75, 0, p.g);
+  people[id] = { id, p, seated, busy:false, state: seated ? 'sit' : 'stand', t:Math.random()*10, phase:Math.random()*6, tagEl, tag, path:null, talking:0 };
+  return people[id];
+}
+function makeTag(a){
+  const d = document.createElement('div'); d.className = 'tag'; d.dataset.id = a.id;
+  d.innerHTML = `<div class="n"><i></i>${a.name}</div><div class="s">${a.idle}</div>`;
+  d.addEventListener('click', e => { e.stopPropagation(); select(a.id); });
+  return d;
+}
+
+/* ================================================================
+   ESTAÇÕES — quatro setores em volta do painel do dono
+   ================================================================ */
+const POS = {
+  copy:[-17,-8], trafego:[-11,-8], email:[-5,-8],
+  sdr:[5,-8], bdr:[11,-8], closer:[17,-8],
+  cobranca:[-17,7.5], lembretes:[-11,7.5], gestao:[-5,7.5],
+  atend:[5,7.5], pedidos:[11,7.5], equipe:[17,7.5],
+};
+const CENTER = Object.fromEntries(Object.entries(POS).map(([k,[x,z]]) => [k, [x, z - .5]]));
+CENTER.painel = [0, 0];
+const LOOKS = {
+  copy:{ skin:0xe2ad86, hair:0x3b2a1e, longHair:true, pants:0x3b3550 },
+  trafego:{ skin:0xc98d68, hair:0x1d1612, glasses:true, pants:0x2e3b33 },
+  email:{ skin:0xf0c49e, hair:0x7a4a2a, longHair:true, pants:0x3a3346 },
+  sdr:{ skin:0xb57a55, hair:0x161210, headset:true, pants:0x2d3b36 },
+  bdr:{ skin:0xe8b48f, hair:0x5b3a22, cap:0x2f6fb1, pants:0x2b3550 },
+  closer:{ skin:0xd9a07a, hair:0x2a1a12, glasses:true, pants:0x33363d },
+  cobranca:{ skin:0x8d5a3c, hair:0x111111, headset:true, pants:0x23262b },
+  lembretes:{ skin:0xf1c9a5, hair:0xb88a4a, longHair:true, pants:0x34404f },
+  gestao:{ skin:0xc68f6b, hair:0x2c2c2c, glasses:true, pants:0x2e3340 },
+  atend:{ skin:0xe2ad86, hair:0x3b2a1e, headset:true, longHair:true, pants:0x2d3b36 },
+  pedidos:{ skin:0xb57a55, hair:0x161210, cap:0x3a3f46, pants:0x2b3550 },
+  equipe:{ skin:0xd9a07a, hair:0x5b3a22, pants:0x33363d },
+};
+const S0 = {};
+for (const a of AGENTS){
+  const [x, z] = POS[a.id];
+  const st = buildDesk(station(a.id, x, z));
+  addPerson(a.id, LOOKS[a.id], st.g, true);
+  S0[a.id] = st;
+}
+// tapetes e nomes dos setores
+rug(-11, -8.4, 19, 8.2, 0xe58f65); floorText('MARKETING', -11, -3.5, 5.4);
+rug(11, -8.4, 19, 8.2, 0x6fb4e8); floorText('VENDAS', 11, -3.5, 4.2);
+rug(-11, 7.2, 19, 8.2, 0xd9a441); floorText('FINANCEIRO', -11, 11.9, 5.4);
+rug(11, 7.2, 19, 8.2, 0x56c886); floorText('ATENDIMENTO', 11, 11.9, 5.6);
+// detalhes de mesa
+const paperM = M(0xf7f3ea, { roughness:.9 });
+for (let i = 0; i < 5; i++) box(.42, .02, .3, paperM, .72, .82 + i*.022, -1.02, S0.copy.g);
+box(.16, .02, .3, M(0x111), -.7, .82, -.9, S0.sdr.g);
+box(.16, .02, .3, M(0x111), -.7, .82, -.9, S0.atend.g);
+box(.8, 1.3, .7, M(0x8d939a, { metalness:.3 }), -2.2, .65, -1.4, S0.gestao.g);
+for (let i = 0; i < 3; i++) box(.7, .02, .02, M(0x2b2f33), -2.2, .32 + i*.42, -1.04, S0.gestao.g);
+for (let i = 0; i < 3; i++) box(.5, .32, .4, M(0xb08a5a), 2.0, .16 + i*.33, -1.2, S0.pedidos.g);
+
+// painel do dono (centro)
+const panG = new THREE.Group(); panG.position.set(0, 0, 0); scene.add(panG);
+const plat = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.2, .08, 48), M(0x2a2e33, { roughness:.6 }));
+plat.position.y = .04; plat.receiveShadow = true; panG.add(plat);
+const platRing = new THREE.Mesh(new THREE.TorusGeometry(3.1, .04, 6, 80), new THREE.MeshBasicMaterial({ color:0xff4f8b }));
+platRing.rotation.x = Math.PI/2; platRing.position.y = .09; panG.add(platRing);
+box(.1, 1.7, .1, postM, -1.6, .85, -.3, panG); box(.1, 1.7, .1, postM, 1.6, .85, -.3, panG);
+box(3.7, 2.05, .1, monM, 0, 2.6, -.3, panG);
+const panScreen = makeScreen(600, 330);
+const panPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.56, 1.95), new THREE.MeshBasicMaterial({ map:panScreen.tex, toneMapped:false }));
+panPlane.position.set(0, 2.6, -.24); panG.add(panPlane);
+const panGlow = glow(0xff4f8b, 5, .2); panGlow.position.set(0, 2.6, .4); panG.add(panGlow);
+floorText('PAINEL DO DONO', 0, 3.6, 4.6);
+
+// fora do escritório
+const phone = new THREE.Group(); phone.position.set(24, 2.7, 0); scene.add(phone);
+box(.9, 1.7, .12, M(0x111316, { roughness:.3 }), 0, 0, 0, phone);
+const phScreen = new THREE.Mesh(new THREE.PlaneGeometry(.8, 1.5), new THREE.MeshBasicMaterial({ color:0x1d3b2a }));
+phScreen.position.z = .07; phone.add(phScreen);
+phone.add(glow(0x56c886, 3, .35)); phone.rotation.y = -Math.PI/4;
+xtag('WHATSAPP DOS CLIENTES', 24, 1.3, 0);
+const adsG = new THREE.Group(); adsG.position.set(-25, 0, -8); scene.add(adsG);
+box(.15, 3.4, .15, postM, 0, 1.7, -1.3, adsG); box(.15, 3.4, .15, postM, 0, 1.7, 1.3, adsG);
+const adsM = new THREE.MeshBasicMaterial({ color:0xf2a65a, transparent:true, opacity:.4, side:THREE.DoubleSide });
+const adsP = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.6), adsM); adsP.rotation.y = Math.PI/2; adsP.position.y = 2.6; adsG.add(adsP);
+xtag('META ADS · GOOGLE ADS', -25, 4.2, -8);
+xtag('E-MAIL DOS CONTATOS', -25, 3.4, 2);
+xtag('EMPRESAS NO PERFIL', 25, 3.6, -9);
+
+const PHONE = phone.position.clone();
+const ADS = new THREE.Vector3(-25, 2.6, -8), MAILS = new THREE.Vector3(-25, 2.8, 2), PROSP = new THREE.Vector3(25, 3, -9);
+const anchorOf = Object.fromEntries(AGENTS.map(a => [a.id, () => wpos(S0[a.id], 0, 2.2, -1.1)]));
+anchorOf.painel = () => new THREE.Vector3(0, 3.8, -.2);
+const A = id => anchorOf[id]();
+/* ================================================================
+   TELAS (canvas) — tudo fictício
+   ================================================================ */
+const S = {
+  camp:[['Campanha A',38],['Campanha B',52],['Campanha C',96],['Campanha D',44]], campScan:-1, campFlag:-1, campPaused:-1,
+  copy:'', copyN:0, copyDone:null,
+  seq:[['Boas-vindas',41],['Oferta da semana',0],['Reativação',27]],
+  chat:{ sdr:[], cobranca:[], atend:[], pedidos:[], lembretes:[] },
+  prosp:[['Empresa Alfa',0],['Empresa Beta',0],['Empresa Gama',0],['Empresa Delta',0],['Empresa Sigma',0]], prospScan:-1,
+  deal:null,
+  venc:[[2,1],[5,1],[9,0],[12,2],[16,1]],
+  fin:{ recebido:0, atrasado:1740, previsto:6200 },
+  slots:[], booked:-1,
+  fila:[],
+  pan:{ recebido:0, leads:0, reunioes:0, atend:0, ajustes:0, pend:'' },
+};
+const bg = (s, top='#0f1519') => { const {ctx,w,h} = s; ctx.fillStyle = top; ctx.fillRect(0,0,w,h); };
+function head(s, t, color){ const {ctx,w} = s; ctx.fillStyle = color; ctx.fillRect(0,0,w,30); ctx.fillStyle = '#14110c'; ctx.font = '600 14px "IBM Plex Mono"'; ctx.fillText(t, 12, 20); }
+function wrap(ctx, text, maxW){
+  const out = [];
+  for (const para of text.split('\n')){
+    if (!para){ out.push(''); continue; }
+    let line = '';
+    for (const word of para.split(' ')){ const test = line ? line + ' ' + word : word; if (ctx.measureText(test).width > maxW && line){ out.push(line); line = word; } else line = test; }
+    out.push(line);
+  }
+  return out;
+}
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+function drawTrafego(){
+  const s = S0.trafego.screen, {ctx,w} = s; bg(s); head(s, 'CUSTO POR LEAD', '#f2a65a');
+  S.camp.forEach(([n,v], i) => {
+    const y = 42 + i*36, on = i === S.campScan, bad = i === S.campFlag, off = i === S.campPaused;
+    if (on){ ctx.fillStyle = 'rgba(242,166,90,.2)'; ctx.fillRect(0, y-4, w, 30); }
+    ctx.fillStyle = off ? '#6f6c63' : '#cfc8b6'; ctx.font = '13px "IBM Plex Mono"'; ctx.fillText(n, 12, y+15);
+    ctx.fillStyle = '#262c31'; ctx.fillRect(122, y+5, 150, 10);
+    ctx.fillStyle = off ? '#3a3f44' : bad ? '#e9806e' : '#6cc58f'; ctx.fillRect(122, y+5, 150*v/100, 10);
+    ctx.fillStyle = off ? '#6f6c63' : bad ? '#f2c0b5' : '#bfe6cc'; ctx.fillText(off ? 'pausada' : 'R$ ' + v, 278 - (off ? 30 : 0), y+15);
+  });
+  s.tex.needsUpdate = true;
+}
+function drawCopy(caret){
+  const s = S0.copy.screen, {ctx,w} = s; bg(s, '#f7f3ea'); head(s, 'ANÚNCIO · NOVAS VARIAÇÕES', '#e58f65');
+  ctx.font = '12.5px "IBM Plex Sans"'; ctx.fillStyle = '#2a251d';
+  const txt = S.copy.slice(0, Math.floor(S.copyN));
+  wrap(ctx, txt + (caret ? '▍' : ''), w - 24).slice(-10).forEach((l, i) => { ctx.font = (/^Variação/.test(l) ? '600 ' : '') + '12.5px "IBM Plex Sans"'; ctx.fillText(l, 12, 48 + i*15.5); });
+  if (!S.copy){ ctx.fillStyle = '#9b978a'; ctx.font = '13px "IBM Plex Sans"'; ctx.fillText('Esperando o briefing da semana…', 12, 56); }
+  s.tex.needsUpdate = true;
+}
+function drawEmail(){
+  const s = S0.email.screen, {ctx} = s; bg(s); head(s, 'SEQUÊNCIAS · ABERTURA', '#f07f8f');
+  S.seq.forEach(([n,v], i) => {
+    const y = 44 + i*44; ctx.fillStyle = '#cfc8b6'; ctx.font = '13px "IBM Plex Sans"'; ctx.fillText(n, 12, y+12);
+    ctx.fillStyle = '#262c31'; ctx.fillRect(12, y+20, 230, 9); ctx.fillStyle = '#f07f8f'; ctx.fillRect(12, y+20, 230*v/60, 9);
+    ctx.fillStyle = '#ece6d8'; ctx.font = '600 13px "IBM Plex Mono"'; ctx.fillText(v + '%', 252, y+29);
+  });
+  s.tex.needsUpdate = true;
+}
+const CHAT_HEAD = { sdr:['WHATSAPP · LEADS','#6fb4e8'], cobranca:['WHATSAPP · COBRANÇA','#d9a441'], atend:['WHATSAPP · ATENDIMENTO','#56c886'], pedidos:['WHATSAPP · PEDIDOS','#7fd0a4'], lembretes:['AVISOS DE VENCIMENTO','#e8c15a'] };
+function drawChat(id){
+  const s = S0[id].screen, {ctx,w} = s; bg(s, '#0d1714'); head(s, ...CHAT_HEAD[id]);
+  ctx.font = '11.5px "IBM Plex Sans"';
+  let y = 40;
+  for (const m of S.chat[id].slice(-5)){
+    const lines = wrap(ctx, m.t, 200).slice(0, 2);
+    const bw = Math.min(220, Math.max(...lines.map(l => ctx.measureText(l).width)) + 16), bh = lines.length*14 + 8;
+    const x = m.lead ? 10 : w - bw - 10;
+    ctx.fillStyle = m.lead ? '#24302b' : '#1f6b45';
+    ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 6); ctx.fill();
+    ctx.fillStyle = '#e8f3ec'; lines.forEach((l, i) => ctx.fillText(l, x + 8, y + 15 + i*14));
+    y += bh + 5;
+  }
+  s.tex.needsUpdate = true;
+}
+function drawLembretes(){
+  if (S.chat.lembretes.length) return drawChat('lembretes');
+  const s = S0.lembretes.screen, {ctx} = s; bg(s); head(s, 'VENCIMENTOS DO MÊS', '#e8c15a');
+  for (let d = 0; d < 20; d++){
+    const x = 14 + (d%5)*60, y = 42 + Math.floor(d/5)*36, v = S.venc.find(([dd]) => dd === d);
+    ctx.fillStyle = v ? (v[1] === 2 ? 'rgba(108,197,143,.25)' : 'rgba(232,193,90,.22)') : '#161b20';
+    ctx.strokeStyle = v ? (v[1] === 2 ? '#6cc58f' : '#e8c15a') : '#2c333a'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(x, y, 52, 28, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#9b978a'; ctx.font = '11px "IBM Plex Mono"'; ctx.fillText(String(d+1).padStart(2,'0'), x + 6, y + 18);
+  }
+  s.tex.needsUpdate = true;
+}
+function drawBdr(){
+  const s = S0.bdr.screen, {ctx,w} = s; bg(s); head(s, 'PROSPECÇÃO · PERFIL IDEAL', '#8fb8f0');
+  S.prosp.forEach(([n,st], i) => {
+    const y = 40 + i*30, on = i === S.prospScan;
+    if (on){ ctx.fillStyle = 'rgba(143,184,240,.2)'; ctx.fillRect(0, y-2, w, 26); }
+    ctx.fillStyle = '#cfc8b6'; ctx.font = '13px "IBM Plex Sans"'; ctx.fillText(n, 12, y+16);
+    const lbl = st === 2 ? 'mensagem enviada' : st === 1 ? 'no perfil' : st === -1 ? 'fora do perfil' : '';
+    ctx.fillStyle = st === 2 ? '#bfe6cc' : st === 1 ? '#cfe0f7' : '#7d8288'; ctx.font = '12px "IBM Plex Mono"'; ctx.fillText(lbl, 160, y+16);
+  });
+  s.tex.needsUpdate = true;
+}
+function drawCloser(){
+  const s = S0.closer.screen, {ctx} = s; bg(s); head(s, 'FUNIL · PRÓXIMAS REUNIÕES', '#7d9cf0');
+  const cols = ['Qualificado','Reunião','Proposta'];
+  cols.forEach((c, i) => { ctx.fillStyle = '#9b978a'; ctx.font = '11px "IBM Plex Mono"'; ctx.fillText(c.toUpperCase(), 12 + i*104, 50); ctx.fillStyle = '#161b20'; ctx.fillRect(10 + i*104, 58, 96, 126); });
+  const card = (col, y, t, hot) => { ctx.fillStyle = hot ? 'rgba(125,156,240,.35)' : '#222a33'; ctx.beginPath(); ctx.roundRect(15 + col*104, y, 86, 34, 4); ctx.fill(); ctx.fillStyle = '#e8eef9'; ctx.font = '11.5px "IBM Plex Sans"'; ctx.fillText(t, 21 + col*104, y + 21); };
+  card(0, 66, 'Empresa Beta'); card(2, 66, 'Empresa Ômega'); card(1, 108, 'Empresa Pi');
+  if (S.deal) card(S.deal.col, 66 + (S.deal.col === 1 ? 0 : 42), S.deal.who, true);
+  s.tex.needsUpdate = true;
+}
+function drawGestao(){
+  const s = S0.gestao.screen, {ctx} = s; bg(s); head(s, 'RESUMO FINANCEIRO · HOJE', '#c9a36a');
+  [['Recebido', S.fin.recebido, '#bfe6cc'], ['Atrasado', S.fin.atrasado, '#f2c0b5'], ['Previsto', S.fin.previsto, '#ece6d8']].forEach(([k,v,c], i) => {
+    const y = 42 + i*48; ctx.fillStyle = '#151d22'; ctx.beginPath(); ctx.roundRect(10, y, 300, 42, 6); ctx.fill();
+    ctx.fillStyle = '#9b978a'; ctx.font = '13px "IBM Plex Sans"'; ctx.fillText(k, 22, y + 26);
+    ctx.fillStyle = c; ctx.font = '600 20px "IBM Plex Mono"'; ctx.fillText(brl(v), 140, y + 28);
+  });
+  s.tex.needsUpdate = true;
+}
+function drawAtend(){
+  if (!S.slots.length && S.booked < 0) return drawChat('atend');
+  const s = S0.atend.screen, {ctx} = s; bg(s); head(s, 'AGENDA DA SEMANA', '#56c886');
+  ['SEG','TER','QUA','QUI','SEX'].forEach((d, i) => { ctx.fillStyle = '#9b978a'; ctx.font = '11px "IBM Plex Mono"'; ctx.fillText(d, 16 + i*60, 48); });
+  for (let c = 0; c < 5; c++) for (let r = 0; r < 4; r++){
+    const k = c*4 + r, x = 12 + c*60, y = 56 + r*33, busy = (k * 7) % 5 === 0 || k === 2 || k === 13;
+    let f = busy ? '#2a3036' : '#16201b', st = busy ? '#2a3036' : '#2f5a40';
+    if (S.slots.includes(k)){ f = 'rgba(108,197,143,.25)'; st = '#6cc58f'; }
+    if (S.booked === k){ f = '#56c886'; st = '#bfe6cc'; }
+    ctx.fillStyle = f; ctx.strokeStyle = st; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x, y, 52, 26, 4); ctx.fill(); ctx.stroke();
+  }
+  s.tex.needsUpdate = true;
+}
+function drawEquipe(){
+  const s = S0.equipe.screen, {ctx} = s; bg(s); head(s, 'FILA DA EQUIPE', '#e9e2d4');
+  if (!S.fila.length){ ctx.fillStyle = '#6f6c63'; ctx.font = '13px "IBM Plex Sans"'; ctx.fillText('Nenhum caso esperando você', 12, 60); }
+  S.fila.slice(-4).forEach(([a,b], i) => { const y = 42 + i*36; ctx.fillStyle = '#18202a'; ctx.fillRect(8, y, 304, 30);
+    ctx.fillStyle = '#ece6d8'; ctx.font = '600 12.5px "IBM Plex Sans"'; ctx.fillText(a, 16, y+19); ctx.fillStyle = '#9b978a'; ctx.font = '12px "IBM Plex Sans"'; ctx.fillText(b, 130, y+19); });
+  s.tex.needsUpdate = true;
+}
+function drawPainel(){
+  const s = panScreen, {ctx} = s; bg(s, '#0d1316');
+  ctx.fillStyle = '#ff4f8b'; ctx.font = '600 20px "IBM Plex Mono"'; ctx.fillText('PAINEL DO DONO', 24, 38);
+  ctx.fillStyle = '#6f6c63'; ctx.font = '13px "IBM Plex Mono"'; ctx.fillText('simulação · dados fictícios', 24, 60);
+  const items = [['Recebido hoje', brl(S.pan.recebido)], ['Leads respondidos', S.pan.leads], ['Reuniões marcadas', S.pan.reunioes], ['Atendimentos', S.pan.atend], ['Ajustes aprovados', S.pan.ajustes], ['Casos com a equipe', S.fila.length]];
+  items.forEach(([k,v], i) => {
+    const x = 24 + (i%3)*188, y = 78 + Math.floor(i/3)*96;
+    ctx.fillStyle = '#151d22'; ctx.beginPath(); ctx.roundRect(x, y, 176, 84, 8); ctx.fill();
+    ctx.fillStyle = '#9b978a'; ctx.font = '14px "IBM Plex Sans"'; ctx.fillText(k, x + 14, y + 26);
+    ctx.fillStyle = '#ece6d8'; ctx.font = '600 ' + (String(v).length > 7 ? 26 : 34) + 'px "IBM Plex Mono"'; ctx.fillText(String(v), x + 14, y + 66);
+  });
+  if (S.pan.pend){ ctx.fillStyle = 'rgba(255,79,139,.18)'; ctx.fillRect(0, 280, 600, 50); ctx.fillStyle = '#ffd0df'; ctx.font = '600 16px "IBM Plex Sans"'; ctx.fillText(S.pan.pend, 24, 311); }
+  s.tex.needsUpdate = true;
+}
+const DRAW = { trafego:drawTrafego, copy:() => drawCopy(false), email:drawEmail, sdr:() => drawChat('sdr'), bdr:drawBdr, closer:drawCloser,
+  cobranca:() => drawChat('cobranca'), lembretes:drawLembretes, gestao:drawGestao, atend:drawAtend, pedidos:() => drawChat('pedidos'), equipe:drawEquipe };
+function drawAll(){ Object.values(DRAW).forEach(f => f()); drawPainel(); }
+drawAll();
+
+/* ================================================================
+   PACOTES, BOLHAS, EFEITOS
+   ================================================================ */
+const packets = [], effects = [];
+function makePacket(kind, color){
+  const g = new THREE.Group();
+  if (kind === 'mail'){
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(.6, .05, .4), new THREE.MeshStandardMaterial({ color:0xfaf7f0, emissive:0x3a3a3a })));
+    const sh = new THREE.Shape(); sh.moveTo(-.3,.2); sh.lineTo(.3,.2); sh.lineTo(0,-.03); sh.closePath();
+    const flap = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color, side:THREE.DoubleSide }));
+    flap.rotation.x = -Math.PI/2; flap.position.y = .03; g.add(flap);
+  } else if (kind === 'orb'){
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(.2, 20, 14), new THREE.MeshBasicMaterial({ color })));
+  } else if (kind === 'bubble'){
+    const b = new THREE.Mesh(new THREE.SphereGeometry(.26, 20, 14), new THREE.MeshBasicMaterial({ color })); b.scale.set(1.35, 1, .55); g.add(b);
+    const t = new THREE.Mesh(new THREE.ConeGeometry(.08, .16, 8), new THREE.MeshBasicMaterial({ color })); t.position.set(-.2, -.22, 0); t.rotation.z = .6; g.add(t);
+  } else if (kind === 'chip'){
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(.34, .2, .06), new THREE.MeshBasicMaterial({ color })));
+  } else {
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(.3, .3, .3), new THREE.MeshStandardMaterial({ color, emissive:color, emissiveIntensity:.9 })));
+  }
+  g.add(glow(color, 1.3, .8));
+  return g;
+}
+function fly(from, to, { kind='cube', color=0xf0b44c, dur=1.5, h=2.6, label=null }={}){
+  return new Promise(res => {
+    const obj = makePacket(kind, color); obj.position.copy(from); scene.add(obj);
+    const p1 = from.clone().lerp(to, .5); p1.y = Math.max(from.y, to.y) + h;
+    let lbl = null;
+    if (label){ const d = document.createElement('div'); d.className = 'ptag'; d.style.background = '#' + new THREE.Color(color).getHexString(); d.textContent = label; lbl = new CSS2DObject(d); lbl.position.set(0, .45, 0); obj.add(lbl); }
+    const trail = [];
+    for (let i = 0; i < 8; i++){ const t = glow(color, .5 * (1 - i/9), .5 * (1 - i/8)); t.position.copy(from); scene.add(t); trail.push(t); }
+    packets.push({ obj, p0:from.clone(), p1, p2:to.clone(), t:0, dur, res, lbl, trail, hist:[], color, kind });
+  });
+}
+const _b = new THREE.Vector3();
+function bez(p0, p1, p2, t, out){ const u = 1 - t; return out.set(u*u*p0.x + 2*u*t*p1.x + t*t*p2.x, u*u*p0.y + 2*u*t*p1.y + t*t*p2.y, u*u*p0.z + 2*u*t*p1.z + t*t*p2.z); }
+function updatePackets(dt){
+  for (let i = packets.length - 1; i >= 0; i--){
+    const p = packets[i]; p.t += dt / p.dur;
+    const k = Math.min(1, p.t), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;
+    bez(p.p0, p.p1, p.p2, e, p.obj.position);
+    if (p.kind !== 'bubble') p.obj.rotation.y += dt * 4;
+    p.hist.unshift(p.obj.position.clone()); if (p.hist.length > 16) p.hist.pop();
+    p.trail.forEach((t, j) => { const h = p.hist[Math.min(p.hist.length-1, j*2)]; if (h) t.position.copy(h); });
+    if (k >= 1){
+      if (p.lbl) p.obj.remove(p.lbl);
+      scene.remove(p.obj); p.trail.forEach(t => scene.remove(t));
+      burst(p.p2, p.color); packets.splice(i, 1); p.res();
+    }
+  }
+  for (let i = effects.length - 1; i >= 0; i--){
+    const f = effects[i]; f.t += dt / f.dur; const k = Math.min(1, f.t);
+    f.obj.scale.setScalar(.4 + k * f.size); f.obj.material.opacity = (1 - k) * .9;
+    if (k >= 1){ scene.remove(f.obj); effects.splice(i, 1); }
+  }
+}
+function burst(pos, color, size=2.2){ const g = glow(color, .4, .9); g.position.copy(pos); scene.add(g); effects.push({ obj:g, t:0, dur:.6, size }); }
+
+function bubble(ownerObj, text, { lead=false, who='', ms=3200, y=3.35 }={}){
+  if (ownerObj.userData.bubble){ const old = ownerObj.userData.bubble; old.element.firstChild?.classList.add('out'); setTimeout(() => ownerObj.remove(old), 280); }
+  const wrapEl = document.createElement('div'); wrapEl.className = 'bwrap';
+  wrapEl.innerHTML = `<div class="bubble${lead ? ' lead' : ''}"><small>${who}</small>${text}</div>`;
+  const o = new CSS2DObject(wrapEl); o.position.set(0, y, 0); ownerObj.add(o); ownerObj.userData.bubble = o;
+  sleep(ms).then(() => { if (ownerObj.userData.bubble === o){ wrapEl.firstChild.classList.add('out'); setTimeout(() => { ownerObj.remove(o); if (ownerObj.userData.bubble === o) ownerObj.userData.bubble = null; }, 300); } });
+}
+
+/* ================================================================
+   RELÓGIO SIMULADO + PESSOAS ANDANDO
+   ================================================================ */
+let simT = 0, speed = 1, paused = false;
+const waiters = [];
+const sleep = ms => new Promise(r => waiters.push({ at: simT + ms/1000, r }));
+function walk(person, pts){ return new Promise(res => { person.path = pts.map(v => v.clone()); person.onArrive = res; person.state = 'walk'; }); }
+function lerpAng(a, b, t){ let d = ((b - a + Math.PI) % (Math.PI*2)) - Math.PI; if (d < -Math.PI) d += Math.PI*2; return a + d*t; }
+function updatePeople(dt){
+  for (const id in people){
+    const a = people[id]; if (a.machine) continue;
+    const p = a.p; a.t += dt; const t = a.t;
+    if (a.path && a.path.length){
+      const tgt = a.path[0], pos = p.g.position, dx = tgt.x - pos.x, dz = tgt.z - pos.z, d = Math.hypot(dx, dz), step = 2.9 * dt;
+      if (d <= step){ pos.x = tgt.x; pos.z = tgt.z; a.path.shift(); if (!a.path.length){ a.path = null; a.state = 'stand'; pos.y = 0; a.onArrive && a.onArrive(); } }
+      else { pos.x += dx/d*step; pos.z += dz/d*step; p.g.rotation.y = lerpAng(p.g.rotation.y, Math.atan2(dx, dz), Math.min(1, dt*10)); }
+    }
+    if (a.faceTo != null && a.state !== 'walk'){ p.g.rotation.y = lerpAng(p.g.rotation.y, a.faceTo, Math.min(1, dt*6)); }
+    if (a.state === 'walk'){
+      const s = Math.sin(t*9);
+      p.legL.rotation.x = s*.6; p.legR.rotation.x = -s*.6; p.armL.rotation.x = -s*.5; p.armR.rotation.x = s*.5;
+      p.g.position.y = Math.abs(Math.cos(t*9)) * .05;
+      if (a.carry) p.armR.rotation.x = p.armL.rotation.x = -1.1;
+    } else if (a.seated){
+      p.legL.rotation.x = p.legR.rotation.x = -Math.PI/2;
+      if (a.busy){ p.armL.rotation.x = -1.15 + Math.sin(t*20)*.1; p.armR.rotation.x = -1.15 + Math.sin(t*20 + 1.7)*.1; p.head.rotation.x = .1; p.head.rotation.y *= .9; }
+      else { p.armL.rotation.x = -.55 + Math.sin(t*.7 + a.phase)*.04; p.armR.rotation.x = -.55; p.head.rotation.x = 0; p.head.rotation.y = Math.sin(t*.45 + a.phase) * .35; }
+    } else {
+      p.legL.rotation.x = p.legR.rotation.x = 0;
+      if (a.carry){ p.armL.rotation.x = p.armR.rotation.x = -1.1; }
+      else if (a.busy){ p.armR.rotation.x = -1.0 + Math.sin(t*3)*.15; p.armL.rotation.x = -.2; }
+      else { p.armL.rotation.x = Math.sin(t*1.2 + a.phase)*.05; p.armR.rotation.x = -Math.sin(t*1.2 + a.phase)*.05; }
+      p.head.rotation.y = a.busy ? 0 : Math.sin(t*.5 + a.phase)*.4;
+    }
+    if (a.talking > 0){ a.talking -= dt; p.head.rotation.x = Math.sin(t*12)*.07; }
+  }
+}
+
+/* ================================================================
+   UI: roster, detalhe, console, status
+   ================================================================ */
+let selected = null, currentStep = -1;
+$('#crewCount').textContent = `${AGENTS.length - 1} agentes + sua equipe`;
+$('#dots').innerHTML = AGENTS.map(a => `<button class="dot" style="background:${a.color}" data-id="${a.id}" title="${a.name}" aria-label="${a.name}"><span class="ms">${a.icon}</span></button>`).join('');
+$('#rosterList').innerHTML = Object.entries(SECTORS).map(([k, sc]) => `<div class="grp"><i style="background:${sc.color}"></i>${sc.name}</div>` + AGENTS.filter(a => a.sec === k).map(a => `<div class="ag" data-id="${a.id}" tabindex="0" role="button"><span class="ic" style="background:${a.color}"><span class="ms">${a.icon}</span></span><b>${a.name}</b><small id="rs-${a.id}">${a.idle}</small><span class="live"></span></div>`).join('')).join('');
+document.querySelectorAll('[data-id].dot, .ag').forEach(el => {
+  el.addEventListener('click', () => select(el.dataset.id));
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(el.dataset.id); } });
+});
+
+function status(id, text, busy){
+  const a = people[id]; if (!a) return;
+  a.busy = !!busy;
+  a.tagEl.classList.toggle('busy', !!busy);
+  a.tagEl.querySelector('.s').textContent = text;
+  const rs = document.getElementById('rs-' + id); if (rs) rs.textContent = text;
+  document.querySelector(`.ag[data-id="${id}"]`)?.classList.toggle('busy', !!busy);
+}
+function idle(id){ status(id, byId[id].idle, false); }
+
+const logEl = $('#log');
+function log(id, text, kind=''){
+  const a = byId[id]; const d = new Date();
+  const el = document.createElement('div'); el.className = 'ln ' + kind;
+  el.innerHTML = `<time>${d.toLocaleTimeString('pt-BR')}</time><span class="who" style="color:${a.color}">${a.name}</span><span class="tx"></span>`;
+  el.querySelector('.tx').textContent = text;
+  const stick = logEl.scrollTop + logEl.clientHeight >= logEl.scrollHeight - 20;
+  logEl.appendChild(el); while (logEl.children.length > 80) logEl.firstChild.remove();
+  if (stick) logEl.scrollTop = logEl.scrollHeight;
+}
+
+function li(icon, cls, t){ return `<li class="${cls}"><span class="ms">${icon}</span><span>${t}</span></li>`; }
+function renderDetail(){
+  const el = $('#detail'); el.classList.toggle('sel', !!selected);
+  if (!selected){
+    el.innerHTML = `
+      <h2>Um setor virtual trabalhando</h2>
+      <p class="role">Cada mesa é um agente de IA com uma função. O que voa entre as mesas são dados: lead, anúncio, aviso de vencimento, pagamento, horário marcado. O painel do centro é o que o dono acompanha e aprova.</p>
+      <h3>O que você está vendo</h3>
+      <ol class="steps">${STEPS.map(([id,t], i) => `<li class="${i === currentStep ? 'on' : ''}" data-step="${i}"><span class="k">${String(i+1).padStart(2,'0')}</span><span>${t}</span></li>`).join('')}</ol>
+      <h3>Como usar</h3>
+      <ul>${li('ads_click','', 'Clique numa mesa ou num nome para ver o que o agente faz, o que pode e o que não pode.')}${li('3d_rotation','', 'Arraste para girar, role para aproximar.')}${li('videocam','', 'Tour faz a câmera seguir a etapa da vez.')}</ul>`;
+    return;
+  }
+  const a = byId[selected], sc = SECTORS[a.sec];
+  el.innerHTML = `
+    <button class="btn x" id="dClose" aria-label="Fechar"><span class="ms">close</span></button>
+    <h2><span class="sw" style="background:${a.color}"><span class="ms">${a.icon}</span></span>${a.name}</h2>
+    <span class="chip"><i style="background:${sc.color}"></i>Setor de ${sc.name}</span>
+    <p class="role">${a.role}</p>
+    <h3>O que faz</h3><p>${a.faz}</p>
+    <h3>Pode</h3><ul>${a.pode.map(t => li('check_circle','yes',t)).join('')}</ul>
+    ${a.nao.length ? `<h3>Não pode</h3><ul>${a.nao.map(t => li('block','no',t)).join('')}</ul>` : ''}
+    ${a.human ? '' : `<p class="note">Os agentes da demonstração são os mais pedidos. Cada setor também pode ganhar agentes exclusivos, criados para a rotina da sua empresa.</p>`}`;
+  $('#dClose').onclick = () => select(null);
+}
+function select(id){
+  selected = id;
+  document.querySelectorAll('.ag').forEach(e => e.classList.toggle('sel', e.dataset.id === id));
+  document.querySelectorAll('.tag').forEach(e => e.classList.toggle('sel', e.dataset.id === id));
+  renderDetail();
+  if (id){ setTour(false, true); focus(id, true); placeSelRing(id); } else { selRing.visible = false; }
+}
+function setStep(i){
+  currentStep = i;
+  if (!selected) document.querySelectorAll('.steps li').forEach(e => e.classList.toggle('on', +e.dataset.step === i));
+}
+const toastEl = $('#toast'); let toastT;
+function toast(t){ toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2600); }
+
+/* ---------- anel de seleção ---------- */
+const selRing = new THREE.Mesh(new THREE.RingGeometry(2.3, 2.45, 64), new THREE.MeshBasicMaterial({ color:0xf0b44c, transparent:true, opacity:.8, side:THREE.DoubleSide, depthWrite:false }));
+selRing.rotation.x = -Math.PI/2; selRing.position.y = .02; selRing.visible = false; scene.add(selRing);
+function placeSelRing(id){ const c = CENTER[id]; if (!c) return; selRing.position.set(c[0], .02, c[1]); selRing.visible = true; }
+
+/* ---------- câmera ---------- */
+let tour = !reduceMotion, camTween = null;
+const OFF = new THREE.Vector3(10.5, 15, 16.5);
+const HOME_POS = new THREE.Vector3(22, 34, 38), HOME_TGT = new THREE.Vector3(0, 0, 0);
+function tweenTo(pos, tgt, dur=1.8){ camTween = { p0:camera.position.clone(), t0:controls.target.clone(), p1:pos, t1:tgt, t:0, dur }; }
+function focus(id, force=false){
+  if (!tour && !force) return;
+  const c = CENTER[id]; if (!c) return;
+  const tgt = new THREE.Vector3(c[0], .8, c[1]);
+  tweenTo(tgt.clone().add(OFF), tgt);
+}
+function setTour(on, silent){
+  tour = on; $('#bTour').setAttribute('aria-pressed', String(on));
+  if (!on && !silent) toast('Tour pausado. Clique em Tour para a câmera voltar a seguir as etapas.');
+}
+let userDrag = false;
+controls.addEventListener('start', () => { userDrag = true; camTween = null; if (tour){ setTour(false); } });
+
+/* ---------- controles ---------- */
+$('#bTour').onclick = () => { setTour(!tour, true); if (tour){ toast('Tour ligado'); const st = STEPS[currentStep]; if (st) focus(st[0]); } };
+$('#bPause').onclick = () => { paused = !paused; $('#bPause').setAttribute('aria-pressed', String(paused)); $('#bPause').innerHTML = paused ? '<span class="ms">play_arrow</span><span class="lbl">Continuar</span>' : '<span class="ms">pause</span><span class="lbl">Pausar</span>'; };
+$('#bSpeed').onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 3 : 1; $('#speedLbl').textContent = speed + 'x'; $('#bSpeed').setAttribute('aria-pressed', String(speed > 1)); };
+$('#bLabels').onclick = () => { const on = labelR.domElement.classList.toggle('off'); $('#bLabels').setAttribute('aria-pressed', String(!on)); };
+$('#bHome').onclick = () => { setTour(false, true); select(null); tweenTo(HOME_POS.clone(), HOME_TGT.clone()); };
+addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.code === 'Space' && e.target === document.body){ e.preventDefault(); $('#bPause').click(); } });
+
+/* ---------- clique na cena ---------- */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let downAt = null;
+renderer.domElement.addEventListener('pointerdown', e => downAt = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;
+  mouse.set(e.clientX/innerWidth*2 - 1, -(e.clientY/innerHeight)*2 + 1); ray.setFromCamera(mouse, camera);
+  for (const h of ray.intersectObjects(scene.children, true)){
+    let o = h.object; while (o && !o.userData.id) o = o.parent;
+    if (o && byId[o.userData.id]){ select(o.userData.id); return; }
+  }
+});
+
+/* ================================================================
+   ROTEIRO — um dia do setor virtual (tudo fictício)
+   ================================================================ */
+const ORANGE = 0xf2a65a, CORAL = 0xe58f65, PINK = 0xf07f8f, BLUE = 0x6fb4e8, BLUE2 = 0x8fb8f0, INDIGO = 0x7d9cf0,
+  GOLD = 0xd9a441, YEL = 0xe8c15a, OK = 0x6cc58f, WA = 0x56c886, MAG = 0xff4f8b, SAND = 0xe9e2d4;
+let panBoost = 0;
+function typeCopy(text){ return new Promise(r => { S.copy = text; S.copyN = 0; S.copyDone = r; }); }
+function sayAgent(id, text, ms=3400){ const a = people[id]; a.talking = 1.2; bubble(a.p.g, text, { who:byId[id].name, ms }); S.chat[id]?.push({ t:text }); DRAW[id](); }
+function sayClient(chatId, who, text, ms=3400){ bubble(phone, text, { lead:true, who:`${who} · cliente (simulação)`, ms, y:1.4 }); S.chat[chatId].push({ t:text, lead:true }); DRAW[chatId](); }
+function pan(){ panBoost = 1; drawPainel(); }
+
+async function ciclo(n){
+  const c1 = CLIENTS[n % 6], c2 = CLIENTS[(n + 1) % 6], c3 = CLIENTS[(n + 2) % 6], c4 = CLIENTS[(n + 3) % 6];
+  $('#cycleLbl').textContent = `dia ${n+1} · Empresa Exemplo (fictícia)`;
+  for (const k in S.chat) S.chat[k] = [];
+  S.slots = []; S.booked = -1; S.campPaused = -1; S.campFlag = -1; S.deal = null;
+  S.prosp.forEach(p => p[1] = 0); S.seq[1][1] = 0;
+  drawAll();
+
+  // MARKETING
+  setStep(0); focus('trafego');
+  status('trafego', 'Lendo Meta Ads e Google Ads', true); log('trafego', 'Leitura diária das campanhas');
+  await fly(ADS, A('trafego'), { kind:'cube', color:ORANGE, label:'resultados de ontem', h:2.4 });
+  for (let i = 0; i < 4; i++){ S.campScan = i; drawTrafego(); await sleep(380); }
+  S.campScan = -1; S.campFlag = 2; drawTrafego();
+  log('trafego', 'Campanha C: R$ 96 por lead, mais que o dobro das outras', 'warn');
+  status('trafego', 'Pedindo aprovação ao dono', true);
+  S.pan.pend = 'Aprovar: pausar a Campanha C e mover a verba para a A?';
+  await fly(A('trafego'), A('painel'), { kind:'cube', color:MAG, label:'pedido de aprovação', h:2 }); pan(); focus('painel');
+  log('trafego', 'Mudança de verba pede aprovação. Aguardando o dono', 'mute');
+  await sleep(2200);
+  S.pan.pend = ''; S.pan.ajustes++; pan();
+  await fly(A('painel'), A('trafego'), { kind:'cube', color:OK, label:'aprovado', h:2 });
+  S.campPaused = 2; S.campFlag = -1; drawTrafego(); log('trafego', 'Aprovado. Campanha C pausada e verba movida para a A', 'ok');
+  focus('trafego'); status('trafego', 'Pedindo anúncios novos', true);
+  await fly(A('trafego'), A('copy'), { kind:'cube', color:ORANGE, label:'briefing: 3 variações' });
+  idle('trafego');
+
+  setStep(1); focus('copy');
+  status('copy', 'Escrevendo as variações', true);
+  await typeCopy('Variação 1\nSua agenda cheia sem depender de indicação.\n\nVariação 2\nO orçamento que você pediu ontem já está pronto.\n\nVariação 3\nAtendimento no mesmo dia, inclusive no sábado.');
+  log('copy', '3 variações escritas no tom da marca', 'ok');
+  status('copy', 'Enviando para aprovação', true);
+  await fly(A('copy'), A('trafego'), { kind:'mail', color:CORAL, label:'3 anúncios' });
+  log('trafego', 'Anúncios novos na fila de teste'); S.copy = ''; S.copyN = 0; drawCopy(false); idle('copy');
+
+  setStep(2); focus('email');
+  status('email', 'Segmentando a base', true); log('email', 'Base separada: quem clicou em oferta nos últimos 30 dias');
+  await sleep(1200); status('email', 'Disparando a sequência', true);
+  for (let i = 0; i < 3; i++){ fly(A('email'), MAILS, { kind:'mail', color:PINK, dur:1.2, h:1.6 }); await sleep(260); }
+  await sleep(1300);
+  log('email', 'Sequência "Oferta da semana" enviada para 1.240 contatos', 'ok');
+  for (let v = 0; v <= 34; v += 2){ S.seq[1][1] = v; drawEmail(); await sleep(70); }
+  log('email', 'Abertura de 34% na primeira hora');
+  idle('email');
+
+  // VENDAS
+  setStep(3); focus('sdr');
+  await fly(ADS, A('sdr'), { kind:'bubble', color:BLUE, label:'lead do anúncio', h:3.4, dur:2 });
+  log('sdr', `Lead novo às 21h47: ${c1}, veio da Campanha A`);
+  status('sdr', 'Respondendo na hora', true); focus('sdr');
+  sayClient('sdr', c1, 'Oi, vi o anúncio. Vocês fazem orçamento?'); await sleep(1600);
+  sayAgent('sdr', `Oi, ${c1}! Faço sim. É para você ou para a sua empresa?`); log('sdr', 'Pergunta de qualificação 1 de 3');
+  await sleep(2300); sayClient('sdr', c1, 'Para a empresa. Somos 12 pessoas.');
+  await sleep(1500); sayAgent('sdr', 'Perfeito. Quer conversar com o nosso consultor amanhã às 10h ou às 15h?');
+  await sleep(2300); sayClient('sdr', c1, 'Às 10h.');
+  S.pan.leads++; S.pan.reunioes++; pan();
+  log('sdr', `${c1} qualificado e reunião marcada para amanhã às 10h`, 'ok');
+  await fly(A('sdr'), A('closer'), { kind:'cube', color:BLUE, label:`${c1} · reunião 10h` });
+  idle('sdr');
+
+  setStep(4); focus('bdr');
+  status('bdr', 'Buscando empresas no perfil', true); log('bdr', 'Lista do dia: empresas de serviço com 10 a 50 pessoas');
+  for (let i = 0; i < 5; i++){ S.prospScan = i; S.prosp[i][1] = i === 3 ? -1 : 1; drawBdr(); await sleep(420); }
+  S.prospScan = -1; drawBdr();
+  status('bdr', 'Abrindo conversa', true);
+  for (const i of [0, 1, 2, 4]){ fly(A('bdr'), PROSP, { kind:'mail', color:BLUE2, dur:1.3, h:1.8 }); S.prosp[i][1] = 2; drawBdr(); await sleep(300); }
+  await sleep(1200);
+  log('bdr', '4 empresas no perfil receberam a primeira mensagem. 1 ficou de fora', 'ok');
+  idle('bdr');
+
+  setStep(5); focus('closer');
+  status('closer', 'Montando o resumo da reunião', true);
+  S.deal = { col:0, who:c1 }; drawCloser(); await sleep(900);
+  S.deal.col = 1; drawCloser();
+  log('closer', `Resumo pronto para o vendedor: ${c1}, empresa com 12 pessoas, pediu orçamento`);
+  await sleep(1200);
+  log('closer', 'Follow-up da proposta da Empresa Ômega enviado', 'ok');
+  await fly(A('closer'), A('painel'), { kind:'cube', color:INDIGO, label:'agenda do vendedor', h:2 }); pan();
+  idle('closer');
+
+  // FINANCEIRO
+  setStep(6); focus('lembretes');
+  status('lembretes', 'Avisando quem vence amanhã', true);
+  S.chat.lembretes.push({ t:`Oi, ${c2}! Lembrete: sua parcela vence amanhã. O link de pagamento segue aqui.` }); drawLembretes();
+  await fly(A('lembretes'), PHONE, { kind:'bubble', color:YEL, label:`aviso para ${c2}`, h:3.2, dur:2.2 });
+  log('lembretes', `${c2} avisado: parcela vence amanhã`, 'ok');
+  await sleep(800); idle('lembretes');
+
+  setStep(7); focus('cobranca');
+  status('cobranca', 'Falando com quem atrasou', true);
+  sayAgent('cobranca', `Oi, ${c3}! A parcela de R$ 480 venceu ontem. Quer que eu reenvie o link de pagamento?`);
+  log('cobranca', `${c3}: parcela vencida há 1 dia`);
+  await sleep(2400); sayClient('cobranca', c3, 'Pode mandar, esqueci.');
+  await sleep(1400); sayAgent('cobranca', 'Prontinho, link enviado. Obrigada!');
+  await sleep(1700);
+  await fly(PHONE, A('cobranca'), { kind:'chip', color:OK, label:'R$ 480 pago', h:3.2, dur:2 });
+  log('cobranca', `${c3} pagou R$ 480`, 'ok');
+  await fly(A('cobranca'), A('gestao'), { kind:'cube', color:GOLD, label:'pagamento' });
+  S.fin.recebido += 480; S.fin.atrasado -= 480; drawGestao(); idle('cobranca');
+
+  setStep(8); focus('gestao');
+  status('gestao', 'Fechando o resumo do dia', true);
+  await sleep(1300);
+  S.fin.recebido += 2350; S.fin.previsto -= 2350; drawGestao();
+  log('gestao', `Recebido hoje: ${brl(S.fin.recebido)}. Atrasado: ${brl(S.fin.atrasado)}`, 'ok');
+  await fly(A('gestao'), A('painel'), { kind:'cube', color:GOLD, label:'resumo do dia', h:2 });
+  S.pan.recebido = S.fin.recebido; pan();
+  idle('gestao');
+
+  // ATENDIMENTO
+  setStep(9); focus('atend');
+  await fly(PHONE, A('atend'), { kind:'bubble', color:WA, label:'mensagem nova', h:3, dur:1.8 });
+  sayClient('atend', c4, 'Tem horário na sexta de manhã?');
+  status('atend', 'Olhando a agenda', true); await sleep(1300);
+  S.slots = [16, 17]; drawAtend(); await sleep(1000);
+  sayAgent('atend', 'Tenho sexta às 9h ou às 10h. Qual prefere?');
+  await sleep(2300); sayClient('atend', c4, 'Às 9h, por favor.');
+  await sleep(1000); S.booked = 16; S.slots = []; drawAtend();
+  sayAgent('atend', 'Marcado: sexta às 9h. Mando um lembrete na véspera.');
+  S.pan.atend++; pan(); log('atend', `${c4} marcou sexta às 9h`, 'ok');
+  await sleep(1600); S.slots = []; S.booked = -1; idle('atend');
+
+  setStep(10); focus('pedidos');
+  await fly(PHONE, A('pedidos'), { kind:'bubble', color:WA, label:'mensagem nova', h:3, dur:1.8 });
+  sayClient('pedidos', c2, 'Meu pedido já saiu?');
+  status('pedidos', 'Consultando o pedido', true); await sleep(1400);
+  sayAgent('pedidos', 'Saiu hoje cedo! A previsão de entrega é quinta-feira.');
+  S.pan.atend++; pan(); log('pedidos', `Pedido de ${c2} consultado: saiu para entrega`, 'ok');
+  await sleep(1800); idle('pedidos');
+
+  setStep(11); focus('atend');
+  sayClient('atend', c1, 'Recebi o produto com defeito. Quero falar com alguém.');
+  status('atend', 'Passando para a equipe', true); await sleep(1500);
+  sayAgent('atend', 'Sinto muito! Já passei o seu caso para a nossa equipe, com tudo o que você me contou.');
+  log('atend', 'Reclamação: fora do padrão, vai para uma pessoa', 'warn');
+  await fly(A('atend'), A('equipe'), { kind:'mail', color:SAND, label:'caso + histórico' });
+  focus('equipe'); S.fila.push([c1, 'produto com defeito']); drawEquipe(); pan();
+  status('equipe', `Atendendo ${c1}`, true);
+  log('equipe', `Sua equipe assumiu o caso de ${c1} com o histórico completo`, 'ok');
+  await sleep(2600);
+  S.fila.shift(); drawEquipe(); drawPainel(); idle('equipe'); idle('atend');
+}
+/* ================================================================
+   LOOP DE ANIMAÇÃO
+   ================================================================ */
+const clock = new THREE.Clock();
+let redrawAcc = 0, caretOn = false;
+function frame(){
+  const dt = Math.min(clock.getDelta(), .05);
+  const sdt = paused ? 0 : dt * speed;
+  simT += sdt;
+  for (let i = waiters.length - 1; i >= 0; i--) if (waiters[i].at <= simT){ const w = waiters[i]; waiters.splice(i, 1); w.r(); }
+  updatePackets(sdt); updatePeople(sdt);
+  if (S.copy && S.copyN < S.copy.length){
+    S.copyN += sdt * 52;
+    if (S.copyN >= S.copy.length){ S.copyN = S.copy.length; const d = S.copyDone; S.copyDone = null; d && d(); }
+    drawCopy(true);
+  }
+  redrawAcc += sdt;
+  if (redrawAcc > .45){ redrawAcc = 0; caretOn = !caretOn; if (S.copy) drawCopy(caretOn && S.copyN >= S.copy.length); }
+  panBoost = Math.max(0, panBoost - sdt * .5);
+  platRing.material.color.setHex(panBoost > .05 ? 0xff86b0 : 0xff4f8b);
+  panGlow.material.opacity = .18 + panBoost * .5 + (S.pan.pend ? .25 + Math.sin(simT * 5) * .15 : 0);
+  phone.position.y = 2.7 + Math.sin(simT * 1.3) * .12;
+  adsM.opacity = .3 + Math.sin(simT * 2.2) * .1;
+  if (selRing.visible) selRing.material.opacity = .45 + Math.sin(performance.now() / 300) * .3;
+  if (camTween){
+    camTween.t += dt / camTween.dur; const k = Math.min(1, camTween.t), e = 1 - Math.pow(1 - k, 3);
+    camera.position.lerpVectors(camTween.p0, camTween.p1, e); controls.target.lerpVectors(camTween.t0, camTween.t1, e);
+    if (k >= 1) camTween = null;
+  }
+  controls.update();
+  renderer.render(scene, camera); labelR.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', () => { camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); labelR.setSize(innerWidth, innerHeight); });
+
+renderDetail();
+requestAnimationFrame(frame);
+tweenTo(HOME_POS.clone(), HOME_TGT.clone(), 2.6);
+log('gestao', 'Escritório aberto. Simulação de um dia da Empresa Exemplo, com dados fictícios', 'mute');
+(async () => { await sleep(4500); for (let n = 0; ; n++){ await ciclo(n); await sleep(1800); } })();
+window.__svi = { get step(){ return currentStep; }, get packets(){ return packets.length; } };
+</script>
+</body>
+</html>
