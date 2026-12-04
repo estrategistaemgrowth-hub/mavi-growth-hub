@@ -65,8 +65,8 @@ const services: { title: string; description: string; icon: LucideIcon; href: st
     href: "/servicos/sites",
   },
   {
-    title: "Automação & IA",
-    description: "Implantação de chatbots, fluxos automatizados e integrações com CRM para escalar vendas e suporte.",
+    title: "Setor Virtual (SVI)",
+    description: "Times de agentes de IA para financeiro, marketing, vendas e atendimento, implantados e supervisionados pela MAVI.",
     icon: Bot,
     href: "/servicos/automacao",
   },

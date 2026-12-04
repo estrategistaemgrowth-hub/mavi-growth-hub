@@ -89,15 +89,15 @@ const services = [
   {
     id: "automacao",
     icon: Bot,
-    title: "Automação & IA",
-    description: "Implantação de chatbots, fluxos automatizados e integrações com CRM para escalar vendas e suporte.",
+    title: "Setor Virtual (SVI)",
+    description: "Times de agentes de IA para financeiro, marketing, vendas e atendimento, implantados e supervisionados pela MAVI.",
     href: "/servicos/automacao",
     benefits: [
-      "Implantação de chatbots",
-      "Fluxos de nutrição de leads",
-      "Integrações com CRM",
-      "Automação de atendimento",
-      "Redução do trabalho manual",
+      "Setor Financeiro: cobrança e lembretes",
+      "Setor de Marketing: copy, tráfego e e-mail",
+      "Setor de Vendas: SDR, BDR e closer",
+      "Setor de Atendimento no WhatsApp",
+      "Supervisão mensal da MAVI",
     ],
   },
 ];

@@ -149,7 +149,7 @@ export function SegmentBody(c: SegmentContent) {
               <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-white/90">{c.crmText}</p>
               <Button asChild size="xl" className="group mt-8 h-auto min-h-14 whitespace-normal rounded-full bg-white py-3 text-center text-primary hover:bg-foreground hover:text-white">
                 <Link to="/servicos/automacao">
-                  Ver Automação & IA
+                  Ver Setor Virtual (SVI)
                   <ArrowRight className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </Button>

@@ -1,82 +1,140 @@
 import { Layout } from "@/components/Layout";
-import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { ServiceHero, ProblemPicker, DeliverablesBenefits, FaqBlock, FinalCta, BlockHead } from "@/components/service/ServiceBlocks";
 import { SEO, generateBreadcrumbSchema, generateFAQSchema, generateServiceSchema } from "@/components/SEO";
-import { 
+import {
   Bot,
-  MessageSquare,
-  AlertCircle,
-  Clock,
-  Users,
-  Zap,
-  Brain,
-  RefreshCw,
-  Workflow,
+  Wallet,
+  Megaphone,
+  Handshake,
   HeadphonesIcon,
-  TrendingUp,
-  Target
+  ShieldCheck,
+  UserRound,
+  FileBarChart,
+  Clock,
 } from "lucide-react";
 
+/* SVI (Setor Virtual Inteligente): squads de agentes de IA por setor da empresa.
+   Só entram aqui funções que a MAVI entrega hoje (decisão do usuário em 2026-12-04). */
+
 const problems = [
-  { icon: Clock, title: "Time sobrecarregado?", description: "Equipe perdendo tempo com tarefas repetitivas." },
-  { icon: AlertCircle, title: "Leads esfriando?", description: "Demora no atendimento fazendo você perder vendas." },
-  { icon: Users, title: "Atendimento inconsistente?", description: "Qualidade variando conforme quem atende." },
-  { icon: MessageSquare, title: "WhatsApp caótico?", description: "Mensagens perdidas e sem rastreabilidade." },
+  { icon: Wallet, title: "Cobrança sempre para depois?", description: "Atraso vira inadimplência e ninguém tem tempo de falar com cada cliente." },
+  { icon: Megaphone, title: "Campanha sem acompanhamento?", description: "Ninguém olha o resultado todo dia e o dinheiro mal gasto só aparece no fim do mês." },
+  { icon: Handshake, title: "Lead esperando resposta?", description: "Quem pede orçamento à noite só é atendido no dia seguinte, já falando com o concorrente." },
+  { icon: HeadphonesIcon, title: "WhatsApp lotado de pergunta repetida?", description: "A equipe responde a mesma dúvida vinte vezes por dia e o cliente espera horas." },
+];
+
+const sectors = [
+  {
+    n: "01",
+    icon: Wallet,
+    name: "Financeiro",
+    title: "Setor Financeiro",
+    promise: "O dinheiro entra no dia certo.",
+    agents: [
+      { role: "Agente de Cobrança", text: "Acompanha os vencidos e conversa com cada cliente pelo WhatsApp ou e-mail, no tom que você definir." },
+      { role: "Agente de Lembretes", text: "Avisa antes do vencimento e reenvia o link de pagamento quando o cliente pede." },
+      { role: "Agente de Gestão", text: "Organiza recebidos, atrasados e previstos num resumo para o dono do negócio." },
+    ],
+  },
+  {
+    n: "02",
+    icon: Megaphone,
+    name: "Marketing",
+    title: "Setor de Marketing",
+    promise: "Campanha olhada todo dia, não só no fim do mês.",
+    agents: [
+      { role: "Copywriter", text: "Escreve anúncios, e-mails e posts no tom da sua marca, a partir das ofertas da semana." },
+      { role: "Gestor de Tráfego", text: "Lê Meta Ads e Google Ads diariamente, aponta o que gastou sem retorno e propõe os ajustes." },
+      { role: "Analista de E-mail", text: "Segmenta a base, monta as sequências e acompanha abertura e clique de cada envio." },
+    ],
+  },
+  {
+    n: "03",
+    icon: Handshake,
+    name: "Vendas",
+    title: "Setor de Vendas",
+    promise: "Nenhum lead fica sem resposta.",
+    agents: [
+      { role: "SDR", text: "Responde quem chegou, faz as perguntas de qualificação e agenda com o vendedor certo." },
+      { role: "BDR", text: "Prospecta empresas no perfil do seu cliente ideal e abre a conversa." },
+      { role: "Closer", text: "Em venda simples, conduz até o pagamento. Em venda consultiva, prepara a reunião e faz o follow-up para o seu vendedor." },
+    ],
+  },
+  {
+    n: "04",
+    icon: HeadphonesIcon,
+    name: "Atendimento",
+    title: "Setor de Atendimento",
+    promise: "O cliente tem resposta a qualquer hora.",
+    agents: [
+      { role: "Agente de Atendimento", text: "Tira dúvidas sobre produtos, prazos e políticas, treinado com as informações da sua empresa." },
+      { role: "Agente de Pedidos", text: "Informa o status do pedido e da entrega quando o cliente pergunta." },
+      { role: "Passagem para humano", text: "Reclamação ou caso fora do padrão vai para a sua equipe, com o histórico da conversa." },
+    ],
+  },
 ];
 
 const features = [
-  "Implantação de chatbots inteligentes",
-  "Fluxos de nutrição de leads automatizados",
-  "Integrações com CRM e ferramentas externas",
-  "Automação de atendimento 24/7",
-  "Qualificação automática de leads por IA",
+  "Diagnóstico dos processos e ferramentas do setor",
+  "Agentes treinados com os materiais da sua empresa",
+  "Integração com WhatsApp Business (API oficial)",
   "Integração com RD Station, HubSpot e Pipedrive",
-  "Transcrição de áudios do WhatsApp",
-  "Follow-up automático de vendas",
+  "Leitura de Meta Ads e Google Ads",
+  "Regras de aprovação definidas por você",
+  "Supervisão e ajuste mensal pela equipe MAVI",
+  "Relatório mensal de cada setor",
 ];
 
 const benefits = [
-  { icon: Zap, title: "Resposta imediata", description: "Atendimento instantâneo 24/7, mesmo fora do horário comercial." },
-  { icon: Brain, title: "IA que qualifica", description: "Inteligência artificial que identifica os melhores leads." },
-  { icon: TrendingUp, title: "Escala sem custo", description: "Atenda mais clientes sem aumentar a equipe." },
-  { icon: Target, title: "Zero leads perdidos", description: "Cada contato é capturado e acompanhado até a venda." },
+  { icon: ShieldCheck, title: "Limites definidos por você", description: "Desconto, parcelamento e mudança de verba passam pela sua aprovação antes de acontecer." },
+  { icon: UserRound, title: "Uma pessoa quando precisa", description: "O que foge do padrão vai para a sua equipe, com o histórico completo da conversa." },
+  { icon: Clock, title: "Funciona fora do horário", description: "O setor virtual responde à noite, no fim de semana e no feriado." },
+  { icon: FileBarChart, title: "Tudo no relatório", description: "Todo mês você vê o que cada setor fez e os ajustes feitos nos agentes." },
 ];
 
-const automations = [
-  { icon: MessageSquare, title: "Chatbot WhatsApp", description: "Atendimento automático com IA no WhatsApp Business" },
-  { icon: Workflow, title: "Fluxos de nutrição", description: "Sequências automatizadas de e-mail e mensagens" },
-  { icon: HeadphonesIcon, title: "Atendimento 24/7", description: "Suporte ininterrupto sem precisar de equipe" },
-  { icon: RefreshCw, title: "Follow-up automático", description: "Lembretes e recontatos que não deixam lead esfriar" },
-];
-
-const stats = [
-  { end: 70, prefix: "-", suffix: "%", label: "Tempo de resposta" },
-  { end: 40, prefix: "+", suffix: "%", label: "Taxa de conversão" },
-  { end: 24, prefix: "", suffix: "/7", label: "Atendimento ativo" },
-  { end: 0, prefix: "", suffix: "", label: "Leads perdidos", isZero: true },
+const steps = [
+  { tag: "Diagnóstico", title: "Mapeamos o setor", text: "Processos, ferramentas e regras do seu negócio. Definimos quais agentes entram e o que cada um pode fazer sozinho.", when: "Primeira conversa" },
+  { tag: "Implantação", title: "Montamos e testamos", text: "Treinamos os agentes com os seus materiais, conectamos às ferramentas e testamos com casos reais antes de ligar para os clientes.", when: "Setup" },
+  { tag: "Operação", title: "Acompanhamos todo mês", text: "A MAVI lê as conversas e os números, ajusta os agentes e apresenta o relatório do setor.", when: "Mensalidade" },
 ];
 
 const faqs = [
   {
-    question: "Preciso ter um time técnico para usar as automações?",
-    answer: "Não! Configuramos tudo e entregamos funcionando. Você só precisa acompanhar os resultados. Oferecemos treinamento para que seu time saiba operar o dia a dia."
+    question: "O que é o Setor Virtual Inteligente (SVI)?",
+    answer: "É um time de agentes de IA montado para um setor da sua empresa: financeiro, marketing, vendas ou atendimento. Cada agente tem uma função, trabalha nas ferramentas que você já usa e chama uma pessoa da equipe quando o caso pede. A MAVI implanta e supervisiona todo mês.",
   },
   {
-    question: "O chatbot consegue responder perguntas complexas?",
-    answer: "Sim, nossos chatbots usam IA (GPT) e são treinados com informações do seu negócio. Para casos que exigem atendimento humano, a conversa é transferida automaticamente."
+    question: "Preciso contratar os quatro setores?",
+    answer: "Não. Você começa pelo setor que mais pesa hoje e adiciona os outros quando quiser. Cada setor tem a sua mensalidade.",
   },
   {
-    question: "Funciona com qualquer CRM?",
-    answer: "Integramos com os CRMs mais usados, como RD Station, HubSpot e Pipedrive. Se você já usa outro, avaliamos a integração no diagnóstico."
+    question: "Como o SVI é cobrado?",
+    answer: "Um setup único, que varia conforme o porte da empresa e a quantidade de integrações, mais uma mensalidade por setor contratado. Os valores saem na proposta, depois do diagnóstico.",
   },
   {
-    question: "Como funciona a automação de WhatsApp?",
-    answer: "Utilizamos a API oficial do WhatsApp Business para garantir estabilidade e segurança. O chatbot atende, qualifica e, quando necessário, transfere para um atendente humano."
+    question: "Quanto tempo leva para o setor começar a funcionar?",
+    answer: "De 7 a 30 dias. Setores com poucas integrações ficam prontos em uma ou duas semanas; operações com CRM, WhatsApp e mídia paga conectados levam de 3 a 4 semanas.",
   },
   {
-    question: "Quanto tempo leva para implementar?",
-    answer: "Automações básicas ficam prontas em 7 a 14 dias. Projetos mais complexos com múltiplas integrações levam de 3 a 4 semanas para implementação completa."
+    question: "Os agentes substituem a minha equipe?",
+    answer: "Eles assumem o trabalho repetitivo do setor. Você define o que o agente resolve sozinho, o que precisa de aprovação e o que vai para uma pessoa. Reclamações e casos fora do padrão sempre chegam à sua equipe com o histórico da conversa.",
+  },
+  {
+    question: "O agente closer fecha venda sozinho?",
+    answer: "Em venda simples, como pedido pelo WhatsApp ou produto de ticket baixo, ele conduz até o pagamento. Em venda consultiva, ele prepara a reunião, faz o follow-up e registra as objeções para o seu vendedor fechar. O setor de vendas segue a metodologia comercial que a sua empresa já usa.",
+  },
+  {
+    question: "Preciso ter um time técnico?",
+    answer: "Não. A MAVI configura tudo e entrega o setor funcionando. Você acompanha pelos relatórios e aprova o que estiver nas regras de aprovação.",
+  },
+  {
+    question: "Funciona com o CRM que eu já uso?",
+    answer: "Integramos com RD Station, HubSpot e Pipedrive. Se você usa outro, avaliamos a integração no diagnóstico.",
+  },
+  {
+    question: "Como funciona no WhatsApp?",
+    answer: "Usamos a API oficial do WhatsApp Business para garantir estabilidade e segurança. O agente atende, qualifica e, quando necessário, transfere para uma pessoa da sua equipe.",
   },
 ];
 
@@ -84,14 +142,14 @@ export default function ServicoAutomacao() {
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Início", url: "/" },
     { name: "Serviços", url: "/servicos" },
-    { name: "Automação e IA", url: "/servicos/automacao" },
+    { name: "Setor Virtual Inteligente (SVI)", url: "/servicos/automacao" },
   ]);
 
   const faqSchema = generateFAQSchema(faqs);
 
   const serviceSchema = generateServiceSchema({
-    name: "Automação e IA para Vendas - Chatbots e Fluxos",
-    description: "Chatbots inteligentes, automação de WhatsApp e fluxos de nutrição para escalar vendas sem aumentar equipe.",
+    name: "Setor Virtual Inteligente (SVI): agentes de IA por setor",
+    description: "Times de agentes de IA para financeiro, marketing, vendas e atendimento, implantados e supervisionados pela MAVI.",
     url: "/servicos/automacao",
   });
 
@@ -103,43 +161,97 @@ export default function ServicoAutomacao() {
   return (
     <Layout>
       <SEO
-        title="Automação e IA para Vendas - Chatbots e Fluxos"
-        description="Chatbots inteligentes com IA, automação de WhatsApp e fluxos de nutrição. Atendimento 24/7, qualificação automática e integração com CRM."
+        title="Setor Virtual Inteligente (SVI): agentes de IA por setor"
+        description="Agentes de IA para financeiro, marketing, vendas e atendimento, implantados e supervisionados pela MAVI. Setup conforme o porte e mensalidade por setor."
         canonical="/servicos/automacao"
         schemaMarkup={combinedSchema}
       />
 
       <ServiceHero
         icon={Bot}
-        badge="Automação & IA"
-        title={<>Escale vendas com <span className="text-primary">inteligência artificial</span></>}
-        lead="Implantamos chatbots, fluxos automatizados e integrações com CRM para escalar suas vendas e suporte sem aumentar a equipe."
-        primary={{ label: "Quero automatizar meu negócio", href: "/contato" }}
-        secondary={{ label: "Ver cases", href: "/cases" }}
-        stats={stats.map((s) => ({
-          label: s.label,
-          value: s.isZero ? "0" : <AnimatedCounter end={s.end} prefix={s.prefix} suffix={s.suffix} />,
-        }))}
+        badge="Setor Virtual Inteligente · SVI"
+        title={<>Um setor inteiro da sua empresa <span className="text-primary">trabalhando com IA</span>, sem abrir vaga</>}
+        lead="O SVI coloca um time de agentes de IA dentro do seu financeiro, marketing, vendas ou atendimento. A MAVI implanta, treina com os dados do seu negócio e acompanha todo mês."
+        primary={{ label: "Quero montar meu setor virtual", href: "/contato" }}
+        stats={[
+          { label: "Setores disponíveis", value: "4" },
+          { label: "Agentes por setor", value: "até 3" },
+          { label: "Implantação", value: "7 a 30 dias" },
+          { label: "Funcionamento", value: "24/7" },
+        ]}
       />
 
       <ProblemPicker
-        title="Isso soa familiar?"
-        subtitle="Se você enfrenta algum desses problemas, podemos ajudar."
+        title="Qual setor da sua empresa pede mais uma pessoa?"
+        subtitle="Toque no que acontece aí. Cada um tem um setor virtual pronto para assumir."
         problems={problems}
       />
 
-      {/* Tipos de automação */}
+      {/* Os quatro setores e os agentes de cada um */}
       <section className="bg-background py-20 md:py-28">
         <div className="container-mavi">
-          <BlockHead title="Tipos de automação" subtitle="Soluções para cada necessidade do seu negócio." />
-          <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-            {automations.map((a) => (
-              <AnimatedSection key={a.title} className="border-t-2 border-foreground py-6">
-                <span className="grid h-10 w-10 place-items-center rounded-lg bg-secondary text-muted-foreground">
-                  <a.icon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <h3 className="mb-2 mt-5 text-lg font-semibold tracking-tight text-foreground">{a.title}</h3>
-                <p className="text-[15px] leading-relaxed text-muted-foreground">{a.description}</p>
+          <BlockHead
+            title="Quatro setores, cada um com o seu time de agentes"
+            subtitle="Você contrata o setor de que precisa agora e adiciona os outros depois. Cada agente tem uma função, como um funcionário."
+          />
+          <div className="grid gap-x-12 lg:grid-cols-2">
+            {sectors.map((s) => (
+              <AnimatedSection key={s.name} className="border-t-2 border-foreground pb-10 pt-6">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="flex items-center gap-3 text-2xl font-semibold tracking-tight text-foreground">
+                    <span className="grid h-10 w-10 place-items-center rounded-lg bg-secondary text-muted-foreground">
+                      <s.icon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                    {s.title}
+                  </h3>
+                  <span className="text-sm font-semibold tabular-nums text-primary">{s.n}</span>
+                </div>
+                <p className="mt-3 text-lg text-muted-foreground">{s.promise}</p>
+                <dl className="mt-5">
+                  {s.agents.map((a) => (
+                    <div key={a.role} className="grid gap-1 border-b border-border py-4 sm:grid-cols-[220px,1fr] sm:gap-6">
+                      <dt className="flex items-center gap-2 font-semibold text-foreground">
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                        {a.role}
+                      </dt>
+                      <dd className="text-[15px] leading-relaxed text-muted-foreground">{a.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Prova: escritórios virtuais já montados. Só a Save Educação está ao vivo; RTB e Íris são demonstração. */}
+      <section className="border-y border-border bg-card py-20 md:py-28">
+        <div className="container-mavi">
+          <BlockHead
+            title="Escritórios virtuais que a MAVI já montou"
+            subtitle="Cada mesa é um agente. O painel mostra o que cada um está fazendo, setor por setor."
+          />
+          <div className="grid gap-8 md:grid-cols-3">
+            {[
+              { src: "/svi/escritorio-save-educacao.webp", w: 836, h: 438, live: true, alt: "Escritório virtual da Save Educação com setores financeiro, marketing, vendas e gestão", tag: "Ao vivo", name: "Save Educação.", text: "Dados reais: cobrança, lembretes, e-mail de campanhas, radar de leads, vendas de pós e relatórios." },
+              { src: "/svi/escritorio-rtb.webp", w: 1022, h: 546, live: false, alt: "Escritório virtual da RTB com atendimento, qualidade, conteúdo e vendas", tag: "Demonstração", name: "RTB.", text: "Atendimento, qualidade, conteúdo e vendas." },
+              { src: "/svi/escritorio-iris-saveid.webp", w: 830, h: 476, live: false, alt: "Íris, escritório virtual de prospecção da SAVE ID", tag: "Leads fictícios", name: "SAVE ID · Íris.", text: "Prospecção com 10 agentes, da triagem à reunião marcada." },
+            ].map((o, i) => (
+              <AnimatedSection key={o.name} delay={i * 90}>
+                <figure>
+                  <img src={o.src} alt={o.alt} width={o.w} height={o.h} loading="lazy" className="aspect-[16/10] w-full rounded-2xl border border-border object-cover object-center shadow-sm" />
+                  <figcaption className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+                    {o.live ? (
+                      <span className="mr-2 inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+                        <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+                        {o.tag}
+                      </span>
+                    ) : (
+                      <span className="mr-2 inline-block rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{o.tag}</span>
+                    )}
+                    <strong className="font-semibold text-foreground">{o.name}</strong> {o.text}
+                  </figcaption>
+                </figure>
               </AnimatedSection>
             ))}
           </div>
@@ -147,64 +259,76 @@ export default function ServicoAutomacao() {
       </section>
 
       <DeliverablesBenefits
-        title="O que entregamos"
-        subtitle="Automação inteligente para atendimento e vendas."
+        title="O que vem em cada setor"
+        subtitle="Implantação completa e acompanhamento todo mês."
         features={features}
-        cta={{ label: "Solicitar Proposta", href: "/contato" }}
-        benefitsTitle="Benefícios para o seu negócio"
+        cta={{ label: "Solicitar proposta", href: "/contato" }}
+        benefitsTitle="Você continua no controle"
         benefits={benefits}
       />
 
-      {/* Casos de uso: contexto, o que a automação faz, resultado */}
-      <section className="bg-background py-20 md:py-28">
+      {/* Como funciona */}
+      <section className="border-y border-border bg-card py-20 md:py-28">
         <div className="container-mavi">
-          <BlockHead title="Casos de uso" subtitle="Veja como a automação transforma diferentes operações." />
-          <div className="border-t-2 border-foreground">
-            {[
-              {
-                tag: "E-commerce",
-                title: "Recuperação de carrinho",
-                text: "Chatbot que identifica abandonos de carrinho e envia mensagens personalizadas com incentivos para concluir a compra.",
-                result: "+25% de recuperação",
-              },
-              {
-                tag: "Serviços",
-                title: "Qualificação de leads",
-                text: "IA que qualifica leads automaticamente, fazendo perguntas estratégicas e direcionando apenas os mais quentes para o time comercial.",
-                result: "-60% de leads frios",
-              },
-              {
-                tag: "Suporte",
-                title: "Atendimento 24/7",
-                text: "Chatbot que responde dúvidas frequentes, rastreia pedidos e resolve problemas simples sem intervenção humana.",
-                result: "-70% de tickets",
-              },
-            ].map((c) => (
-              <AnimatedSection key={c.title}>
-                <div className="grid gap-3 border-b border-border py-7 md:grid-cols-[160px,1fr,220px] md:items-center md:gap-10">
-                  <span className="w-fit rounded-full bg-secondary px-3 py-1 text-sm font-medium text-muted-foreground">{c.tag}</span>
-                  <div>
-                    <h3 className="text-lg font-semibold tracking-tight text-foreground">{c.title}</h3>
-                    <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{c.text}</p>
-                  </div>
-                  <p className="flex items-center gap-2 text-xl font-semibold tabular-nums tracking-tight text-foreground md:justify-end">
-                    <TrendingUp className="h-[18px] w-[18px] shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
-                    {c.result}
-                  </p>
-                </div>
+          <BlockHead title="Do diagnóstico ao setor rodando" subtitle="De 7 a 30 dias, conforme o porte da empresa e a quantidade de integrações." />
+          <div className="grid gap-x-10 gap-y-8 md:grid-cols-3">
+            {steps.map((st, i) => (
+              <AnimatedSection key={st.tag} delay={i * 90} className="border-t-2 border-foreground pt-6">
+                <span className="text-sm font-medium text-muted-foreground">
+                  <span className="font-semibold tabular-nums text-primary">{i + 1}.</span> {st.tag}
+                </span>
+                <h3 className="mb-2 mt-4 text-xl font-semibold tracking-tight text-foreground">{st.title}</h3>
+                <p className="text-[15px] leading-relaxed text-muted-foreground">{st.text}</p>
+                <p className="mt-4 text-sm font-semibold text-foreground">{st.when}</p>
               </AnimatedSection>
             ))}
           </div>
         </div>
       </section>
 
-      <FaqBlock title="Perguntas frequentes" subtitle="Tire suas dúvidas sobre automação e IA." faqs={faqs} />
+      {/* Investimento: modelo, sem valores */}
+      <section className="bg-background py-20 md:py-28">
+        <div className="container-mavi">
+          <BlockHead title="Como é o investimento" subtitle="Um setup único e uma mensalidade por setor contratado. Os valores saem na proposta, depois do diagnóstico." />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <AnimatedSection className="rounded-2xl border border-border bg-card p-7 shadow-sm md:p-9">
+              <h3 className="text-2xl font-semibold tracking-tight text-foreground">Setup conforme o porte</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">Pago uma vez. Cobre o diagnóstico, a montagem dos agentes, as integrações e os testes.</p>
+              <dl className="mt-6">
+                {[
+                  { k: "Pequena", v: "1 setor, poucas integrações" },
+                  { k: "Média", v: "2 setores ou CRM já em uso" },
+                  { k: "Grande", v: "3 ou mais setores, volume alto" },
+                ].map((r) => (
+                  <div key={r.k} className="report-row py-3">
+                    <dt className="font-semibold text-foreground">{r.k}</dt>
+                    <dd className="text-[15px] text-muted-foreground">{r.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </AnimatedSection>
+            <AnimatedSection delay={100} className="rounded-2xl border border-border bg-card p-7 shadow-sm md:p-9">
+              <h3 className="text-2xl font-semibold tracking-tight text-foreground">Mensalidade por setor</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">Cobre a operação dos agentes, a supervisão da MAVI e o relatório mensal. Comece por um setor e adicione os outros quando quiser.</p>
+              <dl className="mt-6">
+                {sectors.map((s) => (
+                  <div key={s.name} className="report-row py-3">
+                    <dt className="font-semibold text-foreground">{s.name}</dt>
+                    <dd className="text-[15px] tabular-nums text-muted-foreground">{s.agents.filter((a) => a.role !== "Passagem para humano").length} agentes</dd>
+                  </div>
+                ))}
+              </dl>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      <FaqBlock title="Perguntas frequentes" subtitle="Tire suas dúvidas sobre o Setor Virtual Inteligente." faqs={faqs} />
 
       <FinalCta
-        title="Quer automatizar seu atendimento?"
-        text="Converse com nosso time e descubra como a automação com IA pode transformar seu negócio."
-        primary={{ label: "Falar com especialista", href: "/contato" }}
-        secondary={{ label: "Ver cases", href: "/cases" }}
+        title="Comece por um setor"
+        text="Na conversa de diagnóstico, a gente mapeia qual setor da sua empresa dá retorno mais rápido com agentes de IA e como ele ficaria montado."
+        primary={{ label: "Agendar diagnóstico", href: "/contato" }}
       />
     </Layout>
   );

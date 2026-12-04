@@ -26,7 +26,7 @@ const interestOptions = [
   "Redes Sociais e Conteúdo",
   "Marketplaces & ERP",
   "Sites e Landing Pages",
-  "Automação & IA",
+  "Setor Virtual (SVI)",
   "Outros",
 ];
 

@@ -17,7 +17,7 @@ A MAVI é especializada em:
 1. **E-commerce**: Criação e implantação de lojas virtuais na plataforma Tray (Parceiro Diamante). Integração com ERP (Bling, Tiny), marketplaces e meios de pagamento.
 2. **Marketing de Performance**: Gestão de tráfego pago (Google Ads, Meta Ads). ROAS médio de 8.4x comprovado em mais de 500 clientes.
 3. **Marketplaces**: Operação integrada em Mercado Livre, Amazon, Magalu e Shopee. Gestão de estoque, anúncios e precificação.
-4. **Automação e IA**: Chatbots com GPT, automação de WhatsApp Business (API oficial), fluxos de nutrição, qualificação de leads e integração com CRMs (RD Station, HubSpot, Pipedrive).
+4. **Setor Virtual Inteligente (SVI)**: times de agentes de IA por setor da empresa (Financeiro: cobrança, lembretes e gestão; Marketing: copywriter, gestor de tráfego e analista de e-mail; Vendas: SDR, BDR e closer; Atendimento: dúvidas e pedidos). Implantação com setup conforme o porte e mensalidade por setor, supervisão mensal da MAVI, WhatsApp Business (API oficial) e CRMs (RD Station, HubSpot, Pipedrive).
 5. **Redes Sociais e Sites**: Gestão de redes sociais e conteúdo, criação de sites e landing pages.
 
 ## Resultados comprovados
@@ -43,7 +43,7 @@ A MAVI é especializada em:
 | /servicos/ecommerce | Serviço | Criação de lojas virtuais Tray |
 | /servicos/performance | Serviço | Tráfego pago Google e Meta Ads |
 | /servicos/marketplaces | Serviço | Gestão de marketplaces |
-| /servicos/automacao | Serviço | Chatbots e automação com IA |
+| /servicos/automacao | Serviço | Setor Virtual Inteligente (SVI): agentes de IA por setor |
 | /servicos/redes-sociais | Serviço | Gestão de redes sociais e conteúdo |
 | /servicos/sites | Serviço | Criação de sites e landing pages |
 | /segmentos/imobiliarias | Segmento | Marketing para imobiliárias e corretoras |

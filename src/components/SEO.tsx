@@ -185,7 +185,7 @@ export function generateLocalBusinessSchema() {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Automação e IA",
+            "name": "Setor Virtual Inteligente (SVI)",
             "url": "https://www.agenciamavi.com.br/servicos/automacao"
           }
         }

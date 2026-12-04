@@ -22,7 +22,7 @@ const services = [
   { name: "Redes Sociais e Conteúdo", href: "/servicos/redes-sociais" },
   { name: "Marketplaces & ERP", href: "/servicos/marketplaces" },
   { name: "Sites e Landing Pages", href: "/servicos/sites" },
-  { name: "Automação & IA", href: "/servicos/automacao" },
+  { name: "Setor Virtual (SVI)", href: "/servicos/automacao" },
 ];
 
 const segmentsLinks = [
