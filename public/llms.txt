@@ -43,7 +43,7 @@ A MAVI é especializada em:
 | /servicos/ecommerce | Serviço | Criação de lojas virtuais Tray |
 | /servicos/performance | Serviço | Tráfego pago Google e Meta Ads |
 | /servicos/marketplaces | Serviço | Gestão de marketplaces |
-| /servicos/automacao | Serviço | Setor Virtual Inteligente (SVI): agentes de IA por setor |
+| /servicos/setor-virtual | Serviço | Setor Virtual Inteligente (SVI): agentes de IA por setor |
 | /servicos/redes-sociais | Serviço | Gestão de redes sociais e conteúdo |
 | /servicos/sites | Serviço | Criação de sites e landing pages |
 | /segmentos/imobiliarias | Segmento | Marketing para imobiliárias e corretoras |

@@ -122,7 +122,7 @@ const ENTREGAS = [
   { icon: Megaphone, label: "Redes Sociais & Criativos", href: "/servicos/redes-sociais" },
   { icon: Store, label: "Marketplaces", href: "/servicos/marketplaces" },
   { icon: MonitorSmartphone, label: "Site & CRO", href: "/servicos/sites" },
-  { icon: RefreshCw, label: "CRM & Automação", href: "/servicos/automacao" },
+  { icon: RefreshCw, label: "CRM & Automação", href: "/servicos/setor-virtual" },
 ];
 
 const CASES = [

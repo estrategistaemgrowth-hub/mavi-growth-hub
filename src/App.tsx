@@ -77,8 +77,9 @@ export const AppRoutes = () => (
             element={<ServicoMarketplaces />}
           />
           <Route path="/servicos/sites" element={<ServicoSites />} />
-          <Route path="/servicos/automacao" element={<ServicoAutomacao />} />
+          <Route path="/servicos/setor-virtual" element={<ServicoAutomacao />} />
           {/* Serviços descontinuados: links antigos e do Google caem no serviço mais próximo */}
+          <Route path="/servicos/automacao" element={<Navigate to="/servicos/setor-virtual" replace />} />
           <Route path="/servicos/micro-saas" element={<Navigate to="/servicos" replace />} />
           <Route path="/segmentos" element={<Segmentos />} />
           <Route path="/segmentos/imobiliarias" element={<SegmentoImobiliarias />} />
@@ -91,7 +92,7 @@ export const AppRoutes = () => (
           <Route path="/admin/blog/novo" element={<AdminBlogEditor />} />
           <Route path="/admin/blog/editar/:id" element={<AdminBlogEditor />} />
           <Route path="/cases" element={<Cases />} />
-          <Route path="/hubrs-crm" element={<Navigate to="/servicos/automacao" replace />} />
+          <Route path="/hubrs-crm" element={<Navigate to="/servicos/setor-virtual" replace />} />
           <Route path="/contato" element={<Contato />} />
           <Route path="/privacidade" element={<PoliticaPrivacidade />} />
           <Route path="/termos" element={<TermosUso />} />

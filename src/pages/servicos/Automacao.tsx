@@ -142,7 +142,7 @@ export default function ServicoAutomacao() {
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Início", url: "/" },
     { name: "Serviços", url: "/servicos" },
-    { name: "Setor Virtual Inteligente (SVI)", url: "/servicos/automacao" },
+    { name: "Setor Virtual Inteligente (SVI)", url: "/servicos/setor-virtual" },
   ]);
 
   const faqSchema = generateFAQSchema(faqs);
@@ -150,7 +150,7 @@ export default function ServicoAutomacao() {
   const serviceSchema = generateServiceSchema({
     name: "Setor Virtual Inteligente (SVI): agentes de IA por setor",
     description: "Times de agentes de IA para financeiro, marketing, vendas e atendimento, implantados e supervisionados pela MAVI.",
-    url: "/servicos/automacao",
+    url: "/servicos/setor-virtual",
   });
 
   const combinedSchema = {
@@ -163,7 +163,7 @@ export default function ServicoAutomacao() {
       <SEO
         title="Setor Virtual Inteligente (SVI): agentes de IA por setor"
         description="Agentes de IA para financeiro, marketing, vendas e atendimento, implantados e supervisionados pela MAVI. Setup conforme o porte e mensalidade por setor."
-        canonical="/servicos/automacao"
+        canonical="/servicos/setor-virtual"
         schemaMarkup={combinedSchema}
       />
 

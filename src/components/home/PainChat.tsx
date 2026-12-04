@@ -47,7 +47,7 @@ const DORES: { icon: LucideIcon; label: string; reply: string; cta: string; href
     label: "Não consigo atribuir os resultados corretamente",
     reply: "Pixel, WhatsApp e CRM desconectados escondem a origem da venda. A gente integra os três pra lead, conversa e venda ficarem no mesmo funil.",
     cta: "Ver Setor Virtual (SVI)",
-    href: "/servicos/automacao",
+    href: "/servicos/setor-virtual",
   },
 ];
 

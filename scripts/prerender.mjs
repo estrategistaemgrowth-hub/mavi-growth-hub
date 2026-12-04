@@ -21,6 +21,18 @@ function staticRoutes() {
   return [...app.matchAll(/path="([^"]+)"\s+element=\{<(\w+)/g)].filter((m) => !skip(m[1], m[2])).map((m) => m[1]);
 }
 
+// Rotas <Navigate>: o host é estático (sem 301), então cada uma ganha um HTML com meta refresh
+// imediato + canonical, que o Google trata como redirecionamento permanente e que crawlers sem JS seguem.
+function redirectRoutes() {
+  const app = fs.readFileSync(path.join(root, "src/App.tsx"), "utf8");
+  return [...app.matchAll(/path="([^"]+)"\s+element=\{<Navigate to="([^"]+)"/g)].map((m) => ({ from: m[1], to: m[2] }));
+}
+
+function redirectPage(to) {
+  const url = SITE + to;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Redirecionando…</title><link rel="canonical" href="${url}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script></head><body><a href="${to}">${url}</a></body></html>`;
+}
+
 async function fetchBlog(env) {
   const url = env.VITE_SUPABASE_URL;
   const key = env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -116,6 +128,8 @@ async function main() {
       console.warn(`[prerender] ${route} falhou, segue como SPA: ${e.message}`);
     }
   }
+
+  for (const { from, to } of redirectRoutes()) writeRoute(from, redirectPage(to));
 
   const urls = done
     .map(({ route, lastmod }) => `  <url>\n    <loc>${escapeXml(SITE + (route === "/" ? "/" : route))}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)

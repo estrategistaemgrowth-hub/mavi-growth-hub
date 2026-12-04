@@ -91,7 +91,7 @@ const services = [
     icon: Bot,
     title: "Setor Virtual (SVI)",
     description: "Times de agentes de IA para financeiro, marketing, vendas e atendimento, implantados e supervisionados pela MAVI.",
-    href: "/servicos/automacao",
+    href: "/servicos/setor-virtual",
     benefits: [
       "Setor Financeiro: cobrança e lembretes",
       "Setor de Marketing: copy, tráfego e e-mail",

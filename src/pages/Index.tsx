@@ -68,7 +68,7 @@ const services: { title: string; description: string; icon: LucideIcon; href: st
     title: "Setor Virtual (SVI)",
     description: "Times de agentes de IA para financeiro, marketing, vendas e atendimento, implantados e supervisionados pela MAVI.",
     icon: Bot,
-    href: "/servicos/automacao",
+    href: "/servicos/setor-virtual",
   },
   {
     // Texto da própria página do Zaptrix (zaptrix.agenciamavi.com.br)
